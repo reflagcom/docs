@@ -122,6 +122,6 @@ Replace the example IDs with your signed-in user and company. For a loading UI, 
 
 ## Server-to-client bootstrap
 
-To render flags on the client immediately, evaluate them on the server with the Node.js SDK's `getFlagsForBootstrap()` and pass the result to the React SDK's `ReflagBootstrappedProvider`. See [Bootstrap from the server](react-sdk/README.md#bootstrap-from-the-server) in the React SDK guide.
+To render flags on the client immediately, evaluate them on the server with the Node.js SDK's `getFlagsForBootstrap()` and pass the result to the React SDK's `ReflagBootstrappedProvider`. See [Bootstrap and SSR](react-sdk/README.md#bootstrap-and-ssr) in the React SDK guide.
 
 Using v1? [Legacy docs](../legacy/v1/README.md) · [Upgrade guide](migrating-from-v1.md).

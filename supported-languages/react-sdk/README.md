@@ -13,23 +13,13 @@ pagination:
   visible: true
 ---
 
-# Reflag React SDK <a href="#reflag-react-sdk" id="reflag-react-sdk"></a>
+# Reflag React SDK v2 <a href="#reflag-react-sdk-v2" id="reflag-react-sdk-v2"></a>
 
-Feature flags, remote configuration, usage tracking and feedback for React applications. Built on the [Browser SDK](../browser-sdk/README.md).
+Feature flags for React, built on the [Browser SDK](../browser-sdk/README.md).
 
 This page covers SDK v2.
 
-## Get started <a href="#get-started" id="get-started"></a>
-
-### 1. Add the provider <a href="#1-add-the-provider" id="1-add-the-provider"></a>
-
-Install the SDK:
-
-```sh
-npm install @reflag/react-sdk
-```
-
-Wrap your application in `ReflagProvider` with your **publishable** key and the signed-in user's context:
+## Setup <a href="#setup" id="setup"></a>
 
 ```tsx
 import { ReflagProvider } from "@reflag/react-sdk";
@@ -45,68 +35,42 @@ import { ReflagProvider } from "@reflag/react-sdk";
 </ReflagProvider>;
 ```
 
-### 2. Create a flag <a href="#2-create-a-flag" id="2-create-a-flag"></a>
+Provider options forward Browser SDK settings, including `logger`, `debug`, `enableTracking`, `offline`, cache options, `toolbar`, `feedback`, `credentials` and API origins. A custom logger takes precedence over debug logging. Live updates default to true; set `enableLiveFlagUpdates={false}` to disable them.
 
-Install the Reflag CLI and create a flag:
-
-```sh
-npm install --save-dev @reflag/cli
-npx reflag new
-```
-
-The first time you run it, it signs you in to Reflag, saves its settings in `reflag.config.json` and generates types for your flags in `gen/flags.d.ts`. Choose `react` when asked for the output format, and make sure your `tsconfig.json` includes the generated file. You can also create flags in the Reflag app.
-
-### 3. Read the flag <a href="#3-read-the-flag" id="3-read-the-flag"></a>
-
-Use `useFlag()` in any component:
+## `useFlag(key, defaultValue?)` <a href="#useflagkey-defaultvalue" id="useflagkey-defaultvalue"></a>
 
 ```tsx
 import { useFlag, useTrack } from "@reflag/react-sdk";
 
 function Huddles() {
-  const enabled = useFlag("huddles");
+  const enabled = useFlag("huddles"); // true or false
+  const settings = useFlag("huddle-settings", { maxParticipants: 10 });
   const track = useTrack();
   if (!enabled) return null;
-  return <button onClick={() => track("Started huddle")}>Start huddle</button>;
+  return (
+    <button onClick={() => track("Started huddle")}>
+      Start huddle (up to {settings.maxParticipants} people)
+    </button>
+  );
 }
 ```
 
-## Read flags <a href="#read-flags" id="read-flags"></a>
+Pass a default to read other values. The default sets the return type:
 
-Pass a flag key to check whether the flag is enabled:
-
-```tsx
-const enabled = useFlag("huddles"); // true or false
+```ts
+useFlag("model", "quick"); // string
+useFlag("limit", 10); // number
+useFlag("settings", { model: "quick" }); // { model: string }
+useFlag("anything", null); // any JSON value
 ```
 
-Pass a default as the second argument to read a configuration value. The default sets the expected JSON type:
-
-```tsx
-const model = useFlag("model", "quick"); // string
-const settings = useFlag("huddle-settings", { maxParticipants: 10 }); // { maxParticipants: number }
-```
-
-While flags load, or if the flag is missing or has a different JSON type, `useFlag()` returns your default. Without a default, it expects a Boolean and falls back to `false`. Pass `null` to allow any JSON value, then check its type before using it.
+Without a default, a read expects a Boolean and returns `false` if the flag is missing or isn't a Boolean. With a default, the read returns the default while flags load, or if the flag is missing or has a different JSON type. Pass `null` to accept any JSON value, then check its type before using it.
 
 The SDK doesn't check object fields or fill in missing fields from your default.
 
-Each read records a check, which Reflag uses for launch monitoring.
+`useFlag()` never suspends. To wait for flags with Suspense, use `useFlagSuspense()`. For a loading UI, use `useIsLoading()` or the provider's `loadingComponent`.
 
-## Loading states and Suspense <a href="#loading-states-and-suspense" id="loading-states-and-suspense"></a>
-
-`useFlag()` returns immediately and never suspends. To show a loading UI, use `useIsLoading()` or the provider's `loadingComponent` prop:
-
-```tsx
-<ReflagProvider
-  publishableKey="your-publishable-key"
-  context={context}
-  loadingComponent={<Spinner />}
->
-  <App />
-</ReflagProvider>
-```
-
-To wait for flags with React Suspense, use `useFlagSuspense()`. It takes the same arguments as `useFlag()`:
+## `useFlagSuspense(key, defaultValue?)` <a href="#useflagsuspensekey-defaultvalue" id="useflagsuspensekey-defaultvalue"></a>
 
 ```tsx
 import { Suspense } from "react";
@@ -122,34 +86,50 @@ function Model() {
 </Suspense>;
 ```
 
-## Track usage and feedback <a href="#track-usage-and-feedback" id="track-usage-and-feedback"></a>
+It takes the same arguments as `useFlag()` and suspends until flags have loaded. If a flag is missing once they have, it returns the default.
 
-```tsx
+The provider's `suspense` prop applies only to `useOptInFlags()`.
+
+## Checks and usage tracking <a href="#checks-and-usage-tracking" id="checks-and-usage-tracking"></a>
+
+Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging.
+
+Track usage and collect feedback with separate hooks:
+
+```ts
 const track = useTrack();
 await track("Started huddle", { button: "cta" });
-
 const requestFeedback = useRequestFeedback();
 requestFeedback({ flagKey: "huddles", title: "How did it go?" });
-
 const sendFeedback = useSendFeedback();
 await sendFeedback({ flagKey: "huddles", score: 5 });
 ```
 
-Configure your flag's adoption rules to match the event names you send. See the [Browser feedback documentation](../browser-sdk/feedback.md) to configure feedback prompts and the feedback UI.
+See [Browser feedback documentation](../browser-sdk/feedback.md) for UI/prompt configuration.
 
-## Update context <a href="#update-context" id="update-context"></a>
+## Optional key registration <a href="#optional-key-registration" id="optional-key-registration"></a>
 
-`useUpdateUser()`, `useUpdateCompany()` and `useUpdateOtherContext()` return functions that merge new attributes into the current context. To replace the whole context, call `useClient().setContext(context)`. Flag values are refetched for the new context.
+```ts
+import "@reflag/react-sdk";
+declare module "@reflag/react-sdk" {
+  interface Flags {
+    huddles: boolean;
+    "huddle-settings": { maxParticipants: number };
+  }
+}
+```
 
-## Bootstrap from the server <a href="#bootstrap-from-the-server" id="bootstrap-from-the-server"></a>
+Registered flags get autocompletion for their keys and type checks for the defaults you pass, in both `useFlag()` and `useFlagSuspense()`. The checks happen at compile time only. To generate the declarations, run `npx reflag flags types` with the `react` format.
 
-To render flags immediately, without waiting for a network request, evaluate them on your server with the **Node.js SDK**:
+## Bootstrap and SSR <a href="#bootstrap-and-ssr" id="bootstrap-and-ssr"></a>
+
+Get the bootstrap data from the Node.js SDK on your server:
 
 ```ts
 const flags = serverClient.getFlagsForBootstrap(context);
 ```
 
-Then pass the whole result to `ReflagBootstrappedProvider`, serialized with your framework's usual mechanism:
+Pass the whole object to `ReflagBootstrappedProvider`:
 
 ```tsx
 import { ReflagBootstrappedProvider } from "@reflag/react-sdk";
@@ -159,65 +139,45 @@ import { ReflagBootstrappedProvider } from "@reflag/react-sdk";
 </ReflagBootstrappedProvider>;
 ```
 
-Leave secrets and server-only attributes out of the context you bootstrap, because the browser can read it. Later refreshes evaluate flags using the browser's context. If values that depend on server-only attributes must not change, set `enableLiveFlagUpdates={false}`.
+Flags are then available immediately, without a network request. With live updates on, later refreshes evaluate flags using the browser's context, so values that depend on server-only attributes can change. Set `enableLiveFlagUpdates={false}` if they must not.
 
-## Let users opt in to flags <a href="#let-users-opt-in-to-flags" id="let-users-opt-in-to-flags"></a>
+To use a client you create yourself, pass it to `ReflagClientProvider`. Your app is then responsible for initializing and stopping it.
+
+## Context, loading and events <a href="#context-loading-and-events" id="context-loading-and-events"></a>
+
+- `useUpdateUser()`, `useUpdateCompany()` and `useUpdateOtherContext()` return functions that merge new attributes into the current context. `useClient().setContext(context)` replaces the whole context.
+- While flags for a new context load, reads return their defaults.
+- `useIsLoading()` returns provider loading state. Use `loadingComponent` or `initialLoading` to control what renders while flags load.
+- `useClient()` returns the underlying Browser client.
+- `useOnEvent(type, handler, client?)` subscribes and unsubscribes on unmount. A supplied external client works without a provider.
+
+## Opt-in hooks <a href="#opt-in-hooks" id="opt-in-hooks"></a>
 
 ```tsx
 const { flags, isLoading } = useOptInFlags();
 const setOptIn = useSetOptIn();
-
-await setOptIn("huddles", { optedIn: true });
-await setOptIn("huddles", { optedIn: false, scope: "company" });
-```
-
-Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent. Check `isLoading` before rendering an empty state. The provider's `suspense` prop, or `useOptInFlags({ suspense: true })`, makes this hook suspend instead. See [Beta feature opt-in](https://docs.reflag.com/guides/self-opt-in) for a complete example.
-
-## Overrides and toolbar <a href="#overrides-and-toolbar" id="overrides-and-toolbar"></a>
-
-The toolbar shows on `localhost` by default and lets you toggle Boolean flags for yourself. Use the `toolbar` prop to show it elsewhere, for example to internal users in production:
-
-```tsx
-<ReflagProvider
-  publishableKey="your-publishable-key"
-  context={context}
-  toolbar={user.isInternal}
->
-  <App />
-</ReflagProvider>
-```
-
-To override a flag from code, call `useClient().setFlagOverride(key, value)`. Pass `undefined` to remove the override.
-
-## Type safety <a href="#type-safety" id="type-safety"></a>
-
-Declaring your flags gives you autocompletion for keys and type checks for defaults. If you created a flag with `npx reflag new`, the declarations are already generated; run `npx reflag flags types` again when your flags change. A declaration looks like this:
-
-```ts
-import "@reflag/react-sdk";
-
-declare module "@reflag/react-sdk" {
-  interface Flags {
-    huddles: boolean;
-    "huddle-settings": { maxParticipants: number };
-  }
+try {
+  const response = await setOptIn("huddles", { optedIn: true });
+  if (!response?.ok) console.error("Could not update opt-in");
+} catch (error) {
+  console.error("Could not update opt-in", error);
 }
 ```
 
-Declarations are checked at compile time only. See the [Reflag CLI](https://docs.reflag.com/api/cli) for more options.
+Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
 
-## Use an existing client <a href="#use-an-existing-client" id="use-an-existing-client"></a>
+Pass `{ suspense: true }` to `useOptInFlags()` to suspend until the list loads. It defaults to the provider's `suspense` prop.
 
-`useClient()` returns the underlying Browser SDK client. If you already create a Browser SDK client yourself, pass it to `<ReflagClientProvider client={client}>`; your application is then responsible for initializing and stopping it.
+## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
 
-## Events <a href="#events" id="events"></a>
+- `useFlag()` returns the flag's value: replace `const { isEnabled } = useFlag(key)` with `const enabled = useFlag(key)`.
+- Move remote config to a multivariate flag and read it with a default, such as `useFlag("model", "quick")`. Existing remote config isn't converted automatically.
+- Use `useTrack()` and `useRequestFeedback()` instead of the flag's `track()` and `requestFeedback()`.
+- Replace `useFlag(key, { suspense: true })` with `useFlagSuspense(key)`, and the flag's loading property with `useIsLoading()`.
+- Remove `fallbackFlags` and pass a default to each read instead, such as `useFlag("huddles", true)`.
+- If you bootstrap from the server, upgrade the Node SDK that produces the bootstrap data to v2 at the same time.
+- If you generate type declarations, regenerate them with the v2 CLI.
 
-`useOnEvent(type, handler)` subscribes to [client events](../browser-sdk/README.md) and unsubscribes when the component unmounts.
-
-## Configuration <a href="#configuration" id="configuration"></a>
-
-The provider accepts the Browser SDK's configuration options, such as `fallbackFlags`, `enableTracking`, `offline`, `feedback` and `logger`, as props. Live updates are on by default in React; set `enableLiveFlagUpdates={false}` to turn them off. Set `debug` to log to the console.
-
-For Content Security Policy requirements and the full list of options, see the [Browser SDK](../browser-sdk/README.md).
+See the [migration guide](https://docs.reflag.com/supported-languages/migrating-from-v1) for the full steps.
 
 Using v1? [Legacy docs](../../legacy/v1/react-sdk/README.md) · [Upgrade guide](../migrating-from-v1.md).

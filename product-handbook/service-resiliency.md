@@ -98,9 +98,9 @@ Bootstrapping lets your server evaluate flags and pass the server-evaluated stat
 
 Use [`getFlagsForBootstrap()`](../supported-languages/node-sdk/README.md#bootstrap-the-browser) in the Node.js SDK together with your client SDK's bootstrapping API:
 
-* [React SDK](../supported-languages/react-sdk/README.md#bootstrap-from-the-server): `ReflagBootstrappedProvider`
-* [Vue SDK](../supported-languages/vue-sdk/README.md#bootstrap-from-the-server): `ReflagBootstrappedProvider`
-* [Browser SDK](../supported-languages/browser-sdk/README.md#bootstrap-from-the-server): `bootstrappedState`
+* [React SDK](../supported-languages/react-sdk/README.md#bootstrap-and-ssr): `ReflagBootstrappedProvider`
+* [Vue SDK](../supported-languages/vue-sdk/README.md#bootstrap): `ReflagBootstrappedProvider`
+* [Browser SDK](../supported-languages/browser-sdk/README.md#server-bootstrap): `bootstrappedState`
 
 Pass the whole object returned by `getFlagsForBootstrap()`. React Native and OpenFeature have their own compatibility requirements; follow their SDK documentation.
 

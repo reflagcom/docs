@@ -13,23 +13,13 @@ pagination:
   visible: true
 ---
 
-# Reflag Browser SDK <a href="#reflag-browser-sdk" id="reflag-browser-sdk"></a>
+# Reflag Browser SDK v2 <a href="#reflag-browser-sdk-v2" id="reflag-browser-sdk-v2"></a>
 
-Feature flags, remote configuration, usage tracking and feedback for browser applications.
+Client-side feature flags for [Reflag](https://reflag.com).
 
 This page covers SDK v2.
 
 ## Get started <a href="#get-started" id="get-started"></a>
-
-### 1. Create a client <a href="#1-create-a-client" id="1-create-a-client"></a>
-
-Install the SDK:
-
-```sh
-npm install @reflag/browser-sdk
-```
-
-Create a client with your **publishable** key and the signed-in user's context:
 
 ```ts
 import { ReflagClient } from "@reflag/browser-sdk";
@@ -40,156 +30,134 @@ const reflag = new ReflagClient({
   company: { id: "acme", plan: "enterprise" },
 });
 await reflag.initialize();
-```
 
-Publishable keys are safe to ship to the browser. Keep secret keys on your server.
+const enabled = reflag.getFlag("huddles"); // boolean, implicit false
+const settings = reflag.getFlag("assistant-settings", { model: "quick" });
+// settings: { model: string }
 
-### 2. Create a flag <a href="#2-create-a-flag" id="2-create-a-flag"></a>
-
-Create a flag with the key `huddles` in the Reflag app.
-
-### 3. Read the flag <a href="#3-read-the-flag" id="3-read-the-flag"></a>
-
-```ts
-if (reflag.getFlag("huddles")) {
+if (enabled) {
+  // Application usage tracking is separate from reading the flag.
   await reflag.track("Started huddle");
 }
 ```
 
+Use only a **publishable** key in a browser. Secret keys belong on your server.
+
 ## Read flags <a href="#read-flags" id="read-flags"></a>
 
-Pass a flag key to check whether the flag is enabled:
-
 ```ts
-const enabled = reflag.getFlag("huddles"); // true or false
+reflag.getFlag("huddles"); // true or false
+reflag.getFlag("model", "quick"); // string
+reflag.getFlag("limit", 10); // number
+reflag.getFlag("settings", { model: "quick" }); // { model: string }
+reflag.getFlag("anything", null); // any JSON value
 ```
 
-Pass a default as the second argument to read a configuration value. The default sets the expected JSON type:
-
-```ts
-const model = reflag.getFlag("model", "quick"); // string
-const settings = reflag.getFlag("assistant-settings", { model: "quick" }); // { model: string }
-```
-
-If the flag is missing or has a different JSON type, such as a string instead of a number, the SDK returns your default. Without a default, it expects a Boolean and falls back to `false`. Pass `null` to allow any JSON value, then check its type before using it.
+Without a default, a read expects a Boolean and returns `false` if the flag is missing or isn't a Boolean. With a default, the read returns the default while flags load, or if the flag is missing or has a different JSON type. Pass `null` to accept any JSON value, then check its type before using it.
 
 The SDK doesn't check object fields or fill in missing fields from your default.
 
-`getFlags()` returns an object mapping flag keys to values.
+`getFlags()` returns all flag values as an object.
 
-Each read records a check, which Reflag uses for launch monitoring.
+## Checks <a href="#checks" id="checks"></a>
 
-## Track usage and feedback <a href="#track-usage-and-feedback" id="track-usage-and-feedback"></a>
+Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging. `getFlags()` records a check for every flag it returns.
 
-```ts
-await reflag.track("Started huddle", { button: "cta" });
-reflag.requestFeedback({ flagKey: "huddles", title: "How did it go?" });
-await reflag.feedback({ flagKey: "huddles", score: 5 });
-```
+Set `enableTracking: false` to stop sending checks and events, or `offline: true` to skip all requests. `await reflag.stop()` sends pending events and closes the client's connections.
 
-`requestFeedback()` opens the feedback form. `feedback()` sends feedback you collected yourself.
-
-Configure your flag's adoption rules to match the event names you send. See [FEEDBACK.md](feedback.md) to configure feedback prompts and the feedback UI.
-
-## Update context <a href="#update-context" id="update-context"></a>
+## Context, refresh and cache <a href="#context-refresh-and-cache" id="context-refresh-and-cache"></a>
 
 ```ts
 await reflag.updateUser({ role: "admin" });
 await reflag.updateCompany({ plan: "enterprise" });
 await reflag.updateOtherContext({ region: "eu" });
-
-// Replace the whole context, for example after the user switches company:
 await reflag.setContext({
   user: { id: "bob" },
   company: { id: "other-company" },
 });
+await reflag.refresh();
 ```
 
-The update methods merge into their section of the context, while `setContext()` replaces all of it. User and company sections need an `id`. Flag values are refetched for the new context.
+`setContext()` replaces the whole context. The update methods merge new attributes into the user, company or other context. Users and companies need an `id`. While flags for a new context load, reads return their defaults.
 
-## Bootstrap from the server <a href="#bootstrap-from-the-server" id="bootstrap-from-the-server"></a>
+Constructor options include:
 
-To render flags immediately, without waiting for a network request, evaluate them on your server with the **Node.js SDK** and pass the result to the browser:
+| Option                          | Behavior                                                                                           |
+| ------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `apiBaseUrl`, `appBaseUrl`      | API origin and toolbar/feedback links                                                              |
+| `credentials`                   | Fetch credentials mode                                                                             |
+| `timeoutMs`                     | Flag request timeout; default 5,000 ms                                                             |
+| `staleTimeMs`                   | Fresh-cache duration; default 0                                                                    |
+| `staleWhileRevalidate`          | Serve stale cached state while revalidating; default false                                         |
+| `expireTimeMs`                  | Cache expiry; default 30 days                                                                      |
+| `storage`                       | Optional async storage adapter                                                                     |
+| `enableLiveFlagUpdates`         | Update flags as soon as they change in Reflag; default `false` in Browser, `true` in React and Vue |
+| `eventSourceFactory`            | Custom EventSource implementation for live updates                                                 |
+| `trackingQueue`                 | How long to batch events (`flushDelayMs`) and the batch size (`maxSize`)                           |
+| `logger`, `toolbar`, `feedback` | Logging, toolbar and feedback options                                                              |
 
-```ts
-// On the server
-const bootstrappedState = serverClient.getFlagsForBootstrap(context);
-```
-
-```ts
-// In the browser
-const reflag = new ReflagClient({ publishableKey, bootstrappedState });
-await reflag.initialize();
-```
-
-Pass the whole object returned by `getFlagsForBootstrap()`, serialized with your framework's usual mechanism. Leave secrets and server-only attributes out of the context you bootstrap, because the browser can read it.
-
-Later refreshes evaluate flags using the browser's context. If values that depend on server-only attributes must not change, leave `enableLiveFlagUpdates` off (the default).
-
-## Let users opt in to flags <a href="#let-users-opt-in-to-flags" id="let-users-opt-in-to-flags"></a>
-
-```ts
-const optInFlags = reflag.getOptInFlags();
-await reflag.setOptIn("huddles", { optedIn: true });
-await reflag.setOptIn("huddles", { optedIn: false, scope: "company" });
-```
-
-Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent. Use `getIsLoadingOptInFlags()` and the `optInFlagsLoadingUpdated` event to show a loading state.
+Flags are cached in the browser. If a refresh fails, the client keeps the last values it received.
 
 ## Overrides and toolbar <a href="#overrides-and-toolbar" id="overrides-and-toolbar"></a>
 
-Override flags locally while developing or testing:
-
 ```ts
-reflag.setFlagOverride("huddles", true);
-reflag.setFlagOverride("assistant-settings", { model: "local" });
-reflag.setFlagOverride("huddles", undefined); // remove the override
+reflag.setFlagOverride("release", true);
+reflag.setFlagOverride("settings", { model: "local" });
+reflag.setFlagOverride("nullable-settings", null); // override with null
+reflag.setFlagOverride("release", undefined); // remove the override
 ```
 
-The toolbar shows on `localhost` by default and lets you toggle Boolean flags for yourself. Use the `toolbar` option to show it elsewhere, for example to internal users in production:
+Overrides apply on top of the values from Reflag and are saved in the browser. The toolbar appears on localhost by default and lets you override Boolean flags. Opening it doesn't record checks.
+
+## Server bootstrap <a href="#server-bootstrap" id="server-bootstrap"></a>
+
+Get the bootstrap data from the Node.js SDK on your server:
 
 ```ts
-const reflag = new ReflagClient({
-  publishableKey,
-  toolbar: user.isInternal, // show the toolbar to internal users
-});
+const bootstrappedState = serverClient.getFlagsForBootstrap(context);
+// Serialize this into the page with your framework's usual mechanism.
 ```
 
-## Events <a href="#events" id="events"></a>
+```ts
+const reflag = new ReflagClient({ publishableKey, bootstrappedState });
+await reflag.initialize();
+const enabled = reflag.getFlag("release");
+```
 
-`on(event, handler)` subscribes to client events and returns an unsubscribe function. Events include `stateUpdated`, `flagsUpdated`, `check`, `track`, `user`, `company` and `optInFlagsLoadingUpdated`.
+Pass the whole object, not just its `flags`. Flags are then available immediately, without a network request. With live updates on, later refreshes evaluate flags using the browser's context, so values that depend on server-only attributes can change. Set `enableLiveFlagUpdates: false` if they must not.
 
-## Configuration <a href="#configuration" id="configuration"></a>
+## End-user opt-in <a href="#end-user-opt-in" id="end-user-opt-in"></a>
 
-| Option                     | Description                                                     |
-| -------------------------- | --------------------------------------------------------------- |
-| `fallbackFlags`            | Values to use if flags can't be fetched                         |
-| `enableLiveFlagUpdates`    | Update flags when they change in Reflag; default `false`        |
-| `staleTimeMs`              | How long cached flags count as fresh; default `0`               |
-| `staleWhileRevalidate`     | Use stale cached flags while fetching new ones; default `false` |
-| `expireTimeMs`             | How long cached flags are kept; default 30 days                 |
-| `timeoutMs`                | Flag request timeout; default 5,000 ms                          |
-| `enableTracking`           | Set to `false` to stop sending checks and usage events          |
-| `offline`                  | Make no network requests, for example in tests                  |
-| `toolbar`, `feedback`      | Toolbar and feedback UI options                                 |
-| `logger`                   | Custom logger                                                   |
-| `apiBaseUrl`, `appBaseUrl` | Override the API and app URLs                                   |
-| `credentials`              | Fetch credentials mode                                          |
-| `storage`                  | Custom async storage for the flag cache                         |
-| `eventSourceFactory`       | Custom EventSource implementation for runtimes without one      |
-| `trackingQueue`            | Event batching: `flushDelayMs` and `maxSize`                    |
+```ts
+const options = reflag.getOptInFlags();
+const loading = reflag.getIsLoadingOptInFlags();
+try {
+  const response = await reflag.setOptIn("huddles", { optedIn: true });
+  if (!response?.ok) console.error("Could not update opt-in");
+} catch (error) {
+  console.error("Could not update opt-in", error);
+}
+```
 
-## Shut down <a href="#shut-down" id="shut-down"></a>
+Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `reflag.refresh()` to retry.
 
-Call `await reflag.stop()` to send buffered events and close the client, for example when the user signs out.
+## Tracking, feedback and events <a href="#tracking-feedback-and-events" id="tracking-feedback-and-events"></a>
 
-## Content Security Policy (CSP) <a href="#content-security-policy-csp" id="content-security-policy-csp"></a>
+Use `track(eventName, attributes?)`, `feedback(payload)` and `requestFeedback({ flagKey, ... })` on the client. See [FEEDBACK.md](feedback.md) for the feedback UI and prompting configuration.
 
-If your site uses a strict Content Security Policy, allow:
+`on(event, handler)` returns an unsubscribe function. Events include `stateUpdated`, `flagsUpdated`, `check`, `track`, `user`, `company` and `optInFlagsLoadingUpdated`.
 
-| Directive     | Value                      | Reason                             |
-| ------------- | -------------------------- | ---------------------------------- |
-| `connect-src` | `https://front.reflag.com` | API requests and live updates      |
-| `style-src`   | `'unsafe-inline'`          | The feedback UI uses inline styles |
+## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
+
+- `getFlag()` returns the flag's value: replace `getFlag(key).isEnabled` with `getFlag(key)`.
+- Move remote config to a multivariate flag and read it with a default, such as `getFlag("model", "quick")`. Existing remote config isn't converted automatically.
+- Use the client's `track()` and `requestFeedback()` instead of the flag's.
+- `setFlagOverride(key, value)` takes the value directly; pass `undefined` to remove an override.
+- `getFlags()` returns all flag values and records a check for each.
+- Remove `fallbackFlags` and pass a default to each read instead, such as `getFlag("huddles", true)`.
+- If you bootstrap from the server, upgrade the Node SDK that produces the bootstrap data to v2 at the same time.
+- If you generate type declarations, regenerate them with the v2 CLI.
+
+See the [migration guide](https://docs.reflag.com/supported-languages/migrating-from-v1) for the full steps.
 
 Using v1? [Legacy docs](../../legacy/v1/browser-sdk/README.md) · [Upgrade guide](../migrating-from-v1.md).

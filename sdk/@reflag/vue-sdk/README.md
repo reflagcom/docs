@@ -13,23 +13,13 @@ pagination:
   visible: true
 ---
 
-# Reflag Vue SDK <a href="#reflag-vue-sdk" id="reflag-vue-sdk"></a>
+# Reflag Vue SDK v2 <a href="#reflag-vue-sdk-v2" id="reflag-vue-sdk-v2"></a>
 
-Feature flags, remote configuration, usage tracking and feedback for Vue 3 applications. Built on the [Browser SDK](../../../supported-languages/browser-sdk/README.md).
+Feature flags for Vue 3, built on the [Browser SDK](../../../supported-languages/browser-sdk/README.md).
 
 This page covers SDK v2.
 
-## Get started <a href="#get-started" id="get-started"></a>
-
-### 1. Add the provider <a href="#1-add-the-provider" id="1-add-the-provider"></a>
-
-Install the SDK:
-
-```sh
-npm install @reflag/vue-sdk
-```
-
-Wrap your application in `ReflagProvider` with your **publishable** key and the signed-in user's context:
+## Setup <a href="#setup" id="setup"></a>
 
 ```vue
 <script setup lang="ts">
@@ -50,84 +40,62 @@ import { ReflagProvider } from "@reflag/vue-sdk";
 </template>
 ```
 
-In Nuxt, wrap the provider in `<ClientOnly>`.
+Provider options forward Browser settings, including cache/storage, offline/tracking, feedback, toolbar, credentials and API origins. `logger` takes precedence over `debug`. Live updates default to true; disable with `:enable-live-flag-updates="false"`. For an ordinary client-only Nuxt provider, wrap it in `<ClientOnly>`.
 
-### 2. Create a flag <a href="#2-create-a-flag" id="2-create-a-flag"></a>
-
-Create a flag with the key `huddles` in the Reflag app.
-
-### 3. Read the flag <a href="#3-read-the-flag" id="3-read-the-flag"></a>
-
-Use `useFlag()` in any component:
+## `useFlag(key, defaultValue?)` <a href="#useflagkey-defaultvalue" id="useflagkey-defaultvalue"></a>
 
 ```vue
 <script setup lang="ts">
-import { useFlag, useTrack } from "@reflag/vue-sdk";
+import { useFlag, useIsLoading, useTrack } from "@reflag/vue-sdk";
 
-const enabled = useFlag("huddles");
+const enabled = useFlag("huddles"); // ShallowRef<boolean>
+const settings = useFlag("huddle-settings", { maxParticipants: 10 });
+const isLoading = useIsLoading();
 const track = useTrack();
+// In script: enabled.value, settings.value.maxParticipants
 </script>
 
 <template>
-  <button v-if="enabled" @click="track('Started huddle')">Start huddle</button>
+  <span v-if="isLoading">Loading…</span>
+  <button v-else-if="enabled" @click="track('Started huddle')">
+    Start huddle (up to {{ settings.maxParticipants }} people)
+  </button>
 </template>
 ```
 
-## Read flags <a href="#read-flags" id="read-flags"></a>
-
-`useFlag()` returns a ref that updates when the flag changes. Vue unwraps refs in templates; use `.value` in script.
-
-Pass a flag key to check whether the flag is enabled:
+`useFlag()` returns a ref. Vue unwraps it in templates; use `.value` in script.
 
 ```ts
-const enabled = useFlag("huddles"); // ref of true or false
+useFlag("release"); // ShallowRef<boolean>
+useFlag("model", "quick"); // ShallowRef<string>
+useFlag("limit", 10); // ShallowRef<number>
+useFlag("settings", { model: "quick" }); // ShallowRef<{ model: string }>
+useFlag("anything", null); // ShallowRef<FlagValue>, any JSON value
 ```
 
-Pass a default as the second argument to read a configuration value. The default sets the expected JSON type:
-
-```ts
-const model = useFlag("model", "quick"); // ref of string
-const settings = useFlag("huddle-settings", { maxParticipants: 10 }); // ref of { maxParticipants: number }
-```
-
-While flags load, or if the flag is missing or has a different JSON type, the ref holds your default. Without a default, it expects a Boolean and falls back to `false`. Pass `null` to allow any JSON value, then check its type before using it.
+Without a default, a read expects a Boolean and returns `false` if the flag is missing or isn't a Boolean. With a default, the read returns the default while flags load, or if the flag is missing or has a different JSON type. Pass `null` to accept any JSON value, then check its type before using it.
 
 The SDK doesn't check object fields or fill in missing fields from your default.
 
-Each read records a check, which Reflag uses for launch monitoring.
+The ref updates when flag values change. Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging.
 
-## Loading states <a href="#loading-states" id="loading-states"></a>
+## Loading, context and client access <a href="#loading-context-and-client-access" id="loading-context-and-client-access"></a>
 
-`useIsLoading()` returns a Boolean ref that is `true` while the provider loads flags. You can also put loading content in the provider's `#loading` slot, as in the example above.
+- `useIsLoading()` returns a Boolean ref for provider loading; use the `#loading` slot or `initialLoading` to control what renders while flags load.
+- `useUpdateUser()`, `useUpdateCompany()` and `useUpdateOtherContext()` return functions that merge new attributes into the current context.
+- `useClient()` exposes the Browser client, including `setContext(context)`, `refresh()` and `setFlagOverride(key, value)`. Pass `undefined` to remove an override.
+- `getFlags()` returns all flag values and records a check for each.
+- `useOnEvent(type, handler, client?)` subscribes on mount and unsubscribes on unmount. An external client may be supplied explicitly.
 
-## Track usage and feedback <a href="#track-usage-and-feedback" id="track-usage-and-feedback"></a>
+While flags for a new context load, reads return their defaults.
 
-```ts
-const track = useTrack();
-await track("Started huddle", { button: "cta" });
+## Bootstrap <a href="#bootstrap" id="bootstrap"></a>
 
-const requestFeedback = useRequestFeedback();
-requestFeedback({ flagKey: "huddles", title: "How did it go?" });
-
-const sendFeedback = useSendFeedback();
-await sendFeedback({ flagKey: "huddles", score: 5 });
-```
-
-Configure your flag's adoption rules to match the event names you send. See the [Browser feedback documentation](../../../supported-languages/browser-sdk/feedback.md) to configure feedback prompts and the feedback UI.
-
-## Update context <a href="#update-context" id="update-context"></a>
-
-`useUpdateUser()`, `useUpdateCompany()` and `useUpdateOtherContext()` return functions that merge new attributes into the current context. To replace the whole context, call `useClient().setContext(context)`. Flag values are refetched for the new context.
-
-## Bootstrap from the server <a href="#bootstrap-from-the-server" id="bootstrap-from-the-server"></a>
-
-To render flags immediately, without waiting for a network request, evaluate them on your server with the **Node.js SDK**:
+Get the bootstrap data from the Node.js SDK on your server, and serialize it into the page with your framework's usual mechanism:
 
 ```ts
 const flags = serverClient.getFlagsForBootstrap(context);
 ```
-
-Then pass the whole result to `ReflagBootstrappedProvider`, serialized with your framework's usual mechanism:
 
 ```vue
 <ReflagBootstrappedProvider :publishable-key="publishableKey" :flags="flags">
@@ -135,48 +103,57 @@ Then pass the whole result to `ReflagBootstrappedProvider`, serialized with your
 </ReflagBootstrappedProvider>
 ```
 
-Leave secrets and server-only attributes out of the context you bootstrap, because the browser can read it. Later refreshes evaluate flags using the browser's context. If values that depend on server-only attributes must not change, set `:enable-live-flag-updates="false"`.
+Pass the whole object to `ReflagBootstrappedProvider`. Flags are then available immediately, without a network request. With live updates on, later refreshes evaluate flags using the browser's context, so values that depend on server-only attributes can change. Set `:enable-live-flag-updates="false"` if they must not.
 
-## Let users opt in to flags <a href="#let-users-opt-in-to-flags" id="let-users-opt-in-to-flags"></a>
+To use a client you create yourself, pass it to `ReflagClientProvider`. Your app is then responsible for initializing and stopping it.
+
+## Opt-in, tracking and feedback <a href="#opt-in-tracking-and-feedback" id="opt-in-tracking-and-feedback"></a>
 
 ```ts
-const { flags, isLoading } = useOptInFlags();
+const { flags, isLoading } = useOptInFlags(); // refs to metadata/list loading
 const setOptIn = useSetOptIn();
+try {
+  const response = await setOptIn("huddles", { optedIn: true });
+  if (!response?.ok) console.error("Could not update opt-in");
+} catch (error) {
+  console.error("Could not update opt-in", error);
+}
 
-await setOptIn("huddles", { optedIn: true });
-await setOptIn("huddles", { optedIn: false, scope: "company" });
+const track = useTrack();
+await track("Started huddle", { button: "cta" });
+const requestFeedback = useRequestFeedback();
+requestFeedback({ flagKey: "huddles", title: "How did it go?" });
+const sendFeedback = useSendFeedback();
+await sendFeedback({ flagKey: "huddles", score: 5 });
 ```
 
-Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent. Check `isLoading` before rendering an empty state.
+Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
 
-## Overrides and toolbar <a href="#overrides-and-toolbar" id="overrides-and-toolbar"></a>
+Set `enableTracking: false` to stop sending checks and events, or `offline` to skip all requests. See [Browser feedback documentation](../../../supported-languages/browser-sdk/feedback.md) for prompting/UI options.
 
-The toolbar shows on `localhost` by default and lets you toggle Boolean flags for yourself. Use the `toolbar` prop to show it elsewhere, for example to internal users in production:
+## Optional key registration <a href="#optional-key-registration" id="optional-key-registration"></a>
 
-```vue
-<ReflagProvider
-  publishable-key="your-publishable-key"
-  :context="context"
-  :toolbar="user.isInternal"
->
-  <App />
-</ReflagProvider>
+```ts
+import "@reflag/vue-sdk";
+declare module "@reflag/vue-sdk" {
+  interface Flags {
+    huddles: boolean;
+    "huddle-settings": { maxParticipants: number };
+  }
+}
 ```
 
-To override a flag from code, call `useClient().setFlagOverride(key, value)`. Pass `undefined` to remove the override.
+Registered flags get autocompletion for their keys and type checks for the defaults you pass. The checks happen at compile time only. To generate the declarations, run `npx reflag flags types` with the `vue` format.
 
-## Use an existing client <a href="#use-an-existing-client" id="use-an-existing-client"></a>
+## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
 
-`useClient()` returns the underlying Browser SDK client. If you already create a Browser SDK client yourself, pass it to `ReflagClientProvider`; your application is then responsible for initializing and stopping it.
+- `useFlag()` returns the flag's value: replace `const { isEnabled } = useFlag(key)` with `const enabled = useFlag(key)`. Use `.value` in script.
+- Move remote config to a multivariate flag and read it with a default, such as `useFlag("model", "quick")`. Existing remote config isn't converted automatically.
+- Use `useTrack()` and `useRequestFeedback()` instead of the flag's `track()` and `requestFeedback()`.
+- Remove `fallbackFlags` and pass a default to each read instead, such as `useFlag("huddles", true)`.
+- If you bootstrap from the server, upgrade the Node SDK that produces the bootstrap data to v2 at the same time.
+- If you generate type declarations, regenerate them with the v2 CLI.
 
-## Events <a href="#events" id="events"></a>
-
-`useOnEvent(type, handler)` subscribes to [client events](../../../supported-languages/browser-sdk/README.md) and unsubscribes when the component unmounts.
-
-## Configuration <a href="#configuration" id="configuration"></a>
-
-The provider accepts the Browser SDK's configuration options, such as `fallbackFlags`, `enableTracking`, `offline`, `feedback` and `logger`, as props. Live updates are on by default in Vue; set `:enable-live-flag-updates="false"` to turn them off. Set `debug` to log to the console.
-
-For Content Security Policy requirements and the full list of options, see the [Browser SDK](../../../supported-languages/browser-sdk/README.md).
+See the [migration guide](https://docs.reflag.com/supported-languages/migrating-from-v1) for the full steps.
 
 Using v1? [Legacy docs](../../../legacy/v1/vue-sdk/README.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

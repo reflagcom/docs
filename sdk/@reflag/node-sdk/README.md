@@ -91,7 +91,7 @@ The SDK doesn't check object fields or fill in missing fields from your default.
 
 `getFlags(context)` returns an object mapping flag keys to values.
 
-Each read records a check, which Reflag uses for launch monitoring.
+Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging.
 
 ## Bind a client to a request <a href="#bind-a-client-to-a-request" id="bind-a-client-to-a-request"></a>
 
@@ -148,6 +148,8 @@ fallbackProviders.static({
 });
 ```
 
+If no definitions are available at all, every read returns the default you passed to it.
+
 ## Overrides and tests <a href="#overrides-and-tests" id="overrides-and-tests"></a>
 
 Use offline mode and overrides to run tests without contacting Reflag:
@@ -195,7 +197,9 @@ To render flags in the browser without waiting for a network request, evaluate t
 const bootstrap = reflag.getFlagsForBootstrap(context);
 ```
 
-Pass the whole object, serialized with your framework's usual mechanism. Leave secrets and server-only attributes out of the context you bootstrap, because the browser can read it.
+Pass the whole object, serialized with your framework's usual mechanism.
+
+The result includes the full context you pass in, so every user, company and other attribute in it is visible to the browser. Bootstrap with a context that contains only what the client may see.
 
 ## Remote evaluation <a href="#remote-evaluation" id="remote-evaluation"></a>
 

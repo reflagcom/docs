@@ -25,10 +25,6 @@ Share this guide with your assistant and start with this prompt:
 
 ## Upgrade the packages
 
-{% hint style="warning" %}
-These pages cover SDK v2. Until stable v2 packages are published, pin the exact prerelease version for each package you use. Each `@2` command below works once stable v2 is published for that package.
-{% endhint %}
-
 Update the SDKs your application uses:
 
 ```sh

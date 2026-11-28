@@ -2783,14 +2783,6 @@ type EventSourceLike = {
 
 ***
 
-### FallbackFlagOverride <a href="#fallbackflagoverride" id="fallbackflagoverride"></a>
-
-```ts
-type FallbackFlagOverride = FlagValue;
-```
-
-***
-
 ### Feedback <a href="#feedback" id="feedback"></a>
 
 ```ts
@@ -3628,8 +3620,6 @@ type InitOptions = ReflagDeprecatedContext & {
   enableTracking: boolean;
   eventSourceFactory: EventSourceFactory;
   expireTimeMs: number;
-  fallbackFlags:   | string[]
-     | Record<string, FallbackFlagOverride>;
   feedback: FeedbackOptions;
   logger: Logger;
   offline: boolean;
@@ -3810,25 +3800,6 @@ Native wrapper already injects a transport automatically.
 <td>
 
 If set, flags will be cached between page loads for this duration
-
-</td>
-</tr>
-<tr>
-<td>
-
-`fallbackFlags`?
-
-</td>
-<td>
-
-  \| `string`[]
-  \| [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, [`FallbackFlagOverride`](../../../supported-languages/browser-sdk/globals.md#fallbackflagoverride)\>
-
-</td>
-<td>
-
-Value-only startup fallbacks. An array enables the listed Boolean flags.
-Fallback values never identify an authored selection.
 
 </td>
 </tr>

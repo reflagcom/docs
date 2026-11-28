@@ -3626,8 +3626,6 @@ type ClientOptions = {
   cacheStrategy: CacheStrategy;
   configFile: string;
   emitEvaluationEvents: boolean;
-  fallbackFlags:   | TypedFlagKey[]
-     | FlagOverrides;
   fetchTimeoutMs: number;
   flagOverrides:   | FlagOverrides
      | FlagOverridesFn;
@@ -3741,24 +3739,6 @@ Use flagsSyncMode.
 **Deprecated**
 
 Evaluation events are not emitted.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="fallbackflags"></a> `fallbackFlags`?
-
-</td>
-<td>
-
-  \| [`TypedFlagKey`](../../../supported-languages/node-sdk/globals.md#typedflagkey)[]
-  \| [`FlagOverrides`](../../../supported-languages/node-sdk/globals.md#flagoverrides)
-
-</td>
-<td>
-
-Value-only startup fallbacks. Prefer a complete saved collection.
 
 </td>
 </tr>
