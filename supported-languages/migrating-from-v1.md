@@ -12,6 +12,7 @@ Version 2 of the Browser, React, React Native, Vue and Node.js SDKs changes how 
 - **Move legacy Remote config to a new Multivariate flag.** Existing configs aren't converted automatically; read the new flag's value instead of `.config.payload`.
 - **Tracking and feedback are separate.** They have their own hooks and client methods instead of being returned with a flag.
 - **React's `useFlag()` no longer suspends.** Use `useFlagSuspense()` when you want Suspense.
+- **The `fallbackFlags` option is removed.** Pass a default to each flag read instead.
 - **v1 bootstrap data, fallback snapshots and generated types can't be reused in v2.** Rebuild snapshots and regenerate types.
 
 For mobile rollouts, see [React Native](#react-native). OpenFeature and the Management SDK aren't covered by this guide.
@@ -177,11 +178,26 @@ export function getBootstrapData(context: ContextWithTracking) {
 
 Saved state doesn't carry over. The Browser SDK starts with a fresh cache and no overrides, and Node.js fallback providers store v2 snapshots separately from v1 ones. Let a v2 process fetch flags once to save a new snapshot; don't rename v1 snapshot files.
 
-## 6. Regenerate types and review overrides
+## 6. Regenerate types and replace fallbacks
 
 If you generate flag types, use CLI v2, rerun `reflag flags types` and replace the old declarations. Don't keep v1 and v2 declarations in the same project. You don't need types for the `@reflag/node-sdk-v1` alias. See [Type safety](../product-handbook/type-safety.md).
 
 Overrides and static fallback values are now plain values, such as `true` or `{ maxItems: 5 }`. In the Browser SDK, `undefined` removes an override, while `null` sets the value to `null`. Run your offline and outage tests against v2 before upgrading production.
+
+### Replace `fallbackFlags`
+
+The `fallbackFlags` option is removed. Instead, pass the value you want as the default of each read. It's returned whenever the flag has no value, for example offline or when flags can't be fetched:
+
+```ts
+// v1
+new ReflagClient({ publishableKey, fallbackFlags: ["huddles"] });
+
+// v2
+reflag.getFlag("huddles", true);
+useFlag("huddles", true);
+```
+
+On the server, use a [fallback provider](node-sdk/README.md#fallback-providers) to keep evaluating flags when Reflag can't be reached.
 
 ## React Native
 
