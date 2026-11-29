@@ -13,10 +13,6 @@ pagination:
   visible: true
 ---
 
-{% hint style="info" %}
-**Independent SDK compatibility.** This React Native release uses React/Browser protocol v2. Follow the [matching React documentation](../../../supported-languages/react-sdk/README.md) and use a [matching Node SDK](../../../supported-languages/node-sdk/README.md) for bootstrap. Do not pass protocol-v2 bootstrap into a v1 consumer.
-{% endhint %}
-
 # Reflag React Native SDK v2 <a href="#reflag-react-native-sdk-v2" id="reflag-react-native-sdk-v2"></a>
 
 React Native providers and hooks for Boolean and multivariate flags. Built on the matching React v2 SDK, with AsyncStorage persistence and a native SSE transport included.

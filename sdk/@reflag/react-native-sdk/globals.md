@@ -13,10 +13,6 @@ pagination:
   visible: true
 ---
 
-{% hint style="info" %}
-**Independent SDK compatibility.** This React Native release uses React/Browser protocol v2. Follow the [matching React documentation](../../../supported-languages/react-sdk/README.md) and use a [matching Node SDK](../../../supported-languages/node-sdk/README.md) for bootstrap. Do not pass protocol-v2 bootstrap into a v1 consumer.
-{% endhint %}
-
 # @reflag/react-native-sdk <a href="#reflagreact-native-sdk" id="reflagreact-native-sdk"></a>
 
 ## Interfaces <a href="#interfaces" id="interfaces"></a>
