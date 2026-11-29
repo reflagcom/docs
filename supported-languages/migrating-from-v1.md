@@ -13,7 +13,7 @@ Version 2 of the Browser, React, React Native, Vue and Node.js SDKs changes how 
 - **Tracking and feedback are separate.** They have their own hooks and client methods instead of being returned with a flag.
 - **React's `useFlag()` no longer suspends.** Use `useFlagSuspense()` when you want Suspense.
 - **The `fallbackFlags` option is removed.** Pass a default to each flag read instead.
-- **`useOptInFlags()` returns `setOptIn`.** Opt-in entries include the flag's `value` instead of `isEnabled`.
+- **`useOptInFlags()` returns `setOptIn`.** Opt-in entries have a Boolean `value` instead of `isEnabled`.
 - **Feature-named aliases are removed.** Use `useFlag()`, `getFlag()` and `getFlags()`.
 - **v1 bootstrap data, fallback snapshots and generated types can't be reused in v2.** Rebuild snapshots and regenerate types.
 
@@ -126,7 +126,7 @@ In Browser and Node.js, call `track()` on the client. For Browser feedback, use 
 - React's second `useFlag()` argument is the fallback value, not `{ suspense: ... }` options.
 - Vue returns a ref containing the direct value; use `useIsLoading()` or the provider's loading slot for loading presentation.
 - `useOptInFlags()` also returns `setOptIn`, so you don't need `useSetOptIn()`. `useSetOptIn()` still works but is deprecated.
-- Opt-in entries include the flag's `value` instead of `isEnabled`. In v1, `isEnabled` was only `true` for Boolean flags that were on; check `value === true` for the same result.
+- Opt-in entries have a Boolean `value` instead of `isEnabled`.
 
 ## 5. Upgrade bootstrap and saved state together
 
