@@ -9,7 +9,7 @@
 * [Overview](supported-languages/overview.md)
 * [React SDK](supported-languages/react-sdk/README.md)
   * [Reference](supported-languages/react-sdk/globals.md)
-* [React Native SDK (beta)](supported-languages/react-native-sdk/README.md)
+* [React Native SDK](supported-languages/react-native-sdk/README.md)
   * [Reference](supported-languages/react-native-sdk/globals.md)
 * [Vue SDK](supported-languages/vue-sdk/README.md)
   * [Reference](supported-languages/vue-sdk/globals.md)

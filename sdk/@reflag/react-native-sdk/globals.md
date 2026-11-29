@@ -14,7 +14,7 @@ pagination:
 ---
 
 {% hint style="info" %}
-**Independent SDK compatibility.** This React Native release uses React/Browser protocol v1. Follow the [matching React documentation](../../../legacy/v1/react-sdk/README.md) and use a [matching Node SDK](../../../legacy/v1/node-sdk/README.md) for bootstrap. Do not pass protocol-v2 bootstrap into a v1 consumer.
+**Independent SDK compatibility.** This React Native release uses React/Browser protocol v2. Follow the [matching React documentation](../../../supported-languages/react-sdk/README.md) and use a [matching Node SDK](../../../supported-languages/node-sdk/README.md) for bootstrap. Do not pass protocol-v2 bootstrap into a v1 consumer.
 {% endhint %}
 
 # @reflag/react-native-sdk <a href="#reflagreact-native-sdk" id="reflagreact-native-sdk"></a>
@@ -23,7 +23,7 @@ pagination:
 
 ### CheckEvent <a href="#checkevent" id="checkevent"></a>
 
-Event representing checking the flag evaluation result
+A root read records selection identity, never its JSON payload.
 
 #### Properties <a href="#properties" id="properties"></a>
 
@@ -32,7 +32,6 @@ Event representing checking the flag evaluation result
 <tr>
 <th>Property</th>
 <th>Type</th>
-<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -44,29 +43,79 @@ Event representing checking the flag evaluation result
 </td>
 <td>
 
-`"check-is-enabled"` \| `"check-config"`
-
-</td>
-<td>
-
-`check-is-enabled` means `isEnabled` was checked, `check-config` means `config` was checked.
+`"check"`
 
 </td>
 </tr>
 <tr>
 <td>
 
-<a id="evaluationerrors"></a> `evaluationErrors?`
+<a id="evalcontext"></a> `evalContext?`
 
 </td>
 <td>
 
-\{ `code`: `string`; `field`: `string`; `message`: `string`; `operator`: `string`; \}[]
+[`ReflagContext`](../../../supported-languages/browser-sdk/globals.md#reflagcontext)
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="evalerrors"></a> `evalErrors?`
 
 </td>
 <td>
 
-Non-fatal diagnostics produced while evaluating the flag.
+[`EvaluationError`](../../../supported-languages/browser-sdk/globals.md#evaluationerror)[]
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="evalmissingfields"></a> `evalMissingFields?`
+
+</td>
+<td>
+
+`string`[]
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="evalresult"></a> `evalResult?`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="evalruleresults"></a> `evalRuleResults?`
+
+</td>
+<td>
+
+`boolean`[]
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="flagstateversion"></a> `flagStateVersion?`
+
+</td>
+<td>
+
+`number`
 
 </td>
 </tr>
@@ -81,83 +130,16 @@ Non-fatal diagnostics produced while evaluating the flag.
 `string`
 
 </td>
-<td>
-
-Flag key.
-
-</td>
 </tr>
 <tr>
 <td>
 
-<a id="missingcontextfields"></a> ~~`missingContextFields?`~~
+<a id="sourceversionid"></a> `sourceVersionId?`
 
 </td>
 <td>
 
-`string`[]
-
-</td>
-<td>
-
-Missing context fields.
-
-**Deprecated**
-
-Use `evaluationErrors` and check for `MISSING_CONTEXT_FIELD`.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="ruleevaluationresults"></a> `ruleEvaluationResults?`
-
-</td>
-<td>
-
-`boolean`[]
-
-</td>
-<td>
-
-Rule evaluation results.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="value"></a> `value?`
-
-</td>
-<td>
-
- \| `boolean` \| \{ `key`: `string`; `payload`: `any`; \}
-
-</td>
-<td>
-
-Result of flag or configuration evaluation.
-If `action` is `check-is-enabled`, this is the result of the flag evaluation and `value` is a boolean.
-If `action` is `check-config`, this is the result of the configuration evaluation.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="version"></a> `version?`
-
-</td>
-<td>
-
-`number`
-
-</td>
-<td>
-
-Version of targeting rules.
+`string`
 
 </td>
 </tr>
@@ -228,158 +210,9 @@ Company name
 
 ***
 
-### Flag\<TConfig\> <a href="#flagtconfig" id="flagtconfig"></a>
-
-Describes a feature
-
-#### Type Parameters <a href="#type-parameters" id="type-parameters"></a>
-
-<table>
-<thead>
-<tr>
-<th>Type Parameter</th>
-<th>Default type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`TConfig` *extends* [`FlagType`](../../../supported-languages/react-native-sdk/globals.md#flagtype)\[`"config"`\]
-
-</td>
-<td>
-
-[`EmptyFlagRemoteConfig`](../../../supported-languages/react-native-sdk/globals.md#emptyflagremoteconfig)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Properties <a href="#properties-2" id="properties-2"></a>
-
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-<a id="config"></a> `config`
-
-</td>
-<td>
-
- \| [`EmptyFlagRemoteConfig`](../../../supported-languages/react-native-sdk/globals.md#emptyflagremoteconfig) \| \{ `key`: `string`; \} & `TConfig`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="isenabled"></a> `isEnabled`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-If the feature is enabled.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="isloading"></a> `isLoading`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-If the feature is loading.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="key-1"></a> `key`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-The key of the feature.
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="requestfeedback"></a> `requestFeedback`
-
-</td>
-<td>
-
-(`opts`: [`RequestFeedbackOptions`](../../../supported-languages/react-native-sdk/globals.md#requestfeedbackoptions)) => `void`
-
-</td>
-<td>
-
-Request feedback from the user.
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Methods <a href="#methods" id="methods"></a>
-
-### track() <a href="#track" id="track"></a>
-
-```ts
-track():
-  | undefined
-  | Promise<
-  | undefined
-| Response>
-```
-
-Track feature usage in Reflag.
-
-###### Returns <a href="#returns" id="returns"></a>
-
-  \| `undefined`
-  \| [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
-  \| `undefined`
-  \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)\>
-
-***
-
 ### Flags <a href="#flags" id="flags"></a>
+
+Optional key/value registration; singular reads infer their type from defaults.
 
 ***
 
@@ -395,7 +228,7 @@ Id should always be present so that it can be referenced to an existing user.
 [key: string]: ContextValue
 ```
 
-#### Properties <a href="#properties-3" id="properties-3"></a>
+#### Properties <a href="#properties-2" id="properties-2"></a>
 
 <table>
 <thead>
@@ -488,7 +321,7 @@ type BootstrappedFlags = BootstrappedState & {
 </td>
 <td>
 
-[`RawFlags`](../../../legacy/v1/browser-sdk/globals.md#rawflags)
+[`RawFlags`](../../../supported-languages/browser-sdk/globals.md#rawflags)
 
 </td>
 </tr>
@@ -497,175 +330,63 @@ type BootstrappedFlags = BootstrappedState & {
 
 ***
 
-### EmptyFlagRemoteConfig <a href="#emptyflagremoteconfig" id="emptyflagremoteconfig"></a>
+### FlagDefaultValue <a href="#flagdefaultvalue" id="flagdefaultvalue"></a>
 
 ```ts
-type EmptyFlagRemoteConfig = {
-  key: undefined;
-  payload: undefined;
-};
+type FlagDefaultValue =
+  | null
+  | boolean
+  | number
+  | string
+  | readonly FlagDefaultValue[]
+| {};
 ```
-
-#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
-
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-<a id="key-2"></a> `key`
-
-</td>
-<td>
-
-`undefined`
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="payload"></a> `payload`
-
-</td>
-<td>
-
-`undefined`
-
-</td>
-</tr>
-</tbody>
-</table>
 
 ***
 
 ### FlagKey <a href="#flagkey" id="flagkey"></a>
 
 ```ts
-type FlagKey = keyof TypedFlags;
+type FlagKey = keyof Flags extends never ? string : Extract<keyof Flags, string>;
 ```
 
 ***
 
-### FlagRemoteConfig <a href="#flagremoteconfig" id="flagremoteconfig"></a>
+### FlagValue <a href="#flagvalue" id="flagvalue"></a>
 
 ```ts
-type FlagRemoteConfig =
-  | {
-  key: string;
-  payload: any;
- }
-  | EmptyFlagRemoteConfig;
+type FlagValue =
+  | null
+  | boolean
+  | number
+  | string
+  | FlagValue[]
+| {};
 ```
 
-A remotely managed configuration value for a feature.
+***
 
-#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
+### FlagValueFromDefault\<T\> <a href="#flagvaluefromdefaultt" id="flagvaluefromdefaultt"></a>
 
-\{
-  `key`: `string`;
-  `payload`: `any`;
- \}
+```ts
+type FlagValueFromDefault<T> = T extends null ? FlagValue : T extends boolean ? boolean : T extends number ? number : T extends string ? string : T extends readonly infer Element[] ? [Element] extends [never] ? FlagValue[] : FlagValueFromDefault<Element>[] : T extends object ? { -readonly [Key in keyof T]: FlagValueFromDefault<T[Key]> } : never;
+```
+
+Widen literals and return mutable copies. Null requests arbitrary JSON.
+
+#### Type Parameters <a href="#type-parameters" id="type-parameters"></a>
 
 <table>
 <thead>
 <tr>
-<th>Name</th>
-<th>Type</th>
-<th>Description</th>
+<th>Type Parameter</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>
 
-`key`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-The key of the matched configuration value.
-
-</td>
-</tr>
-<tr>
-<td>
-
-`payload`
-
-</td>
-<td>
-
-`any`
-
-</td>
-<td>
-
-The optional user-supplied payload data.
-
-</td>
-</tr>
-</tbody>
-</table>
-
-[`EmptyFlagRemoteConfig`](../../../supported-languages/react-native-sdk/globals.md#emptyflagremoteconfig)
-
-***
-
-### FlagType <a href="#flagtype" id="flagtype"></a>
-
-```ts
-type FlagType = {
-  config: {
-     payload: any;
-    };
-};
-```
-
-#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
-
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-<a id="config-1"></a> `config`?
-
-</td>
-<td>
-
-\{
-  `payload`: `any`;
- \}
-
-</td>
-</tr>
-<tr>
-<td>
-
-`config.payload`
-
-</td>
-<td>
-
-`any`
+`T`
 
 </td>
 </tr>
@@ -684,11 +405,11 @@ type OptInFlag = Omit<import("@reflag/browser-sdk").OptInFlag, "key"> & {
 
 An opt-in-enabled flag for the generated React SDK flag definitions.
 
-Includes all fields from [BrowserOptInFlag](../../../legacy/v1/browser-sdk/globals.md#optinflag): `name`, `description`,
+Includes all fields from [@reflag/browser-sdk!OptInFlag](../../../supported-languages/browser-sdk/globals.md#optinflag): `name`, `description`,
 `isEnabled`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](../../../supported-languages/react-native-sdk/globals.md#flagkey) type.
 
-#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
+#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
 
 <table>
 <thead>
@@ -718,7 +439,7 @@ Only `key` is narrowed to the generated [FlagKey](../../../supported-languages/r
 ### RawFlags <a href="#rawflags" id="rawflags"></a>
 
 ```ts
-type RawFlags = Record<FlagKey, RawFlag>;
+type RawFlags = RawFlags;
 ```
 
 Describes a collection of evaluated raw flags.
@@ -735,7 +456,7 @@ type ReflagBootstrappedProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
+#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
 
 <table>
 <thead>
@@ -779,7 +500,7 @@ type ReflagClientProviderProps = Omit<ReflagPropsBase, "debug" | "logger"> & {
 
 Props for the ReflagClientProvider.
 
-#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
+#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
 
 <table>
 <thead>
@@ -797,7 +518,7 @@ Props for the ReflagClientProvider.
 </td>
 <td>
 
-[`ReflagClient`](../../../legacy/v1/browser-sdk/globals.md#reflagclient)
+[`ReflagClient`](../../../supported-languages/browser-sdk/globals.md#reflagclient)
 
 </td>
 </tr>
@@ -838,7 +559,7 @@ type ReflagProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagProvider.
 
-#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
+#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
 
 <table>
 <thead>
@@ -879,7 +600,7 @@ Use `context` instead, this property will be removed in the next major version
 </td>
 <td>
 
-[`ReflagContext`](../../../legacy/v1/browser-sdk/globals.md#reflagcontext)
+[`ReflagContext`](../../../supported-languages/browser-sdk/globals.md#reflagcontext)
 
 </td>
 <td>
@@ -953,7 +674,7 @@ type ReflagPropsBase = {
 
 Base props for the ReflagProvider and ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
+#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
 
 <table>
 <thead>
@@ -1040,7 +761,7 @@ A React component to show while the client is initializing.
 </td>
 <td>
 
-[`Logger`](../../../legacy/v1/browser-sdk/globals.md#logger)
+[`Logger`](../../../supported-languages/browser-sdk/globals.md#logger)
 
 </td>
 <td>
@@ -1064,9 +785,8 @@ If both `logger` and `debug` are provided, `logger` takes precedence.
 </td>
 <td>
 
-Set to `true` to make `useFlag` and `useOptInFlags` suspend while their
-required flag data is loading. Components that call either hook must be
-wrapped in a React `<Suspense>` boundary.
+Set to `true` to make `useOptInFlags` suspend while its metadata loads.
+Use `useFlagSuspense` for suspending direct-value reads.
 
 </td>
 </tr>
@@ -1094,7 +814,7 @@ type SetOptInOptions = {
 
 Options for changing the current user or company's opt-in membership.
 
-#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
 
 <table>
 <thead>
@@ -1154,7 +874,7 @@ type StorageAdapter = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
+#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
 
 <table>
 <thead>
@@ -1217,7 +937,7 @@ type TrackEvent = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-11" id="type-declaration-11"></a>
+#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
 
 <table>
 <thead>
@@ -1284,27 +1004,20 @@ type TrackEvent = {
 ### TypedFlags <a href="#typedflags" id="typedflags"></a>
 
 ```ts
-type TypedFlags = keyof Flags extends never ? Record<string, Flag> : { [TypedFlagKey in keyof Flags]: Flags[TypedFlagKey] extends FlagType ? Flag<Flags[TypedFlagKey]["config"]> : Flag };
+type TypedFlags = keyof Flags extends never ? Record<string, FlagValue | undefined> : { [Key in keyof Flags]: Flags[Key] | undefined };
 ```
-
-Describes a collection of evaluated feature.
-
-#### Remarks <a href="#remarks" id="remarks"></a>
-
-This types falls back to a generic Record<string, Flag> if the Flags interface
-has not been extended.
 
 ***
 
-### UseFlagOptions <a href="#useflagoptions" id="useflagoptions"></a>
+### UseOptInFlagsOptions <a href="#useoptinflagsoptions" id="useoptinflagsoptions"></a>
 
 ```ts
-type UseFlagOptions = {
-  suspense: boolean;
+type UseOptInFlagsOptions = {
+  suspense?: boolean;
 };
 ```
 
-#### Type declaration <a href="#type-declaration-12" id="type-declaration-12"></a>
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
 
 <table>
 <thead>
@@ -1328,8 +1041,67 @@ type UseFlagOptions = {
 </td>
 <td>
 
-Override the provider suspense setting for this `useFlag` call.
-When true, `useFlag` throws a promise while flags are loading.
+Override the provider suspense setting for this `useOptInFlags` call.
+When true, `useOptInFlags` throws a promise while opt-in flags are loading.
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
+### UseOptInFlagsResult <a href="#useoptinflagsresult" id="useoptinflagsresult"></a>
+
+```ts
+type UseOptInFlagsResult = {
+  flags: OptInFlag[];
+  isLoading: boolean;
+};
+```
+
+#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="flags-1"></a> `flags`
+
+</td>
+<td>
+
+[`OptInFlag`](../../../supported-languages/react-native-sdk/globals.md#optinflag)[]
+
+</td>
+<td>
+
+Opt-in-enabled flags for the current context.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="isloading"></a> `isLoading`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Whether a bootstrapped provider is fetching opt-in metadata.
 
 </td>
 </tr>
@@ -1369,7 +1141,7 @@ function ReflagBootstrappedProvider(props: ReflagBootstrappedProps): Element
 </tbody>
 </table>
 
-#### Returns <a href="#returns-1" id="returns-1"></a>
+#### Returns <a href="#returns" id="returns"></a>
 
 `Element`
 
@@ -1406,7 +1178,7 @@ function ReflagClientProvider(__namedParameters: ReflagClientProviderProps): Rea
 </tbody>
 </table>
 
-#### Returns <a href="#returns-2" id="returns-2"></a>
+#### Returns <a href="#returns-1" id="returns-1"></a>
 
 `React.JSX.Element`
 
@@ -1443,7 +1215,7 @@ function ReflagProvider(props: ReflagProps): Element
 </tbody>
 </table>
 
-#### Returns <a href="#returns-3" id="returns-3"></a>
+#### Returns <a href="#returns-2" id="returns-2"></a>
 
 `Element`
 
@@ -1459,9 +1231,9 @@ Returns the current `ReflagClient` used by the `ReflagProvider`.
 
 This is useful if you need to access the `ReflagClient` outside of the `ReflagProvider`.
 
-#### Returns <a href="#returns-4" id="returns-4"></a>
+#### Returns <a href="#returns-3" id="returns-3"></a>
 
-[`ReflagClient`](../../../legacy/v1/browser-sdk/globals.md#reflagclient)
+[`ReflagClient`](../../../supported-languages/browser-sdk/globals.md#reflagclient)
 
 The `ReflagClient`.
 
@@ -1480,30 +1252,19 @@ function App() {
 
 ### ~~useFeature()~~ <a href="#usefeature" id="usefeature"></a>
 
+#### Deprecated <a href="#deprecated" id="deprecated"></a>
+
+Use useFlag.
+
+#### Call Signature <a href="#call-signature" id="call-signature"></a>
+
 ```ts
-function useFeature<TKey>(key: TKey, options?: UseFlagOptions): Flag<EmptyFlagRemoteConfig>
+function useFeature(key: string, defaultValue?: undefined): boolean
 ```
 
-#### Type Parameters <a href="#type-parameters-1" id="type-parameters-1"></a>
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
 
-<table>
-<thead>
-<tr>
-<th>Type Parameter</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`TKey` *extends* `string`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Parameters <a href="#parameters-3" id="parameters-3"></a>
+### Parameters <a href="#parameters-3" id="parameters-3"></a>
 
 <table>
 <thead>
@@ -1521,71 +1282,197 @@ function useFeature<TKey>(key: TKey, options?: UseFlagOptions): Flag<EmptyFlagRe
 </td>
 <td>
 
-`TKey`
+`string`
 
 </td>
 </tr>
 <tr>
 <td>
 
-`options`?
+`defaultValue`?
 
 </td>
 <td>
 
-[`UseFlagOptions`](../../../supported-languages/react-native-sdk/globals.md#useflagoptions)
+`undefined`
 
 </td>
 </tr>
 </tbody>
 </table>
 
-#### Returns <a href="#returns-5" id="returns-5"></a>
+### Returns <a href="#returns-4" id="returns-4"></a>
 
-[`Flag`](../../../supported-languages/react-native-sdk/globals.md#flagtconfig)\<[`EmptyFlagRemoteConfig`](../../../supported-languages/react-native-sdk/globals.md#emptyflagremoteconfig)\>
+`boolean`
 
-#### Deprecated <a href="#deprecated" id="deprecated"></a>
+### Deprecated <a href="#deprecated-1" id="deprecated-1"></a>
 
-use `useFlag` instead
+Use useFlag.
+
+#### Call Signature <a href="#call-signature-1" id="call-signature-1"></a>
+
+```ts
+function useFeature<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+
+### Type Parameters <a href="#type-parameters-1" id="type-parameters-1"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Key` *extends* `string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-4" id="parameters-4"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`Key`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-5" id="returns-5"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
+
+### Deprecated <a href="#deprecated-2" id="deprecated-2"></a>
+
+Use useFlag.
+
+#### Call Signature <a href="#call-signature-2" id="call-signature-2"></a>
+
+```ts
+function useFeature<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+
+### Type Parameters <a href="#type-parameters-2" id="type-parameters-2"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-5" id="parameters-5"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-6" id="returns-6"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
+
+### Deprecated <a href="#deprecated-3" id="deprecated-3"></a>
+
+Use useFlag.
 
 ***
 
 ### useFlag() <a href="#useflag" id="useflag"></a>
 
-```ts
-function useFlag<TKey>(key: TKey, options?: UseFlagOptions): TypedFlags[TKey]
-```
-
-Returns the state of a given feature for the current context, e.g.
+#### Call Signature <a href="#call-signature-3" id="call-signature-3"></a>
 
 ```ts
-function HuddleButton() {
-  const {isEnabled, config: { payload }, track} = useFlag("huddle");
-  if (isEnabled) {
-   return <button onClick={() => track()}>{payload?.buttonTitle ?? "Start Huddle"}</button>;
-}
+function useFlag(key: string, defaultValue?: undefined): boolean
 ```
 
-#### Type Parameters <a href="#type-parameters-2" id="type-parameters-2"></a>
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
 
-<table>
-<thead>
-<tr>
-<th>Type Parameter</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`TKey` *extends* `string`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Parameters <a href="#parameters-4" id="parameters-4"></a>
+### Parameters <a href="#parameters-6" id="parameters-6"></a>
 
 <table>
 <thead>
@@ -1603,28 +1490,367 @@ function HuddleButton() {
 </td>
 <td>
 
-`TKey`
+`string`
 
 </td>
 </tr>
 <tr>
 <td>
 
-`options`?
+`defaultValue`?
 
 </td>
 <td>
 
-[`UseFlagOptions`](../../../supported-languages/react-native-sdk/globals.md#useflagoptions)
+`undefined`
 
 </td>
 </tr>
 </tbody>
 </table>
 
-#### Returns <a href="#returns-6" id="returns-6"></a>
+### Returns <a href="#returns-7" id="returns-7"></a>
 
-[`TypedFlags`](../../../supported-languages/react-native-sdk/globals.md#typedflags)\[`TKey`\]
+`boolean`
+
+#### Call Signature <a href="#call-signature-4" id="call-signature-4"></a>
+
+```ts
+function useFlag<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+
+### Type Parameters <a href="#type-parameters-3" id="type-parameters-3"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Key` *extends* `string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-7" id="parameters-7"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`Key`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-8" id="returns-8"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
+
+#### Call Signature <a href="#call-signature-5" id="call-signature-5"></a>
+
+```ts
+function useFlag<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+
+### Type Parameters <a href="#type-parameters-4" id="type-parameters-4"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-8" id="parameters-8"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-9" id="returns-9"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
+
+***
+
+### useFlagSuspense() <a href="#useflagsuspense" id="useflagsuspense"></a>
+
+#### Call Signature <a href="#call-signature-6" id="call-signature-6"></a>
+
+```ts
+function useFlagSuspense(key: string, defaultValue?: undefined): boolean
+```
+
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
+
+### Parameters <a href="#parameters-9" id="parameters-9"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`?
+
+</td>
+<td>
+
+`undefined`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-10" id="returns-10"></a>
+
+`boolean`
+
+#### Call Signature <a href="#call-signature-7" id="call-signature-7"></a>
+
+```ts
+function useFlagSuspense<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
+
+### Type Parameters <a href="#type-parameters-5" id="type-parameters-5"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Key` *extends* `string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-10" id="parameters-10"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`Key`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-11" id="returns-11"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
+
+#### Call Signature <a href="#call-signature-8" id="call-signature-8"></a>
+
+```ts
+function useFlagSuspense<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
+```
+
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
+
+### Type Parameters <a href="#type-parameters-6" id="type-parameters-6"></a>
+
+<table>
+<thead>
+<tr>
+<th>Type Parameter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Parameters <a href="#parameters-11" id="parameters-11"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`defaultValue`
+
+</td>
+<td>
+
+`Default`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+### Returns <a href="#returns-12" id="returns-12"></a>
+
+[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
 
 ***
 
@@ -1638,7 +1864,7 @@ Returns a boolean indicating if the Reflag client is loading.
 You can use this to check if the Reflag client is loading at any point in your application.
 Initially, the value will be true until the client is initialized.
 
-#### Returns <a href="#returns-7" id="returns-7"></a>
+#### Returns <a href="#returns-13" id="returns-13"></a>
 
 `boolean`
 
@@ -1667,7 +1893,7 @@ function useOnEvent<THookType>(
 
 Attach a callback handler to client events to act on changes. It automatically disposes itself on unmount.
 
-#### Type Parameters <a href="#type-parameters-3" id="type-parameters-3"></a>
+#### Type Parameters <a href="#type-parameters-7" id="type-parameters-7"></a>
 
 <table>
 <thead>
@@ -1679,14 +1905,14 @@ Attach a callback handler to client events to act on changes. It automatically d
 <tr>
 <td>
 
-`THookType` *extends* keyof [`HookArgs`](../../../legacy/v1/browser-sdk/globals.md#hookargs)
+`THookType` *extends* keyof [`HookArgs`](../../../supported-languages/browser-sdk/globals.md#hookargs)
 
 </td>
 </tr>
 </tbody>
 </table>
 
-#### Parameters <a href="#parameters-5" id="parameters-5"></a>
+#### Parameters <a href="#parameters-12" id="parameters-12"></a>
 
 <table>
 <thead>
@@ -1722,7 +1948,7 @@ The event to listen to.
 </td>
 <td>
 
-(`arg0`: [`HookArgs`](../../../legacy/v1/browser-sdk/globals.md#hookargs)\[`THookType`\]) => `void`
+(`arg0`: [`HookArgs`](../../../supported-languages/browser-sdk/globals.md#hookargs)\[`THookType`\]) => `void`
 
 </td>
 <td>
@@ -1739,7 +1965,7 @@ The function to call when the event is triggered.
 </td>
 <td>
 
-[`ReflagClient`](../../../legacy/v1/browser-sdk/globals.md#reflagclient)
+[`ReflagClient`](../../../supported-languages/browser-sdk/globals.md#reflagclient)
 
 </td>
 <td>
@@ -1751,7 +1977,7 @@ The Reflag client to listen to. If not provided, the client will be retrieved fr
 </tbody>
 </table>
 
-#### Returns <a href="#returns-8" id="returns-8"></a>
+#### Returns <a href="#returns-14" id="returns-14"></a>
 
 `void`
 
@@ -1784,7 +2010,7 @@ of returning a loading result. A Suspense boundary alone does not enable it.
 If fetching opt-in metadata fails, loading ends without exposing an error.
 Call `refresh()` on the client returned by [useClient](../../../supported-languages/react-native-sdk/globals.md#useclient) to retry.
 
-#### Parameters <a href="#parameters-6" id="parameters-6"></a>
+#### Parameters <a href="#parameters-13" id="parameters-13"></a>
 
 <table>
 <thead>
@@ -1802,16 +2028,16 @@ Call `refresh()` on the client returned by [useClient](../../../supported-langua
 </td>
 <td>
 
-[`UseOptInFlagsOptions`](../../../legacy/v1/react-sdk/globals.md#useoptinflagsoptions)
+[`UseOptInFlagsOptions`](../../../supported-languages/react-native-sdk/globals.md#useoptinflagsoptions)
 
 </td>
 </tr>
 </tbody>
 </table>
 
-#### Returns <a href="#returns-9" id="returns-9"></a>
+#### Returns <a href="#returns-15" id="returns-15"></a>
 
-[`UseOptInFlagsResult`](../../../legacy/v1/react-sdk/globals.md#useoptinflagsresult)
+[`UseOptInFlagsResult`](../../../supported-languages/react-native-sdk/globals.md#useoptinflagsresult)
 
 ***
 
@@ -1824,7 +2050,7 @@ function useRequestFeedback(): (options: RequestFeedbackData) => void
 Returns a function to open up the feedback form
 Note: When calling `useRequestFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/b4fe5b3d9386b87c6546175c323862d9878e1430/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
+See [link](https://github.com/reflagcom/javascript/blob/524f49cd177e3c7d7e59bad89cb29025218a4c65/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
 
 ```ts
 const requestFeedback = useRequestFeedback();
@@ -1834,11 +2060,11 @@ reflag.requestFeedback({
 });
 ```
 
-#### Returns <a href="#returns-10" id="returns-10"></a>
+#### Returns <a href="#returns-16" id="returns-16"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-7" id="parameters-7"></a>
+### Parameters <a href="#parameters-14" id="parameters-14"></a>
 
 <table>
 <thead>
@@ -1856,14 +2082,14 @@ reflag.requestFeedback({
 </td>
 <td>
 
-[`RequestFeedbackData`](../../../legacy/v1/browser-sdk/globals.md#requestfeedbackdata)
+[`RequestFeedbackData`](../../../supported-languages/browser-sdk/globals.md#requestfeedbackdata)
 
 </td>
 </tr>
 </tbody>
 </table>
 
-### Returns <a href="#returns-11" id="returns-11"></a>
+### Returns <a href="#returns-17" id="returns-17"></a>
 
 `void`
 
@@ -1880,7 +2106,7 @@ function useSendFeedback(): (opts: UnassignedFeedback) => Promise<
 Returns a function to manually send feedback collected from a user.
 Note: When calling `useSendFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/b4fe5b3d9386b87c6546175c323862d9878e1430/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
+See [link](https://github.com/reflagcom/javascript/blob/524f49cd177e3c7d7e59bad89cb29025218a4c65/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
 
 ```ts
 const sendFeedback = useSendFeedback();
@@ -1892,11 +2118,11 @@ sendFeedback({
 });
 ```
 
-#### Returns <a href="#returns-12" id="returns-12"></a>
+#### Returns <a href="#returns-18" id="returns-18"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-8" id="parameters-8"></a>
+### Parameters <a href="#parameters-15" id="parameters-15"></a>
 
 <table>
 <thead>
@@ -1914,14 +2140,14 @@ sendFeedback({
 </td>
 <td>
 
-[`UnassignedFeedback`](../../../legacy/v1/browser-sdk/globals.md#unassignedfeedback)
+[`UnassignedFeedback`](../../../supported-languages/browser-sdk/globals.md#unassignedfeedback)
 
 </td>
 </tr>
 </tbody>
 </table>
 
-### Returns <a href="#returns-13" id="returns-13"></a>
+### Returns <a href="#returns-19" id="returns-19"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
@@ -1942,13 +2168,13 @@ Returns a function to set whether the current user or company has opted into a f
 Check the returned Response's `ok` property and catch promise rejections.
 HTTP failures return a non-OK Response; offline mode, invalid arguments, or
 missing scoped context return undefined. Confirmation failures can reject
-after the membership changed remotely. See [ReflagClient.setOptIn](../../../legacy/v1/browser-sdk/globals.md#setoptin).
+after the membership changed remotely. See [@reflag/browser-sdk!ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
 
-#### Returns <a href="#returns-14" id="returns-14"></a>
+#### Returns <a href="#returns-20" id="returns-20"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-9" id="parameters-9"></a>
+### Parameters <a href="#parameters-16" id="parameters-16"></a>
 
 <table>
 <thead>
@@ -1985,7 +2211,7 @@ after the membership changed remotely. See [ReflagClient.setOptIn](../../../lega
 </tbody>
 </table>
 
-### Returns <a href="#returns-15" id="returns-15"></a>
+### Returns <a href="#returns-21" id="returns-21"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
@@ -2011,11 +2237,11 @@ const track = useTrack();
 track("Started Huddle", { button: "cta" });
 ```
 
-#### Returns <a href="#returns-16" id="returns-16"></a>
+#### Returns <a href="#returns-22" id="returns-22"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-10" id="parameters-10"></a>
+### Parameters <a href="#parameters-17" id="parameters-17"></a>
 
 <table>
 <thead>
@@ -2052,7 +2278,7 @@ track("Started Huddle", { button: "cta" });
 </tbody>
 </table>
 
-### Returns <a href="#returns-17" id="returns-17"></a>
+### Returns <a href="#returns-23" id="returns-23"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
@@ -2078,11 +2304,11 @@ const updateCompany = useUpdateCompany();
 updateCompany({ plan: "enterprise" }).then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-18" id="returns-18"></a>
+#### Returns <a href="#returns-24" id="returns-24"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-11" id="parameters-11"></a>
+### Parameters <a href="#parameters-18" id="parameters-18"></a>
 
 <table>
 <thead>
@@ -2107,7 +2333,7 @@ updateCompany({ plan: "enterprise" }).then(() => console.log("Flags updated"));
 </tbody>
 </table>
 
-### Returns <a href="#returns-19" id="returns-19"></a>
+### Returns <a href="#returns-25" id="returns-25"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -2132,11 +2358,11 @@ updateOtherContext({ workspaceId: newWorkspaceId })
   .then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-20" id="returns-20"></a>
+#### Returns <a href="#returns-26" id="returns-26"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-12" id="parameters-12"></a>
+### Parameters <a href="#parameters-19" id="parameters-19"></a>
 
 <table>
 <thead>
@@ -2161,7 +2387,7 @@ updateOtherContext({ workspaceId: newWorkspaceId })
 </tbody>
 </table>
 
-### Returns <a href="#returns-21" id="returns-21"></a>
+### Returns <a href="#returns-27" id="returns-27"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -2185,11 +2411,11 @@ const updateUser = useUpdateUser();
 updateUser({ optInHuddles: "true" }).then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-22" id="returns-22"></a>
+#### Returns <a href="#returns-28" id="returns-28"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-13" id="parameters-13"></a>
+### Parameters <a href="#parameters-20" id="parameters-20"></a>
 
 <table>
 <thead>
@@ -2214,6 +2440,6 @@ updateUser({ optInHuddles: "true" }).then(() => console.log("Flags updated"));
 </tbody>
 </table>
 
-### Returns <a href="#returns-23" id="returns-23"></a>
+### Returns <a href="#returns-29" id="returns-29"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
