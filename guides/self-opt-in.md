@@ -23,13 +23,17 @@ Render the available opt-in flags and let the current user set their opt-in stat
 import { useState } from "react";
 import {
   type OptInFlag,
+  type UseOptInFlagsResult,
   useOptInFlags,
-  useSetOptIn,
 } from "@reflag/react-sdk";
 import { Spinner } from "your-component-library";
 
 function OptInPage() {
-  const { flags: optInFlags, isLoading } = useOptInFlags({ suspense: false });
+  const {
+    flags: optInFlags,
+    isLoading,
+    setOptIn,
+  } = useOptInFlags({ suspense: false });
 
   if (isLoading) {
     return <Spinner aria-label="Loading opt-in flags" />;
@@ -40,12 +44,17 @@ function OptInPage() {
   }
 
   return optInFlags.map((flag) => (
-    <OptInFlagCard key={flag.key} flag={flag} />
+    <OptInFlagCard key={flag.key} flag={flag} setOptIn={setOptIn} />
   ));
 }
 
-function OptInFlagCard({ flag }: { flag: OptInFlag }) {
-  const setOptIn = useSetOptIn();
+function OptInFlagCard({
+  flag,
+  setOptIn,
+}: {
+  flag: OptInFlag;
+  setOptIn: UseOptInFlagsResult["setOptIn"];
+}) {
   const [isUpdating, setIsUpdating] = useState(false);
   const [updateError, setUpdateError] = useState<string | null>(null);
   const label = flag.userOptedIn ? "Cancel opt-in" : `Try ${flag.name}`;
@@ -92,7 +101,7 @@ function OptInFlagCard({ flag }: { flag: OptInFlag }) {
 
 `setOptIn()` returns a promise that resolves after the SDK applies the latest flag state, confirms the membership change, and notifies components using `useOptInFlags()`. React may not have committed the resulting render yet.
 
-`useOptInFlags()` keeps the list synchronized with Reflag. `useSetOptIn()` changes the current user's opt-in by default and requires the current Reflag context to include a `user.id`.
+`useOptInFlags()` keeps the list synchronized with Reflag. Its `setOptIn()` changes the current user's opt-in by default and requires the current Reflag context to include a `user.id`.
 
 ## Company opt-in
 

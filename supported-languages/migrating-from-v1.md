@@ -13,6 +13,8 @@ Version 2 of the Browser, React, React Native, Vue and Node.js SDKs changes how 
 - **Tracking and feedback are separate.** They have their own hooks and client methods instead of being returned with a flag.
 - **React's `useFlag()` no longer suspends.** Use `useFlagSuspense()` when you want Suspense.
 - **The `fallbackFlags` option is removed.** Pass a default to each flag read instead.
+- **`useOptInFlags()` returns `setOptIn`.** Opt-in entries include the flag's `value` instead of `isEnabled`.
+- **Feature-named aliases are removed.** Use `useFlag()`, `getFlag()` and `getFlags()`.
 - **v1 bootstrap data, fallback snapshots and generated types can't be reused in v2.** Rebuild snapshots and regenerate types.
 
 For mobile rollouts, see [React Native](#react-native). OpenFeature and the Management SDK aren't covered by this guide.
@@ -88,6 +90,8 @@ Without a default, a read expects a Boolean and returns `false` if the flag is m
 
 `getFlags()` now returns an object mapping flag keys to values, such as `{ "new-editor": true }`.
 
+The feature-named aliases are removed. Replace `useFeature()` with `useFlag()`, and the Browser client's `getFeature()` and `getFeatures()` with `getFlag()` and `getFlags()`.
+
 ## 2. Migrate remote config explicitly
 
 v2 has no `.config` property. Create a Multivariate flag with a new key and shape its value around what your app reads. Use a single value for one setting or a flat object with meaningful field names for related settings. You don't need the old `{ key, payload }` wrapper. Read the new value with a default:
@@ -121,7 +125,8 @@ In Browser and Node.js, call `track()` on the client. For Browser feedback, use 
 - React `useFlag()` never suspends. Use `useFlagSuspense()` for a suspending read, or `useIsLoading()` / the provider's `loadingComponent` for loading presentation.
 - React's second `useFlag()` argument is the fallback value, not `{ suspense: ... }` options.
 - Vue returns a ref containing the direct value; use `useIsLoading()` or the provider's loading slot for loading presentation.
-- `useOptInFlags()` is unchanged: its entries still include `isEnabled` and the opt-in fields.
+- `useOptInFlags()` also returns `setOptIn`, so you don't need `useSetOptIn()`. `useSetOptIn()` still works but is deprecated.
+- Opt-in entries include the flag's `value` instead of `isEnabled`. In v1, `isEnabled` was only `true` for Boolean flags that were on; check `value === true` for the same result.
 
 ## 5. Upgrade bootstrap and saved state together
 
