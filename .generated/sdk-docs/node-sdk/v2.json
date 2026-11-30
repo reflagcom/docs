@@ -1,6 +1,6 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "b29594ddf086e63c26079e3cd173adcea1faa4d3",
+  "sourceCommit": "347d4d5892095ce32d5a65913a7b6b6246007383",
   "package": "@reflag/node-sdk",
   "version": "2.0.0-next.3",
   "files": {

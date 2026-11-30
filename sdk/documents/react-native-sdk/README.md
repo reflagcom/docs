@@ -202,13 +202,13 @@ try {
 }
 ```
 
-Each entry includes the flag's `key`, `name`, `description` and `value`, and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
+Each entry includes the flag's `key`, `name`, `description`, a Boolean `value`, and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
 
 Pass `{ suspense: true }` to `useOptInFlags()` to suspend until the list loads. It defaults to the provider's `suspense` prop.
 
 ## Examples <a href="#examples" id="examples"></a>
 
-See the [Expo](https://github.com/reflagcom/javascript/tree/b29594ddf086e63c26079e3cd173adcea1faa4d3/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/b29594ddf086e63c26079e3cd173adcea1faa4d3/packages/react-native-sdk/dev/bare-rn) example apps.
+See the [Expo](https://github.com/reflagcom/javascript/tree/347d4d5892095ce32d5a65913a7b6b6246007383/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/347d4d5892095ce32d5a65913a7b6b6246007383/packages/react-native-sdk/dev/bare-rn) example apps.
 
 ## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
 
@@ -218,11 +218,9 @@ See the [Expo](https://github.com/reflagcom/javascript/tree/b29594ddf086e63c2607
 - Replace `useFlag(key, { suspense: true })` with `useFlagSuspense(key)`, and the flag's loading property with `useIsLoading()`.
 - `useFeature()` is removed. Use `useFlag()` instead.
 - Use the `setOptIn` function returned by `useOptInFlags()`. `useSetOptIn()` still works but is deprecated.
-- Opt-in entries have the flag's `value` instead of `isEnabled`.
+- Opt-in entries have a Boolean `value` instead of `isEnabled`.
 - Remove `fallbackFlags` and pass a default to each read instead, such as `useFlag("huddles", true)`.
 - If you bootstrap from the server, upgrade the Node SDK that produces the bootstrap data to v2 at the same time.
 - If you generate type declarations, regenerate them with the v2 CLI.
-
-The OpenFeature providers still use SDK v1.
 
 See the [migration guide](https://docs.reflag.com/supported-languages/migrating-from-v1) for the full steps.

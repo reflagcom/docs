@@ -4150,7 +4150,7 @@ Offset from the nearest vertical screen edge after placement is resolved
 ```ts
 type OptInFlag = RawFlagOptIn & {
   key: string;
-  value: FlagValue | undefined;
+  value: boolean;
 };
 ```
 
@@ -4190,12 +4190,12 @@ Flag key.
 </td>
 <td>
 
-[`FlagValue`](globals.md#flagvalue) \| `undefined`
+`boolean`
 
 </td>
 <td>
 
-The flag's value for the current context, or `undefined` if it has none.
+Whether the flag is on for the current context. Opt-in flags are always Boolean.
 
 </td>
 </tr>
