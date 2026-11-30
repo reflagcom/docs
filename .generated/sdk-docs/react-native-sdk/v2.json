@@ -1,13 +1,13 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "524f49cd177e3c7d7e59bad89cb29025218a4c65",
+  "sourceCommit": "b29594ddf086e63c26079e3cd173adcea1faa4d3",
   "package": "@reflag/react-native-sdk",
   "version": "2.0.0-next.2",
   "files": {
-    "supported-languages/react-native-sdk/README.md": "f36ce77a94436e8ef98edd2449f63a1e7adbad9817f3683b6602c6d1aba82ef9",
-    "sdk/@reflag/react-native-sdk/README.md": "a31f3a79401408a29a55928d15abe7f6a031c7e22a091468ca6b54e1eb73f2a7",
-    "sdk/documents/react-native-sdk/README.md": "a31f3a79401408a29a55928d15abe7f6a031c7e22a091468ca6b54e1eb73f2a7",
-    "supported-languages/react-native-sdk/globals.md": "6767e2e3149452313895d5d7cf80e36ac87de463d136b178dca35ffe3f4459cb",
-    "sdk/@reflag/react-native-sdk/globals.md": "713d3ef175b37f2d39ab05b238fbcb1dcf0667fb42f111dc93cf2e2aeadef27b"
+    "supported-languages/react-native-sdk/README.md": "9af6715e3514ed7c9606d815ae3fc28bf702cfd35f43ef641e8eb6306afce452",
+    "sdk/@reflag/react-native-sdk/README.md": "432a3f78442586494224d432bb5ab9a2367a41f588a0193d0c111fb52020edee",
+    "sdk/documents/react-native-sdk/README.md": "432a3f78442586494224d432bb5ab9a2367a41f588a0193d0c111fb52020edee",
+    "supported-languages/react-native-sdk/globals.md": "f12f6f9829502903f7bcda70cb0666bb9a695e00f413b543b9b2eee7bab94587",
+    "sdk/@reflag/react-native-sdk/globals.md": "5bef899625b4374eac792ba2cc6344b205f64bb61c68a20b4c2026df18035b0e"
   }
 }

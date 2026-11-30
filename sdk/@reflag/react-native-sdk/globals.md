@@ -402,7 +402,7 @@ type OptInFlag = Omit<import("@reflag/browser-sdk").OptInFlag, "key"> & {
 An opt-in-enabled flag for the generated React SDK flag definitions.
 
 Includes all fields from [@reflag/browser-sdk!OptInFlag](../../../supported-languages/browser-sdk/globals.md#optinflag): `name`, `description`,
-`isEnabled`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
+`value`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](../../../supported-languages/react-native-sdk/globals.md#flagkey) type.
 
 #### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
@@ -1053,6 +1053,9 @@ When true, `useOptInFlags` throws a promise while opt-in flags are loading.
 type UseOptInFlagsResult = {
   flags: OptInFlag[];
   isLoading: boolean;
+  setOptIn: (key: FlagKey, options: SetOptInOptions) => Promise<
+     | Response
+     | undefined>;
 };
 ```
 
@@ -1098,6 +1101,30 @@ Opt-in-enabled flags for the current context.
 <td>
 
 Whether a bootstrapped provider is fetching opt-in metadata.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="setoptin"></a> `setOptIn`
+
+</td>
+<td>
+
+(`key`: [`FlagKey`](../../../supported-languages/react-native-sdk/globals.md#flagkey), `options`: [`SetOptInOptions`](../../../supported-languages/react-native-sdk/globals.md#setoptinoptions)) => [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
+  \| `undefined`\>
+
+</td>
+<td>
+
+Sets whether the current user or company has opted into a flag.
+
+Check the returned Response's `ok` property and catch promise rejections.
+HTTP failures return a non-OK Response; offline mode, invalid arguments, or
+missing scoped context return undefined. Confirmation failures can reject
+after the membership changed remotely. See [@reflag/browser-sdk!ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
 
 </td>
 </tr>
@@ -1246,16 +1273,12 @@ function App() {
 
 ***
 
-### ~~useFeature()~~ <a href="#usefeature" id="usefeature"></a>
-
-#### Deprecated <a href="#deprecated" id="deprecated"></a>
-
-Use useFlag.
+### useFlag() <a href="#useflag" id="useflag"></a>
 
 #### Call Signature <a href="#call-signature" id="call-signature"></a>
 
 ```ts
-function useFeature(key: string, defaultValue?: undefined): boolean
+function useFlag(key: string, defaultValue?: undefined): boolean
 ```
 
 Boolean-first, non-suspending reads. Supply a positional default for JSON values.
@@ -1301,14 +1324,10 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 
 `boolean`
 
-### Deprecated <a href="#deprecated-1" id="deprecated-1"></a>
-
-Use useFlag.
-
 #### Call Signature <a href="#call-signature-1" id="call-signature-1"></a>
 
 ```ts
-function useFeature<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
+function useFlag<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
 ```
 
 Boolean-first, non-suspending reads. Supply a positional default for JSON values.
@@ -1380,14 +1399,10 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 
 [`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
 
-### Deprecated <a href="#deprecated-2" id="deprecated-2"></a>
-
-Use useFlag.
-
 #### Call Signature <a href="#call-signature-2" id="call-signature-2"></a>
 
 ```ts
-function useFeature<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
+function useFlag<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
 ```
 
 Boolean-first, non-suspending reads. Supply a positional default for JSON values.
@@ -1452,21 +1467,17 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 
 [`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
 
-### Deprecated <a href="#deprecated-3" id="deprecated-3"></a>
-
-Use useFlag.
-
 ***
 
-### useFlag() <a href="#useflag" id="useflag"></a>
+### useFlagSuspense() <a href="#useflagsuspense" id="useflagsuspense"></a>
 
 #### Call Signature <a href="#call-signature-3" id="call-signature-3"></a>
 
 ```ts
-function useFlag(key: string, defaultValue?: undefined): boolean
+function useFlagSuspense(key: string, defaultValue?: undefined): boolean
 ```
 
-Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
 
 ### Parameters <a href="#parameters-6" id="parameters-6"></a>
 
@@ -1512,10 +1523,10 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 #### Call Signature <a href="#call-signature-4" id="call-signature-4"></a>
 
 ```ts
-function useFlag<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
+function useFlagSuspense<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
 ```
 
-Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
 
 ### Type Parameters <a href="#type-parameters-3" id="type-parameters-3"></a>
 
@@ -1587,10 +1598,10 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 #### Call Signature <a href="#call-signature-5" id="call-signature-5"></a>
 
 ```ts
-function useFlag<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
+function useFlagSuspense<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
 ```
 
-Boolean-first, non-suspending reads. Supply a positional default for JSON values.
+Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
 
 ### Type Parameters <a href="#type-parameters-4" id="type-parameters-4"></a>
 
@@ -1654,202 +1665,6 @@ Boolean-first, non-suspending reads. Supply a positional default for JSON values
 
 ***
 
-### useFlagSuspense() <a href="#useflagsuspense" id="useflagsuspense"></a>
-
-#### Call Signature <a href="#call-signature-6" id="call-signature-6"></a>
-
-```ts
-function useFlagSuspense(key: string, defaultValue?: undefined): boolean
-```
-
-Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
-
-### Parameters <a href="#parameters-9" id="parameters-9"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`key`
-
-</td>
-<td>
-
-`string`
-
-</td>
-</tr>
-<tr>
-<td>
-
-`defaultValue`?
-
-</td>
-<td>
-
-`undefined`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-### Returns <a href="#returns-10" id="returns-10"></a>
-
-`boolean`
-
-#### Call Signature <a href="#call-signature-7" id="call-signature-7"></a>
-
-```ts
-function useFlagSuspense<Key, Default>(key: Key, defaultValue: Default): FlagValueFromDefault<Default>
-```
-
-Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
-
-### Type Parameters <a href="#type-parameters-5" id="type-parameters-5"></a>
-
-<table>
-<thead>
-<tr>
-<th>Type Parameter</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`Key` *extends* `string`
-
-</td>
-</tr>
-<tr>
-<td>
-
-`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-### Parameters <a href="#parameters-10" id="parameters-10"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`key`
-
-</td>
-<td>
-
-`Key`
-
-</td>
-</tr>
-<tr>
-<td>
-
-`defaultValue`
-
-</td>
-<td>
-
-`Default`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-### Returns <a href="#returns-11" id="returns-11"></a>
-
-[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
-
-#### Call Signature <a href="#call-signature-8" id="call-signature-8"></a>
-
-```ts
-function useFlagSuspense<Default>(key: string, defaultValue: Default): FlagValueFromDefault<Default>
-```
-
-Wait for initialization, then read once. Missing flags use the default, not an endless suspension.
-
-### Type Parameters <a href="#type-parameters-6" id="type-parameters-6"></a>
-
-<table>
-<thead>
-<tr>
-<th>Type Parameter</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`Default` *extends* `object` \| [`FlagDefaultValue`](../../../supported-languages/react-native-sdk/globals.md#flagdefaultvalue)
-
-</td>
-</tr>
-</tbody>
-</table>
-
-### Parameters <a href="#parameters-11" id="parameters-11"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`key`
-
-</td>
-<td>
-
-`string`
-
-</td>
-</tr>
-<tr>
-<td>
-
-`defaultValue`
-
-</td>
-<td>
-
-`Default`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-### Returns <a href="#returns-12" id="returns-12"></a>
-
-[`FlagValueFromDefault`](../../../supported-languages/react-native-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
-
-***
-
 ### useIsLoading() <a href="#useisloading" id="useisloading"></a>
 
 ```ts
@@ -1860,7 +1675,7 @@ Returns a boolean indicating if the Reflag client is loading.
 You can use this to check if the Reflag client is loading at any point in your application.
 Initially, the value will be true until the client is initialized.
 
-#### Returns <a href="#returns-13" id="returns-13"></a>
+#### Returns <a href="#returns-10" id="returns-10"></a>
 
 `boolean`
 
@@ -1889,7 +1704,7 @@ function useOnEvent<THookType>(
 
 Attach a callback handler to client events to act on changes. It automatically disposes itself on unmount.
 
-#### Type Parameters <a href="#type-parameters-7" id="type-parameters-7"></a>
+#### Type Parameters <a href="#type-parameters-5" id="type-parameters-5"></a>
 
 <table>
 <thead>
@@ -1908,7 +1723,7 @@ Attach a callback handler to client events to act on changes. It automatically d
 </tbody>
 </table>
 
-#### Parameters <a href="#parameters-12" id="parameters-12"></a>
+#### Parameters <a href="#parameters-9" id="parameters-9"></a>
 
 <table>
 <thead>
@@ -1973,7 +1788,7 @@ The Reflag client to listen to. If not provided, the client will be retrieved fr
 </tbody>
 </table>
 
-#### Returns <a href="#returns-14" id="returns-14"></a>
+#### Returns <a href="#returns-11" id="returns-11"></a>
 
 `void`
 
@@ -1995,7 +1810,8 @@ useOnEvent("flagsUpdated", () => {
 function useOptInFlags(options?: UseOptInFlagsOptions): UseOptInFlagsResult
 ```
 
-Returns opt-in-enabled flags and their loading state for the current context.
+Returns opt-in-enabled flags, their loading state, and a `setOptIn` function
+for the current context.
 
 The loading state is only used with `ReflagBootstrappedProvider` while
 opt-in metadata is fetched on demand. Regular providers load opt-in metadata
@@ -2006,7 +1822,7 @@ of returning a loading result. A Suspense boundary alone does not enable it.
 If fetching opt-in metadata fails, loading ends without exposing an error.
 Call `refresh()` on the client returned by [useClient](../../../supported-languages/react-native-sdk/globals.md#useclient) to retry.
 
-#### Parameters <a href="#parameters-13" id="parameters-13"></a>
+#### Parameters <a href="#parameters-10" id="parameters-10"></a>
 
 <table>
 <thead>
@@ -2031,7 +1847,7 @@ Call `refresh()` on the client returned by [useClient](../../../supported-langua
 </tbody>
 </table>
 
-#### Returns <a href="#returns-15" id="returns-15"></a>
+#### Returns <a href="#returns-12" id="returns-12"></a>
 
 [`UseOptInFlagsResult`](../../../supported-languages/react-native-sdk/globals.md#useoptinflagsresult)
 
@@ -2046,7 +1862,7 @@ function useRequestFeedback(): (options: RequestFeedbackData) => void
 Returns a function to open up the feedback form
 Note: When calling `useRequestFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/524f49cd177e3c7d7e59bad89cb29025218a4c65/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
+See [link](https://github.com/reflagcom/javascript/blob/b29594ddf086e63c26079e3cd173adcea1faa4d3/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
 
 ```ts
 const requestFeedback = useRequestFeedback();
@@ -2056,11 +1872,11 @@ reflag.requestFeedback({
 });
 ```
 
-#### Returns <a href="#returns-16" id="returns-16"></a>
+#### Returns <a href="#returns-13" id="returns-13"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-14" id="parameters-14"></a>
+### Parameters <a href="#parameters-11" id="parameters-11"></a>
 
 <table>
 <thead>
@@ -2085,7 +1901,7 @@ reflag.requestFeedback({
 </tbody>
 </table>
 
-### Returns <a href="#returns-17" id="returns-17"></a>
+### Returns <a href="#returns-14" id="returns-14"></a>
 
 `void`
 
@@ -2102,7 +1918,7 @@ function useSendFeedback(): (opts: UnassignedFeedback) => Promise<
 Returns a function to manually send feedback collected from a user.
 Note: When calling `useSendFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/524f49cd177e3c7d7e59bad89cb29025218a4c65/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
+See [link](https://github.com/reflagcom/javascript/blob/b29594ddf086e63c26079e3cd173adcea1faa4d3/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
 
 ```ts
 const sendFeedback = useSendFeedback();
@@ -2114,11 +1930,11 @@ sendFeedback({
 });
 ```
 
-#### Returns <a href="#returns-18" id="returns-18"></a>
+#### Returns <a href="#returns-15" id="returns-15"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-15" id="parameters-15"></a>
+### Parameters <a href="#parameters-12" id="parameters-12"></a>
 
 <table>
 <thead>
@@ -2143,7 +1959,7 @@ sendFeedback({
 </tbody>
 </table>
 
-### Returns <a href="#returns-19" id="returns-19"></a>
+### Returns <a href="#returns-16" id="returns-16"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
@@ -2151,7 +1967,7 @@ sendFeedback({
 
 ***
 
-### useSetOptIn() <a href="#usesetoptin" id="usesetoptin"></a>
+### ~~useSetOptIn()~~ <a href="#usesetoptin" id="usesetoptin"></a>
 
 ```ts
 function useSetOptIn(): (key: FlagKey, options: SetOptInOptions) => Promise<
@@ -2161,16 +1977,11 @@ function useSetOptIn(): (key: FlagKey, options: SetOptInOptions) => Promise<
 
 Returns a function to set whether the current user or company has opted into a flag.
 
-Check the returned Response's `ok` property and catch promise rejections.
-HTTP failures return a non-OK Response; offline mode, invalid arguments, or
-missing scoped context return undefined. Confirmation failures can reject
-after the membership changed remotely. See [@reflag/browser-sdk!ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
-
-#### Returns <a href="#returns-20" id="returns-20"></a>
+#### Returns <a href="#returns-17" id="returns-17"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-16" id="parameters-16"></a>
+### Parameters <a href="#parameters-13" id="parameters-13"></a>
 
 <table>
 <thead>
@@ -2207,11 +2018,20 @@ after the membership changed remotely. See [@reflag/browser-sdk!ReflagClient.set
 </tbody>
 </table>
 
-### Returns <a href="#returns-21" id="returns-21"></a>
+### Returns <a href="#returns-18" id="returns-18"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
   \| `undefined`\>
+
+#### Deprecated <a href="#deprecated" id="deprecated"></a>
+
+Use the `setOptIn` function returned by [useOptInFlags](../../../supported-languages/react-native-sdk/globals.md#useoptinflags).
+
+Check the returned Response's `ok` property and catch promise rejections.
+HTTP failures return a non-OK Response; offline mode, invalid arguments, or
+missing scoped context return undefined. Confirmation failures can reject
+after the membership changed remotely. See [@reflag/browser-sdk!ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
 
 ***
 
@@ -2233,11 +2053,11 @@ const track = useTrack();
 track("Started Huddle", { button: "cta" });
 ```
 
-#### Returns <a href="#returns-22" id="returns-22"></a>
+#### Returns <a href="#returns-19" id="returns-19"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-17" id="parameters-17"></a>
+### Parameters <a href="#parameters-14" id="parameters-14"></a>
 
 <table>
 <thead>
@@ -2274,7 +2094,7 @@ track("Started Huddle", { button: "cta" });
 </tbody>
 </table>
 
-### Returns <a href="#returns-23" id="returns-23"></a>
+### Returns <a href="#returns-20" id="returns-20"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
@@ -2300,11 +2120,11 @@ const updateCompany = useUpdateCompany();
 updateCompany({ plan: "enterprise" }).then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-24" id="returns-24"></a>
+#### Returns <a href="#returns-21" id="returns-21"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-18" id="parameters-18"></a>
+### Parameters <a href="#parameters-15" id="parameters-15"></a>
 
 <table>
 <thead>
@@ -2329,7 +2149,7 @@ updateCompany({ plan: "enterprise" }).then(() => console.log("Flags updated"));
 </tbody>
 </table>
 
-### Returns <a href="#returns-25" id="returns-25"></a>
+### Returns <a href="#returns-22" id="returns-22"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -2354,11 +2174,11 @@ updateOtherContext({ workspaceId: newWorkspaceId })
   .then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-26" id="returns-26"></a>
+#### Returns <a href="#returns-23" id="returns-23"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-19" id="parameters-19"></a>
+### Parameters <a href="#parameters-16" id="parameters-16"></a>
 
 <table>
 <thead>
@@ -2383,7 +2203,7 @@ updateOtherContext({ workspaceId: newWorkspaceId })
 </tbody>
 </table>
 
-### Returns <a href="#returns-27" id="returns-27"></a>
+### Returns <a href="#returns-24" id="returns-24"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -2407,11 +2227,11 @@ const updateUser = useUpdateUser();
 updateUser({ optInHuddles: "true" }).then(() => console.log("Flags updated"));
 ```
 
-#### Returns <a href="#returns-28" id="returns-28"></a>
+#### Returns <a href="#returns-25" id="returns-25"></a>
 
 `Function`
 
-### Parameters <a href="#parameters-20" id="parameters-20"></a>
+### Parameters <a href="#parameters-17" id="parameters-17"></a>
 
 <table>
 <thead>
@@ -2436,6 +2256,6 @@ updateUser({ optInHuddles: "true" }).then(() => console.log("Flags updated"));
 </tbody>
 </table>
 
-### Returns <a href="#returns-29" id="returns-29"></a>
+### Returns <a href="#returns-26" id="returns-26"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>

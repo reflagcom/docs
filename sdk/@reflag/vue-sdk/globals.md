@@ -375,7 +375,7 @@ type OptInFlag = Omit<import("@reflag/browser-sdk").OptInFlag, "key"> & {
 An opt-in-enabled flag for the generated Vue SDK flag definitions.
 
 Includes all fields from [BrowserOptInFlag](../../../supported-languages/browser-sdk/globals.md#optinflag): `name`, `description`,
-`isEnabled`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
+`value`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](../../../supported-languages/vue-sdk/globals.md#flagkey) type.
 
 #### Type declaration <a href="#type-declaration" id="type-declaration"></a>
@@ -864,6 +864,9 @@ type TypedFlags = keyof Flags extends never ? Record<string, FlagValue | undefin
 type UseOptInFlagsResult = {
   flags: ComputedRef<OptInFlag[]>;
   isLoading: ComputedRef<boolean>;
+  setOptIn: (key: FlagKey, options: SetOptInOptions) => Promise<
+     | Response
+     | undefined>;
 };
 ```
 
@@ -874,6 +877,7 @@ type UseOptInFlagsResult = {
 <tr>
 <th>Name</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -888,6 +892,11 @@ type UseOptInFlagsResult = {
 `ComputedRef`\<[`OptInFlag`](../../../supported-languages/vue-sdk/globals.md#optinflag)[]\>
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -898,6 +907,35 @@ type UseOptInFlagsResult = {
 <td>
 
 `ComputedRef`\<`boolean`\>
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="setoptin"></a> `setOptIn`
+
+</td>
+<td>
+
+(`key`: [`FlagKey`](../../../supported-languages/vue-sdk/globals.md#flagkey), `options`: [`SetOptInOptions`](../../../supported-languages/vue-sdk/globals.md#setoptinoptions)) => [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
+  \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)
+  \| `undefined`\>
+
+</td>
+<td>
+
+Sets whether the current user or company has opted into a flag.
+
+Check the returned Response's `ok` property and catch promise rejections.
+HTTP failures return a non-OK Response; offline mode, invalid arguments, or
+missing scoped context return undefined. Confirmation failures can reject
+after the membership changed remotely.
 
 </td>
 </tr>
@@ -1319,8 +1357,8 @@ useOnEvent("flagsUpdated", () => {
 function useOptInFlags(): UseOptInFlagsResult
 ```
 
-Vue composable for getting opt-in-enabled flags and their loading state for
-the current context.
+Vue composable for getting opt-in-enabled flags, their loading state, and a
+`setOptIn` function for the current context.
 
 The loading state is only used with `ReflagBootstrappedProvider` while
 opt-in metadata is fetched on demand. Regular providers load opt-in metadata
@@ -1466,7 +1504,7 @@ sendFeedback({
 
 ***
 
-### useSetOptIn() <a href="#usesetoptin" id="usesetoptin"></a>
+### ~~useSetOptIn()~~ <a href="#usesetoptin" id="usesetoptin"></a>
 
 ```ts
 function useSetOptIn(): (key: string, options: SetOptInOptions) => Promise<
@@ -1475,11 +1513,6 @@ function useSetOptIn(): (key: string, options: SetOptInOptions) => Promise<
 ```
 
 Vue composable for setting whether the current user or company has opted into a flag.
-
-Check the returned Response's `ok` property and catch promise rejections.
-HTTP failures return a non-OK Response; offline mode, invalid arguments, or
-missing scoped context return undefined. Confirmation failures can reject
-after the membership changed remotely. See [ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
 
 #### Returns <a href="#returns-11" id="returns-11"></a>
 
@@ -1527,6 +1560,15 @@ after the membership changed remotely. See [ReflagClient.setOptIn](../../../supp
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| `undefined`
   \| [`Response`](https://developer.mozilla.org/docs/Web/API/Response)\>
+
+#### Deprecated <a href="#deprecated" id="deprecated"></a>
+
+Use the `setOptIn` function returned by [useOptInFlags](../../../supported-languages/vue-sdk/globals.md#useoptinflags).
+
+Check the returned Response's `ok` property and catch promise rejections.
+HTTP failures return a non-OK Response; offline mode, invalid arguments, or
+missing scoped context return undefined. Confirmation failures can reject
+after the membership changed remotely. See [ReflagClient.setOptIn](../../../supported-languages/browser-sdk/globals.md#setoptin).
 
 ***
 

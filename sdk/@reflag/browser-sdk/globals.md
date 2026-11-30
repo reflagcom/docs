@@ -226,20 +226,6 @@ Get the current context.
 
 [`ReflagContext`](../../../supported-languages/browser-sdk/globals.md#reflagcontext)
 
-### ~~getFeatures()~~ <a href="#getfeatures" id="getfeatures"></a>
-
-```ts
-getFeatures(): Record<string, undefined | FlagValue>
-```
-
-###### Returns <a href="#returns-5" id="returns-5"></a>
-
-[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, `undefined` \| [`FlagValue`](../../../supported-languages/browser-sdk/globals.md#flagvalue)\>
-
-###### Deprecated <a href="#deprecated" id="deprecated"></a>
-
-Use `getFlags` instead.
-
 ### getFlag() <a href="#getflag" id="getflag"></a>
 
 ###### Call Signature <a href="#call-signature" id="call-signature"></a>
@@ -287,7 +273,7 @@ Boolean-first reads; positional defaults select other top-level JSON categories.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-6" id="returns-6"></a>
+###### Returns <a href="#returns-5" id="returns-5"></a>
 
 `boolean`
 
@@ -355,7 +341,7 @@ Boolean-first reads; positional defaults select other top-level JSON categories.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-7" id="returns-7"></a>
+###### Returns <a href="#returns-6" id="returns-6"></a>
 
 [`FlagValueFromDefault`](../../../supported-languages/browser-sdk/globals.md#flagvaluefromdefaultt)\<`Default`\>
 
@@ -390,7 +376,7 @@ getFlagOverride(key: string): undefined | FlagValue
 </tbody>
 </table>
 
-###### Returns <a href="#returns-8" id="returns-8"></a>
+###### Returns <a href="#returns-7" id="returns-7"></a>
 
 `undefined` \| [`FlagValue`](../../../supported-languages/browser-sdk/globals.md#flagvalue)
 
@@ -402,7 +388,7 @@ getFlagResults(): RawFlags
 
 Owned evaluated diagnostics; inspecting these is not an application read.
 
-###### Returns <a href="#returns-9" id="returns-9"></a>
+###### Returns <a href="#returns-8" id="returns-8"></a>
 
 [`RawFlags`](../../../supported-languages/browser-sdk/globals.md#rawflags)
 
@@ -415,7 +401,7 @@ getFlags(): Record<string, undefined | FlagValue>
 Return direct values and register checks for these returned roots.
 Use getFlagResults() for diagnostic/serialization access without checks.
 
-###### Returns <a href="#returns-10" id="returns-10"></a>
+###### Returns <a href="#returns-9" id="returns-9"></a>
 
 [`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, `undefined` \| [`FlagValue`](../../../supported-languages/browser-sdk/globals.md#flagvalue)\>
 
@@ -425,7 +411,7 @@ Use getFlagResults() for diagnostic/serialization access without checks.
 getFlagsForBootstrap(): BootstrappedState
 ```
 
-###### Returns <a href="#returns-11" id="returns-11"></a>
+###### Returns <a href="#returns-10" id="returns-10"></a>
 
 [`BootstrappedState`](../../../supported-languages/browser-sdk/globals.md#bootstrappedstate)
 
@@ -439,7 +425,7 @@ Returns whether opt-in flags are loading for the current context.
 
 Calling this method requests opt-in metadata if it is not already available.
 
-###### Returns <a href="#returns-12" id="returns-12"></a>
+###### Returns <a href="#returns-11" id="returns-11"></a>
 
 `boolean`
 
@@ -451,7 +437,7 @@ getOptInFlags(): OptInFlag[]
 
 Returns opt-in-enabled flags for the current context.
 
-###### Returns <a href="#returns-13" id="returns-13"></a>
+###### Returns <a href="#returns-12" id="returns-12"></a>
 
 [`OptInFlag`](../../../supported-languages/browser-sdk/globals.md#optinflag)[]
 
@@ -461,7 +447,7 @@ Returns opt-in-enabled flags for the current context.
 getState(): State
 ```
 
-###### Returns <a href="#returns-14" id="returns-14"></a>
+###### Returns <a href="#returns-13" id="returns-13"></a>
 
 [`State`](../../../supported-languages/browser-sdk/globals.md#state)
 
@@ -475,7 +461,7 @@ Initialize the Reflag SDK.
 
 Must be called before calling other SDK methods.
 
-###### Returns <a href="#returns-15" id="returns-15"></a>
+###### Returns <a href="#returns-14" id="returns-14"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -554,7 +540,7 @@ The same function that was passed to `on`.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-16" id="returns-16"></a>
+###### Returns <a href="#returns-15" id="returns-15"></a>
 
 `void`
 
@@ -635,13 +621,13 @@ The function to call when the event is triggered.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-17" id="returns-17"></a>
+###### Returns <a href="#returns-16" id="returns-16"></a>
 
 `Function`
 
 A function to remove the hook.
 
-###### Returns <a href="#returns-18" id="returns-18"></a>
+###### Returns <a href="#returns-17" id="returns-17"></a>
 
 `void`
 
@@ -653,7 +639,7 @@ refresh(): Promise<undefined | RawFlags>
 
 Force refresh flags from the API, bypassing cache.
 
-###### Returns <a href="#returns-19" id="returns-19"></a>
+###### Returns <a href="#returns-18" id="returns-18"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined` \| [`RawFlags`](../../../supported-languages/browser-sdk/globals.md#rawflags)\>
 
@@ -692,7 +678,7 @@ This can be used to collect feedback from users in Reflag in cases where Automat
 </tbody>
 </table>
 
-###### Returns <a href="#returns-20" id="returns-20"></a>
+###### Returns <a href="#returns-19" id="returns-19"></a>
 
 `void`
 
@@ -736,7 +722,7 @@ The context to update.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-21" id="returns-21"></a>
+###### Returns <a href="#returns-20" id="returns-20"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -785,7 +771,7 @@ Overrides are applied after server evaluation and never invent selections.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-22" id="returns-22"></a>
+###### Returns <a href="#returns-21" id="returns-21"></a>
 
 `void`
 
@@ -842,7 +828,7 @@ confirmation failure may occur after membership changed remotely.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-23" id="returns-23"></a>
+###### Returns <a href="#returns-22" id="returns-22"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| `undefined`
@@ -879,7 +865,7 @@ showToolbarToggle(position?: ToolbarPosition): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-24" id="returns-24"></a>
+###### Returns <a href="#returns-23" id="returns-23"></a>
 
 `void`
 
@@ -892,7 +878,7 @@ stop(): Promise<void>
 Stop the SDK.
 This will stop any automated feedback surveys.
 
-###### Returns <a href="#returns-25" id="returns-25"></a>
+###### Returns <a href="#returns-24" id="returns-24"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -956,7 +942,7 @@ Any attributes you want to attach to the event.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-26" id="returns-26"></a>
+###### Returns <a href="#returns-25" id="returns-25"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| `undefined`
@@ -1003,7 +989,7 @@ The company details.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-27" id="returns-27"></a>
+###### Returns <a href="#returns-26" id="returns-26"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1099,7 +1085,7 @@ Whether to trigger the `flagsUpdated` event.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-28" id="returns-28"></a>
+###### Returns <a href="#returns-27" id="returns-27"></a>
 
 `void`
 
@@ -1144,7 +1130,7 @@ Additional context.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-29" id="returns-29"></a>
+###### Returns <a href="#returns-28" id="returns-28"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1183,7 +1169,7 @@ It will not update the context if nothing has changed.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-30" id="returns-30"></a>
+###### Returns <a href="#returns-29" id="returns-29"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1822,7 +1808,7 @@ debug(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-31" id="returns-31"></a>
+###### Returns <a href="#returns-30" id="returns-30"></a>
 
 `void`
 
@@ -1869,7 +1855,7 @@ error(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-32" id="returns-32"></a>
+###### Returns <a href="#returns-31" id="returns-31"></a>
 
 `void`
 
@@ -1916,7 +1902,7 @@ info(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-33" id="returns-33"></a>
+###### Returns <a href="#returns-32" id="returns-32"></a>
 
 `void`
 
@@ -1963,7 +1949,7 @@ warn(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-34" id="returns-34"></a>
+###### Returns <a href="#returns-33" id="returns-33"></a>
 
 `void`
 
@@ -2253,7 +2239,7 @@ user attributes on Reflag servers.
 
 **`Internal`**
 
-#### Deprecated <a href="#deprecated-1" id="deprecated-1"></a>
+#### Deprecated <a href="#deprecated" id="deprecated"></a>
 
 Use `ReflagContext` instead, this interface will be removed in the next major version
 
@@ -2729,7 +2715,7 @@ type EventSourceFactory = (url: string) => EventSourceLike;
 </tbody>
 </table>
 
-#### Returns <a href="#returns-35" id="returns-35"></a>
+#### Returns <a href="#returns-34" id="returns-34"></a>
 
 [`EventSourceLike`](../../../supported-languages/browser-sdk/globals.md#eventsourcelike)
 
@@ -3116,7 +3102,7 @@ type FeedbackPromptHandler = (prompt: FeedbackPrompt, handlers: FeedbackPromptHa
 </tbody>
 </table>
 
-#### Returns <a href="#returns-36" id="returns-36"></a>
+#### Returns <a href="#returns-35" id="returns-35"></a>
 
 `void`
 
@@ -3310,7 +3296,7 @@ type FeedbackPromptReplyHandler = <T>(reply: T) => T extends null ? Promise<void
 </tbody>
 </table>
 
-#### Returns <a href="#returns-37" id="returns-37"></a>
+#### Returns <a href="#returns-36" id="returns-36"></a>
 
 `T` *extends* `null` ? [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\> : [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<\{
   `feedbackId`: `string`;
@@ -4163,8 +4149,8 @@ Offset from the nearest vertical screen edge after placement is resolved
 
 ```ts
 type OptInFlag = RawFlagOptIn & {
-  isEnabled: boolean;
   key: string;
+  value: FlagValue | undefined;
 };
 ```
 
@@ -4182,23 +4168,6 @@ type OptInFlag = RawFlagOptIn & {
 <tr>
 <td>
 
-`isEnabled`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-Result of flag evaluation.
-
-</td>
-</tr>
-<tr>
-<td>
-
 `key`
 
 </td>
@@ -4210,6 +4179,23 @@ Result of flag evaluation.
 <td>
 
 Flag key.
+
+</td>
+</tr>
+<tr>
+<td>
+
+`value`
+
+</td>
+<td>
+
+[`FlagValue`](../../../supported-languages/browser-sdk/globals.md#flagvalue) \| `undefined`
+
+</td>
+<td>
+
+The flag's value for the current context, or `undefined` if it has none.
 
 </td>
 </tr>

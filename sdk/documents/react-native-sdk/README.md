@@ -15,65 +15,70 @@ pagination:
 
 # Reflag React Native SDK v2 <a href="#reflag-react-native-sdk-v2" id="reflag-react-native-sdk-v2"></a>
 
-React Native providers and hooks for Boolean and multivariate flags. Built on the matching React v2 SDK, with AsyncStorage persistence and a native SSE transport included.
+Feature flags for React Native, built on the [React SDK](../../../supported-languages/react-sdk/README.md).
 
-The [React SDK README](../../../supported-languages/react-sdk/README.md) covers the shared API.
-
-## Install and initialize <a href="#install-and-initialize" id="install-and-initialize"></a>
+## Setup <a href="#setup" id="setup"></a>
 
 ```sh
 npm install @reflag/react-native-sdk
 ```
 
-Requires React 17 or later (the modern JSX runtime) and a React version supported by your React Native app. Wrap your app with the React Native provider, which supplies the platform adapters:
+The SDK requires React 17 or later. Wrap your app in `ReflagProvider`:
 
 ```tsx
 import { ReflagProvider } from "@reflag/react-native-sdk";
 
 <ReflagProvider
-  publishableKey="{YOUR_PUBLISHABLE_KEY}"
+  publishableKey="your-publishable-key"
   context={{
-    user: { id: "user_123", name: "John Doe" },
-    company: { id: "company_123", plan: "pro" },
+    user: { id: "alice" },
+    company: { id: "acme", plan: "enterprise" },
   }}
 >
   <App />
 </ReflagProvider>;
 ```
 
-Use only publishable keys in the app, never server secret keys. React Native providers default live updates on, persistence to AsyncStorage, and SSE to `react-native-sse` with transport polling disabled. `storage`, `eventSourceFactory`, and `enableLiveFlagUpdates` remain configurable.
+Use your publishable key in the app. Keep secret keys on your server.
 
-## Read flags and track usage <a href="#read-flags-and-track-usage" id="read-flags-and-track-usage"></a>
+The provider takes the same props as the React SDK's provider. In React Native, live updates are on by default and flags are cached in AsyncStorage. Use `enableLiveFlagUpdates`, `storage` and `eventSourceFactory` to change this.
 
-Pass a flag key to check whether it's enabled, or add a default to read another value:
+## `useFlag(key, defaultValue?)` <a href="#useflagkey-defaultvalue" id="useflagkey-defaultvalue"></a>
 
 ```tsx
 import { Button } from "react-native";
 import { useFlag, useTrack } from "@reflag/react-native-sdk";
 
 function StartHuddleButton() {
-  const enabled = useFlag("huddle");
+  const enabled = useFlag("huddles"); // true or false
   const settings = useFlag("huddle-settings", { maxParticipants: 10 });
   const track = useTrack();
   if (!enabled) return null;
   return (
     <Button
-      title={`Start huddle (up to ${settings.maxParticipants})`}
+      title={`Start huddle (up to ${settings.maxParticipants} people)`}
       onPress={() => void track("Started huddle")}
     />
   );
 }
 ```
 
+Pass a default to read other values. The default sets the return type:
+
+```ts
+useFlag("model", "quick"); // string
+useFlag("limit", 10); // number
+useFlag("settings", { model: "quick" }); // { model: string }
+useFlag("anything", null); // any JSON value
+```
+
 Without a default, a read expects a Boolean and returns `false` if the flag is missing or isn't a Boolean. With a default, the read returns the default while flags load, or if the flag is missing or has a different JSON type. Pass `null` to accept any JSON value, then check its type before using it.
 
 The SDK doesn't check object fields or fill in missing fields from your default.
 
-Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging. Track usage with `useTrack()`. `useIsLoading()` returns whether flags are still loading.
+`useFlag()` never suspends. To wait for flags with Suspense, use `useFlagSuspense()`. For a loading UI, use `useIsLoading()`.
 
-## Suspense <a href="#suspense" id="suspense"></a>
-
-`useFlag()` never suspends. To wait for flags with Suspense, use `useFlagSuspense()`:
+## `useFlagSuspense(key, defaultValue?)` <a href="#useflagsuspensekey-defaultvalue" id="useflagsuspensekey-defaultvalue"></a>
 
 ```tsx
 import { Suspense } from "react";
@@ -81,7 +86,7 @@ import { ActivityIndicator } from "react-native";
 import { useFlagSuspense } from "@reflag/react-native-sdk";
 
 function Huddles() {
-  const enabled = useFlagSuspense("huddle");
+  const enabled = useFlagSuspense("huddles");
   return enabled ? <HuddleScreen /> : null;
 }
 
@@ -90,17 +95,50 @@ function Huddles() {
 </Suspense>;
 ```
 
-If a flag is missing once flags have loaded, it returns the default. The provider's `suspense` prop applies only to `useOptInFlags()`.
+It takes the same arguments as `useFlag()` and suspends until flags have loaded. If a flag is missing once they have, it returns the default.
 
-## Bootstrap from the server <a href="#bootstrap-from-the-server" id="bootstrap-from-the-server"></a>
+The provider's `suspense` prop applies only to `useOptInFlags()`.
+
+## Checks, usage tracking and feedback <a href="#checks-usage-tracking-and-feedback" id="checks-usage-tracking-and-feedback"></a>
+
+Each read records a check. Reflag uses checks for exposure counts, and they show up in the Event Log, which helps with debugging.
+
+Track usage and send feedback with separate hooks:
+
+```ts
+const track = useTrack();
+await track("Started huddle", { button: "cta" });
+const sendFeedback = useSendFeedback();
+await sendFeedback({ flagKey: "huddles", score: 5 });
+```
+
+The built-in feedback UI and the toolbar are web-only, so they're off in React Native. Collect feedback with your own UI and send it with `useSendFeedback()`.
+
+Set `enableTracking={false}` to stop sending checks and events. Set `offline` to skip all requests; reads then return their defaults.
+
+## Optional key registration <a href="#optional-key-registration" id="optional-key-registration"></a>
+
+The React Native SDK uses the React SDK's flag types, so register your flags on `@reflag/react-sdk`:
+
+```ts
+import "@reflag/react-native-sdk";
+
+declare module "@reflag/react-sdk" {
+  interface Flags {
+    huddles: boolean;
+    "huddle-settings": { maxParticipants: number };
+  }
+}
+```
+
+Registered flags get autocompletion for their keys and type checks for the defaults you pass, in both `useFlag()` and `useFlagSuspense()`. The checks happen at compile time only. To generate the declarations, run `npx reflag flags types` with the `react` format.
+
+## Bootstrap <a href="#bootstrap" id="bootstrap"></a>
 
 Get the bootstrap data from the Node.js SDK on your server:
 
 ```ts
-const flags = serverClient.getFlagsForBootstrap({
-  user: { id: "user_123" },
-  company: { id: "company_123" },
-});
+const flags = serverClient.getFlagsForBootstrap(context);
 ```
 
 Pass the whole object to `ReflagBootstrappedProvider`:
@@ -108,10 +146,7 @@ Pass the whole object to `ReflagBootstrappedProvider`:
 ```tsx
 import { ReflagBootstrappedProvider } from "@reflag/react-native-sdk";
 
-<ReflagBootstrappedProvider
-  publishableKey="{YOUR_PUBLISHABLE_KEY}"
-  flags={flags}
->
+<ReflagBootstrappedProvider publishableKey="your-publishable-key" flags={flags}>
   <App />
 </ReflagBootstrappedProvider>;
 ```
@@ -120,32 +155,14 @@ Flags are then available immediately, without a network request. With live updat
 
 To use a client you create yourself, pass it to `ReflagClientProvider`. Your app is then responsible for initializing and stopping it, and for configuring its storage and live updates.
 
-## Opt-in and feedback <a href="#opt-in-and-feedback" id="opt-in-and-feedback"></a>
+## Context and loading <a href="#context-and-loading" id="context-and-loading"></a>
 
-`useOptInFlags()` returns the flags users can opt in to, and `useSetOptIn()` changes an opt-in. Each entry includes the flag's `key`, `name`, `description` and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
+- `useUpdateUser()`, `useUpdateCompany()` and `useUpdateOtherContext()` return functions that merge new attributes into the current context. Changing the provider's `context` prop also updates it.
+- While flags for a new context load, reads return their defaults.
+- `useIsLoading()` returns whether flags are still loading.
+- `useClient()` returns the underlying Browser client.
 
-The toolbar and built-in feedback UI are web-only and disabled by default. Collect feedback with your own UI and send it with `useSendFeedback()`.
-
-Set `enableTracking: false` to stop sending checks and events, or `offline` to skip all requests, and reads return their defaults.
-
-## Optional key registration <a href="#optional-key-registration" id="optional-key-registration"></a>
-
-The React Native SDK reexports React's hooks and **shares React's `Flags` registry**. Register flag types in `@reflag/react-sdk`, not a separate React Native registry:
-
-```ts
-import "@reflag/react-native-sdk";
-
-declare module "@reflag/react-sdk" {
-  interface Flags {
-    huddle: boolean;
-    "huddle-settings": { maxParticipants: number };
-  }
-}
-```
-
-Registered flags get autocompletion for their keys and type checks for the defaults you pass. The checks happen at compile time only. To generate the declarations, run `npx reflag flags types` with the `react` format.
-
-## Refresh when returning to the foreground <a href="#refresh-when-returning-to-the-foreground" id="refresh-when-returning-to-the-foreground"></a>
+## Refresh when the app returns to the foreground <a href="#refresh-when-the-app-returns-to-the-foreground" id="refresh-when-the-app-returns-to-the-foreground"></a>
 
 ```tsx
 import { useEffect, useRef } from "react";
@@ -171,7 +188,27 @@ function AppStateListener() {
 }
 ```
 
-Mount this listener under a React Native provider. Context prop changes and `useUpdateUser`/`useUpdateCompany`/`useUpdateOtherContext` also update evaluation context.
+Render this component inside `ReflagProvider`.
+
+## Opt-in hooks <a href="#opt-in-hooks" id="opt-in-hooks"></a>
+
+```tsx
+const { flags, isLoading, setOptIn } = useOptInFlags();
+try {
+  const response = await setOptIn("huddles", { optedIn: true });
+  if (!response?.ok) console.error("Could not update opt-in");
+} catch (error) {
+  console.error("Could not update opt-in", error);
+}
+```
+
+Each entry includes the flag's `key`, `name`, `description` and `value`, and whether the user or company has opted in. User and company opt-ins are independent, and the user or company you opt in must have an `id`. `setOptIn()` resolves once the new flag values have loaded. Check `response.ok` and catch errors, as in the example. If the list fails to load, it stays empty; call `useClient().refresh()` to retry.
+
+Pass `{ suspense: true }` to `useOptInFlags()` to suspend until the list loads. It defaults to the provider's `suspense` prop.
+
+## Examples <a href="#examples" id="examples"></a>
+
+See the [Expo](https://github.com/reflagcom/javascript/tree/b29594ddf086e63c26079e3cd173adcea1faa4d3/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/b29594ddf086e63c26079e3cd173adcea1faa4d3/packages/react-native-sdk/dev/bare-rn) example apps.
 
 ## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
 
@@ -179,10 +216,13 @@ Mount this listener under a React Native provider. Context prop changes and `use
 - Move remote config to a multivariate flag and read it with a default, such as `useFlag("model", "quick")`. Existing remote config isn't converted automatically.
 - Use `useTrack()` instead of the flag's `track()`, and send feedback with `useSendFeedback()`.
 - Replace `useFlag(key, { suspense: true })` with `useFlagSuspense(key)`, and the flag's loading property with `useIsLoading()`.
+- `useFeature()` is removed. Use `useFlag()` instead.
+- Use the `setOptIn` function returned by `useOptInFlags()`. `useSetOptIn()` still works but is deprecated.
+- Opt-in entries have the flag's `value` instead of `isEnabled`.
 - Remove `fallbackFlags` and pass a default to each read instead, such as `useFlag("huddles", true)`.
 - If you bootstrap from the server, upgrade the Node SDK that produces the bootstrap data to v2 at the same time.
 - If you generate type declarations, regenerate them with the v2 CLI.
 
-The [Expo](https://github.com/reflagcom/javascript/tree/524f49cd177e3c7d7e59bad89cb29025218a4c65/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/524f49cd177e3c7d7e59bad89cb29025218a4c65/packages/react-native-sdk/dev/bare-rn) examples use the v2 React Native APIs. The OpenFeature providers still use SDK v1.
+The OpenFeature providers still use SDK v1.
 
 See the [migration guide](https://docs.reflag.com/supported-languages/migrating-from-v1) for the full steps.
