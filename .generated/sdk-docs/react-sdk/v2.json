@@ -1,8 +1,8 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "347d4d5892095ce32d5a65913a7b6b6246007383",
+  "sourceCommit": "f42b3b8e4bdb954cbb8835eecdcb355edea96b84",
   "package": "@reflag/react-sdk",
-  "version": "2.0.0-next.2",
+  "version": "2.0.0",
   "files": {
     "supported-languages/react-sdk/README.md": "6a0089ad1e9bb4a76a3bf82dcb38b8e35d94c68e692ebe97ce8c89d33c6387ef",
     "sdk/@reflag/react-sdk/README.md": "c616cfb783b35ea9c56ac283c01ec0dd88b19e4d62054b217c5b60f8a98824a7",

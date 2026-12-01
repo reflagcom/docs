@@ -1,8 +1,8 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "347d4d5892095ce32d5a65913a7b6b6246007383",
+  "sourceCommit": "f42b3b8e4bdb954cbb8835eecdcb355edea96b84",
   "package": "@reflag/node-sdk",
-  "version": "2.0.0-next.3",
+  "version": "2.0.0",
   "files": {
     "supported-languages/node-sdk/README.md": "0b709dac1ed54553db7800619a51e055870698ac6cd06d0bf702539410a76db2",
     "sdk/@reflag/node-sdk/README.md": "6c14a535771011aa81c5bbc4c2810856194b9c9dff9987bc7ed6df52acfb3eea",

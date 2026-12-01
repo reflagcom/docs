@@ -208,7 +208,7 @@ Pass `{ suspense: true }` to `useOptInFlags()` to suspend until the list loads. 
 
 ## Examples <a href="#examples" id="examples"></a>
 
-See the [Expo](https://github.com/reflagcom/javascript/tree/347d4d5892095ce32d5a65913a7b6b6246007383/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/347d4d5892095ce32d5a65913a7b6b6246007383/packages/react-native-sdk/dev/bare-rn) example apps.
+See the [Expo](https://github.com/reflagcom/javascript/tree/f42b3b8e4bdb954cbb8835eecdcb355edea96b84/packages/react-native-sdk/dev/expo) and [bare React Native](https://github.com/reflagcom/javascript/tree/f42b3b8e4bdb954cbb8835eecdcb355edea96b84/packages/react-native-sdk/dev/bare-rn) example apps.
 
 ## Migrating from v1 <a href="#migrating-from-v1" id="migrating-from-v1"></a>
 
