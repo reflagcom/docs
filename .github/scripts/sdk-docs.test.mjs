@@ -263,12 +263,11 @@ test("presentation checks reject repeated or leading notices and major-pinned cu
   );
 });
 
-test("independent Native references route to its pinned React/Browser major, not workspace v2", (t) => {
+test("React Native references route to its pinned React/Browser major, not workspace v2", (t) => {
   const { options } = fixture(t);
   const files = planPackage({ ...options, name: "react-native-sdk" });
   const readme = files.get("supported-languages/react-native-sdk/README.md").toString();
   assert.match(readme, /legacy\/v1\/browser-sdk\/README.md/);
-  assert.match(readme, /legacy\/v1\/react-sdk\/README.md/);
   assert(!readme.includes(currentVersionNote));
   assert(!files.has("supported-languages/react-sdk/README.md"));
   assert(!files.has("legacy/v1/react-sdk/README.md"));

@@ -22,20 +22,18 @@ const reflag = new ReflagBrowserSDK.ReflagClient({
   },
 });
 
-//get features
-const features = reflag.getFeatures();
+await reflag.initialize();
+
+// get flag values
+const flags = reflag.getFlags();
 ```
 
-This will return JSON with all available features for the authenticated user:
+This returns each flag's value for the current user:
 
 ```json
-"features": {
-    "export-to-csv": {
-        "isEnabled": true,
-        "key": "export-to-csv",
-        "targetingVersion": 2
-    },
-    ...
+{
+  "export-to-csv": true,
+  ...
 }
 ```
 

@@ -235,11 +235,6 @@ export function planPackage({ source, name, commit }) {
               `**Protocol v1 — legacy.** [Current v2 documentation](${relative(file, counterpart)}) · [Migration guide](${migration})`,
             )
           : `${content.trimEnd()}\n\nUsing v1? [Legacy docs](${relative(file, counterpart)}) · [Upgrade guide](${migration}).\n`;
-    } else if (name === "react-native-sdk") {
-      content = withBanner(
-        content,
-        `**Independent SDK compatibility.** This React Native release uses React/Browser protocol v${targetMajor("react-sdk")}. Follow the [matching React documentation](${relative(file, docsPath("react-sdk", targetMajor("react-sdk")))}) and use a [matching Node SDK](${relative(file, docsPath("node-sdk", targetMajor("react-sdk")))}) for bootstrap. Do not pass protocol-v2 bootstrap into a v1 consumer.`,
-      );
     }
     add(file, content);
   };

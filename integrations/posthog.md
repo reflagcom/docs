@@ -22,20 +22,18 @@ const reflag = new ReflagBrowserSDK.ReflagClient({
   },
 });
 
-//get features
-const features = reflag.getFeatures();
+await reflag.initialize();
+
+// get flag values
+const flags = reflag.getFlags();
 ```
 
-This will return JSON with all available features for the authenticated user:
+This returns each flag's value for the current user:
 
 ```json
-"features": {
-    "export-to-csv": {
-        "isEnabled": true,
-        "key": "export-to-csv",
-        "targetingVersion": 2
-    },
-    ...
+{
+  "export-to-csv": true,
+  ...
 }
 ```
 
@@ -46,9 +44,7 @@ We can forward all features or pick certain features and send access state to Po
 <pre class="language-tsx"><code class="lang-tsx"><strong>posthog.identify("u1234", {
 </strong>  name: "Rasmus Makwarth",
   features: {
-    "export-to-csv": {
-      isEnabled: true,
-    },
+    "export-to-csv": true,
   },
 });
 </code></pre>
