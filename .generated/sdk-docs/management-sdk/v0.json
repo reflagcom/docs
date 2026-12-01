@@ -1,0 +1,12 @@
+{
+  "sourceRepository": "https://github.com/reflagcom/javascript",
+  "sourceCommit": "55672eb5a1f913066044867a3a3a5679f5e66765",
+  "package": "@reflag/management-sdk",
+  "version": "0.2.0",
+  "files": {
+    "api/management-sdk/README.md": "83d35d877feeafa91fb3c3c164af35d5a5c63f986d0cd10052f50e43f51f7c49",
+    "sdk/@reflag/management-sdk/README.md": "83d35d877feeafa91fb3c3c164af35d5a5c63f986d0cd10052f50e43f51f7c49",
+    "api/management-sdk/globals.md": "c9ad256e347a6b02a56129c6593ad5717772cd92a51326243816430effef1a84",
+    "sdk/@reflag/management-sdk/globals.md": "5145603f4301ec0c2d194d2f883b57731a158588cd1be391fbe905fc6341d3fb"
+  }
+}

@@ -13,15 +13,15 @@ pagination:
   visible: true
 ---
 
-# @reflag/management-sdk
+# @reflag/management-sdk <a href="#reflagmanagement-sdk" id="reflagmanagement-sdk"></a>
 
 Typed SDK for interacting with Reflag’s Management API.
 
 Use `@reflag/management-sdk` to programmatically manage feature flags such as listing flags, and enabling or disabling them for specific users or companies.
 
-For a practical example of what you can build, see the [Customer Admin Panel](https://github.com/reflagcom/javascript/blob/main/packages/management-sdk/examples/customer-admin-panel/README.md) example app.
+For a practical example of what you can build, see the [Customer Admin Panel](https://github.com/reflagcom/javascript/blob/55672eb5a1f913066044867a3a3a5679f5e66765/packages/management-sdk/examples/customer-admin-panel/README.md) example app.
 
-## Installation
+## Installation <a href="#installation" id="installation"></a>
 
 ```bash
 npm i @reflag/management-sdk
@@ -29,7 +29,7 @@ npm i @reflag/management-sdk
 yarn add @reflag/management-sdk
 ```
 
-## Create a client
+## Create a client <a href="#create-a-client" id="create-a-client"></a>
 
 Initialize the SDK with a [Reflag Management API Key](https://app.reflag.com/env-current/settings/org-api-access).
 
@@ -41,7 +41,7 @@ const api = new Api({
 });
 ```
 
-## API surface
+## API surface <a href="#api-surface" id="api-surface"></a>
 
 Main exports:
 
@@ -58,7 +58,7 @@ Core method groups:
 - User/company management: `upsertUser`, `deleteUser`, `upsertCompany`, `deleteCompany`
 - User/company evaluation: `getUserFlags`, `updateUserFlags`, `getCompanyFlags`, `updateCompanyFlags`
 
-## Quick start
+## Quick start <a href="#quick-start" id="quick-start"></a>
 
 ```typescript
 const apps = await api.listApps();
@@ -94,7 +94,7 @@ if (appId) {
 }
 ```
 
-## App-scoped client
+## App-scoped client <a href="#app-scoped-client" id="app-scoped-client"></a>
 
 If most calls are for one app, use `createAppClient` to avoid repeating `appId`.
 
@@ -139,14 +139,14 @@ console.log(flags.data);
 // ]
 ```
 
-## Common workflows
+## Common workflows <a href="#common-workflows" id="common-workflows"></a>
 
-### Create and update a flag
+### Create and update a flag <a href="#create-and-update-a-flag" id="create-and-update-a-flag"></a>
 
 `createFlag` and `updateFlag` return the latest flag details together with
 `flagStateVersions`, keyed by environment ID.
 
-Use `null` to clear nullable fields like `description` or `ownerUserId` on update.
+Flags are Boolean unless you pass `flagType: "multivariate"`. Use `null` to clear nullable fields like `description` or `ownerUserId` on update.
 
 ```typescript
 const created = await api.createFlag({
@@ -187,7 +187,7 @@ console.log(updated.flag);
 // }
 ```
 
-### Create, update, and delete entities
+### Create, update, and delete entities <a href="#create-update-and-delete-entities" id="create-update-and-delete-entities"></a>
 
 Use the entity management methods to synchronously manage users and companies in
 an environment. Entity attributes are merged with existing attributes.
@@ -222,7 +222,7 @@ await api.deleteCompany({
 });
 ```
 
-### Create a user and immediately enable a flag
+### Create a user and immediately enable a flag <a href="#create-a-user-and-immediately-enable-a-flag" id="create-a-user-and-immediately-enable-a-flag"></a>
 
 Use `upsertUser` when the user must be available to a targeting request immediately,
 rather than relying on asynchronous runtime tracking ingestion. Await the upsert
@@ -252,7 +252,7 @@ requests the flag configuration containing the targeting change or newer; see
 [Waiting for flag changes to reach an SDK](#waiting-for-flag-changes-to-reach-an-sdk).
 The same sequence works for companies using `upsertCompany` and `updateCompanyFlags`.
 
-### Read user flags for an environment
+### Read user flags for an environment <a href="#read-user-flags-for-an-environment" id="read-user-flags-for-an-environment"></a>
 
 `getUserFlags` evaluates flag results for one user in one environment and returns
 the user’s current values plus exposure/check metadata for each flag.
@@ -284,7 +284,7 @@ console.log(userFlags.data);
 // ]
 ```
 
-### Toggle a user flag
+### Toggle a user flag <a href="#toggle-a-user-flag" id="toggle-a-user-flag"></a>
 
 Use `true` to explicitly target on, and `null` to remove specific targeting.
 
@@ -315,7 +315,7 @@ console.log(updatedUserFlags.data);
 // ]
 ```
 
-### Read company flags for an environment
+### Read company flags for an environment <a href="#read-company-flags-for-an-environment" id="read-company-flags-for-an-environment"></a>
 
 ```typescript
 const companyFlags = await api.getCompanyFlags({
@@ -343,7 +343,7 @@ console.log(companyFlags.data);
 // ]
 ```
 
-### Toggle a company flag
+### Toggle a company flag <a href="#toggle-a-company-flag" id="toggle-a-company-flag"></a>
 
 Use `true` to explicitly target on, and `null` to remove specific targeting.
 
@@ -375,7 +375,7 @@ console.log(updatedCompanyFlags.data);
 // ]
 ```
 
-## Waiting for flag changes to reach an SDK
+## Waiting for flag changes to reach an SDK <a href="#waiting-for-flag-changes-to-reach-an-sdk" id="waiting-for-flag-changes-to-reach-an-sdk"></a>
 
 Flag changes can take a few seconds to propagate to evaluation SDKs.
 `updateUserFlags` and `updateCompanyFlags` return a `flagStateVersion` identifying
@@ -413,7 +413,7 @@ also includes subsequent changes.
 If the refresh fails, the Node SDK keeps its cached or fallback flags rather than
 throwing, so awaiting the call does not guarantee synchronization on failure.
 
-## Error handling
+## Error handling <a href="#error-handling" id="error-handling"></a>
 
 The SDK throws `ReflagApiError` for non-2xx API responses.
 
@@ -430,10 +430,10 @@ try {
 }
 ```
 
-## Example app
+## Example app <a href="#example-app" id="example-app"></a>
 
 See `packages/management-sdk/examples/customer-admin-panel/README.md` for a small Next.js app using this SDK in server actions.
 
-## License
+## License <a href="#license" id="license"></a>
 
 MIT
