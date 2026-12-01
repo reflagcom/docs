@@ -198,7 +198,7 @@ reflag.getFlag("huddles", true);
 useFlag("huddles", true);
 ```
 
-On the server, use a [fallback provider](node-sdk/README.md#fallback-providers) to keep evaluating flags when Reflag can't be reached.
+On the server, use a [fallback provider](node-sdk/README.md#fallback-provider) to keep evaluating flags when Reflag can't be reached.
 
 ## React Native
 

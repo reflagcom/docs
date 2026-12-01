@@ -58,8 +58,8 @@ flowchart LR
 ## Recommended production setup
 
 1. Evaluate flags on the server with the [Node.js SDK](../supported-languages/node-sdk/README.md).
-2. Configure a [`flagsFallbackProvider`](../supported-languages/node-sdk/README.md#fallback-providers) so fresh server processes can initialize from saved flag definitions when Reflag cannot be reached.
-3. Use [`getFlagsForBootstrap()`](../supported-languages/node-sdk/README.md#bootstrap-the-browser) on the server and a bootstrapped client provider in React, Vue, or the Browser SDK.
+2. Configure a [`flagsFallbackProvider`](../supported-languages/node-sdk/README.md#fallback-provider) so fresh server processes can initialize from saved flag definitions when Reflag cannot be reached.
+3. Use [`getFlagsForBootstrap()`](../supported-languages/node-sdk/README.md#bootstrapping-client-side-applications) on the server and a bootstrapped client provider in React, Vue, or the Browser SDK.
 4. If your client SDK supports caching, tune it based on how long your app can tolerate stale flags.
 5. Test the disruption path in staging: block access to Reflag, start a fresh server process, and confirm it initializes from fallback storage and the client renders from bootstrapped flags.
 
@@ -90,17 +90,17 @@ Use the file provider for single-server deployments only when the disk persists 
 
 Choose fallback storage based on where your application runs. The storage should be reachable whenever your application is reachable, so prefer storage in the same cloud provider, region, or network as the application deployment that will use it. If an outage affects Reflag's infrastructure but your application is still running elsewhere, your application can still load the saved snapshot. If the same provider or region outage also takes down your application, fallback storage cannot help until your application environment is available again.
 
-See the [fallback provider docs](../supported-languages/node-sdk/README.md#fallback-providers) for the built-in storage options.
+See the [fallback provider docs](../supported-languages/node-sdk/README.md#fallback-provider) for the built-in storage options.
 
 ## Bootstrapped flags
 
 Bootstrapping lets your server evaluate flags and pass the server-evaluated state to your client-side application. The client can render immediately from that state instead of depending on an initial request to Reflag.
 
-Use [`getFlagsForBootstrap()`](../supported-languages/node-sdk/README.md#bootstrap-the-browser) in the Node.js SDK together with your client SDK's bootstrapping API:
+Use [`getFlagsForBootstrap()`](../supported-languages/node-sdk/README.md#bootstrapping-client-side-applications) in the Node.js SDK together with your client SDK's bootstrapping API:
 
-* [React SDK](../supported-languages/react-sdk/README.md#bootstrap-and-ssr): `ReflagBootstrappedProvider`
-* [Vue SDK](../supported-languages/vue-sdk/README.md#bootstrap): `ReflagBootstrappedProvider`
-* [Browser SDK](../supported-languages/browser-sdk/README.md#server-bootstrap): `bootstrappedState`
+* [React SDK](../supported-languages/react-sdk/README.md#server-side-rendering-and-bootstrapping): `ReflagBootstrappedProvider`
+* [Vue SDK](../supported-languages/vue-sdk/README.md#reflagbootstrappedprovider-component): `ReflagBootstrappedProvider`
+* [Browser SDK](../supported-languages/browser-sdk/README.md#server-side-rendering-and-bootstrapping): `bootstrappedState`
 
 Pass the whole object returned by `getFlagsForBootstrap()`. React Native and OpenFeature have their own compatibility requirements; follow their SDK documentation.
 
