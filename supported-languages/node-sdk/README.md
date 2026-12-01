@@ -511,7 +511,7 @@ export default {
 };
 ```
 
-See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/77027aca6454feb7d5c7c41cde65838ccd06acf3/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
+See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
 
 Reflag maintains a cached set of flag definitions in the memory of your worker which it uses to decide which flags to turn on for which users/companies.
 
@@ -626,7 +626,7 @@ current working directory.
 | `logLevel`              | string                                | The log level for the SDK (e.g., `"DEBUG"`, `"INFO"`, `"WARN"`, `"ERROR"`). Default: `INFO`                                                                                                                                                                  | REFLAG_LOG_LEVEL                            |
 | `offline`               | boolean                               | Operate in offline mode. Default: `false`, except when `NODE_ENV` is `test`, where it defaults to `true`. In offline mode the SDK does not fetch from Reflag and does not use `flagsFallbackProvider`.                                                       | REFLAG_OFFLINE                              |
 | `apiBaseUrl`            | string                                | The base API URL for the Reflag servers.                                                                                                                                                                                                                     | REFLAG_API_BASE_URL                         |
-| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/77027aca6454feb7d5c7c41cde65838ccd06acf3/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
+| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
 | `flagsFallbackProvider` | `FlagsFallbackProvider`               | Optional provider used to load and save raw flag definitions for fallback startup when the initial live fetch fails. Available only through the constructor. Ignored in offline mode.                                                                        | -                                           |
 | `flagsSyncMode`         | `"polling" \| "in-request" \| "push"` | Flag-definition sync mode. `push` subscribes to live updates, `polling` uses periodic background refresh, and `in-request` refreshes stale flags during request handling. Default: `"push"`.                                                                 | -                                           |
 | `flagsPushUrl`          | string                                | Push endpoint used when `flagsSyncMode: "push"`. The SDK opens it as an authenticated streaming GET. Default: `https://front.reflag.com/sse/server`.                                                                                                         | -                                           |
@@ -675,14 +675,16 @@ To get type checked flags, install the Reflag CLI:
 npm i --save-dev @reflag/cli
 ```
 
-then generate the types:
+then set up the CLI and generate the types:
 
 ```sh
+npx reflag init
 npx reflag flags types
 ```
 
-This will generate a `reflag.d.ts` containing all your flags.
-Any flag look ups will now be checked against the flags that exist in Reflag.
+`npx reflag init` signs you in to Reflag and saves its settings in `reflag.config.json`. Choose `node` when it asks for the output format; the default, `react`, generates declarations for the React SDK instead. The types are generated in `gen/flags.d.ts` by default, so make sure your `tsconfig.json` includes that file.
+
+Any flag look ups will now be checked against the flags that exist in Reflag. Run `npx reflag flags types` again when your flags change.
 
 Here's an example of a failed type check:
 
@@ -962,7 +964,7 @@ app.get("/todos", async (_req, res) => {
 }
 ```
 
-See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/77027aca6454feb7d5c7c41cde65838ccd06acf3/packages/node-sdk/example/express/app.ts) for a full example.
+See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/example/express/app.ts) for a full example.
 
 ## Remote flag evaluation with stored context <a href="#remote-flag-evaluation-with-stored-context" id="remote-flag-evaluation-with-stored-context"></a>
 

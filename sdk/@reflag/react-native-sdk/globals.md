@@ -1862,7 +1862,7 @@ function useRequestFeedback(): (options: RequestFeedbackData) => void
 Returns a function to open up the feedback form
 Note: When calling `useRequestFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/77027aca6454feb7d5c7c41cde65838ccd06acf3/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
+See [link](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743fdf10b41e5c0035/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
 
 ```ts
 const requestFeedback = useRequestFeedback();
@@ -1918,7 +1918,7 @@ function useSendFeedback(): (opts: UnassignedFeedback) => Promise<
 Returns a function to manually send feedback collected from a user.
 Note: When calling `useSendFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/77027aca6454feb7d5c7c41cde65838ccd06acf3/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
+See [link](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743fdf10b41e5c0035/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
 
 ```ts
 const sendFeedback = useSendFeedback();

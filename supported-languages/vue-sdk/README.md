@@ -556,7 +556,7 @@ const requestFeedback = useRequestFeedback();
 </template>
 ```
 
-See the [Feedback Documentation](https://github.com/reflagcom/javascript/blob/77027aca6454feb7d5c7c41cde65838ccd06acf3/packages/browser-sdk/FEEDBACK.md#manual-feedback-collection) for more information on `requestFeedback` options.
+See the [Feedback Documentation](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/browser-sdk/FEEDBACK.md#manual-feedback-collection) for more information on `requestFeedback` options.
 
 ### `useSendFeedback()` <a href="#usesendfeedback" id="usesendfeedback"></a>
 
@@ -737,7 +737,7 @@ See the [migration guide](https://docs.reflag.com/supported-languages/migrating-
 
 ## Content Security Policy (CSP) <a href="#content-security-policy-csp" id="content-security-policy-csp"></a>
 
-See [CSP](https://github.com/reflagcom/javascript/blob/77027aca6454feb7d5c7c41cde65838ccd06acf3/packages/browser-sdk/README.md#content-security-policy-csp) for info on using Reflag React SDK with CSP
+See [CSP](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/browser-sdk/README.md#content-security-policy-csp) for info on using Reflag React SDK with CSP
 
 ## License <a href="#license" id="license"></a>
 
