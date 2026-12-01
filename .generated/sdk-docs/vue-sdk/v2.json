@@ -1,11 +1,11 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "f42b3b8e4bdb954cbb8835eecdcb355edea96b84",
+  "sourceCommit": "77027aca6454feb7d5c7c41cde65838ccd06acf3",
   "package": "@reflag/vue-sdk",
   "version": "2.0.0",
   "files": {
-    "supported-languages/vue-sdk/README.md": "0812e2906a53e820bbd95adc675879fecfe0ab78feb4e9cc2206d7ee59cb63b5",
-    "sdk/@reflag/vue-sdk/README.md": "d4ed944effe9fdd47a6edfbd22955455299562ea2c4ee299b934a7aa9d9f3b76",
+    "supported-languages/vue-sdk/README.md": "53219fa7465dbee457c4ff1ebd21f7801865d87aa078cb3dd8cded7fc9670d59",
+    "sdk/@reflag/vue-sdk/README.md": "83303a568a93a767c27fae24710d8887f7662422e703591d3db8d27a0f31c985",
     "supported-languages/vue-sdk/globals.md": "e09ad5ac406491add483a83f7f25c5360aae898f23cdafa2c917ad766bffaf3d",
     "sdk/@reflag/vue-sdk/globals.md": "89e723c295657eb75b91412c62bda8288a818aff429e33297276be81899eb90d"
   }

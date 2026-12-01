@@ -1,14 +1,14 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "f42b3b8e4bdb954cbb8835eecdcb355edea96b84",
+  "sourceCommit": "77027aca6454feb7d5c7c41cde65838ccd06acf3",
   "package": "@reflag/browser-sdk",
   "version": "2.0.0",
   "files": {
-    "supported-languages/browser-sdk/README.md": "818b4d310c45056493d5bb37ea86c599c165185de59b8850591a0a2c7fca2412",
-    "sdk/@reflag/browser-sdk/README.md": "417d99038c714822ba109b4fe3a500dbc338cb47c794d9b543d61a9817796734",
+    "supported-languages/browser-sdk/README.md": "d7303314ecad4fdcba9a5bfd9cdf01714dd932e92a645210c4972988af4a2b00",
+    "sdk/@reflag/browser-sdk/README.md": "ab530af1c50f10d7d1531da37db7eadb5d87df77c4c8bb3b9b69f5dd3aa6a2e2",
     "supported-languages/browser-sdk/globals.md": "6883659c1e05df302a1b9409233fcb27c328e242f79a7df99593ab2a91c8a0bf",
     "sdk/@reflag/browser-sdk/globals.md": "49ac1629f1418cdd8c3457b982a5f9a1b4beb1eab36fac8ba1cfeca9a351e29d",
-    "supported-languages/browser-sdk/feedback.md": "13b63cc58b2a48ace49299660f0534ad551fed1be51ddcd72ecfa4cbcc2140bf",
-    "sdk/documents/browser-sdk/FEEDBACK.md": "167b9714b198769c80fb5f8345137ff095abbbdbbace67ca505aa088db26d96e"
+    "supported-languages/browser-sdk/feedback.md": "cf9feeadfcaefa69396e8fd9c6d34e415be2b0bd4e0911f847d83497d23fae81",
+    "sdk/documents/browser-sdk/FEEDBACK.md": "0b73e47fec523de1d94c151cfb94cfef4d7102a7dbe1803ddc91cc8a0ac7576f"
   }
 }
