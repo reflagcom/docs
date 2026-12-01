@@ -1,11 +1,12 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "f42b3b8e4bdb954cbb8835eecdcb355edea96b84",
+  "sourceCommit": "6f9623f0d424b346a5c119743fdf10b41e5c0035",
   "package": "@reflag/node-sdk",
   "version": "2.0.0",
   "files": {
-    "supported-languages/node-sdk/README.md": "0b709dac1ed54553db7800619a51e055870698ac6cd06d0bf702539410a76db2",
-    "sdk/@reflag/node-sdk/README.md": "6c14a535771011aa81c5bbc4c2810856194b9c9dff9987bc7ed6df52acfb3eea",
+    "supported-languages/_media/type-check-failed.png": "f04547c0bf0425bcf554aa1a1dddec56096ca9967d120bdca7737562327d4db8",
+    "supported-languages/node-sdk/README.md": "a7405394f995ee4f01a2398921191dea899cc08179c7021a402d7ce7fc395ab7",
+    "sdk/@reflag/node-sdk/README.md": "a0f48ea9224ee0f182eaa7f4ee14d98cec3312dfe9ce855dd628f79438cff429",
     "supported-languages/node-sdk/globals.md": "bae8f76e3d334badeffa0bdf95760ab311956b9e76ee54d1db721186d911485a",
     "sdk/@reflag/node-sdk/globals.md": "cc640d76599ed1fde917dba0a9264bc4c5c4a254424b5a22506151b420208ff0"
   }
