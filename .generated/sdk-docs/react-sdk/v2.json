@@ -4,10 +4,10 @@
   "package": "@reflag/react-sdk",
   "version": "2.0.0",
   "files": {
-    "supported-languages/react-sdk/README.md": "58afa055d387b44c74c9cb24de2cfe661f547a79f05b376fb8cf15938c3cb3ad",
-    "sdk/@reflag/react-sdk/README.md": "acafd4c37df92f58612b327366ff4f9df1ce5298776d0a13ece0591234375862",
-    "sdk/documents/react-sdk/README.md": "acafd4c37df92f58612b327366ff4f9df1ce5298776d0a13ece0591234375862",
-    "supported-languages/react-sdk/globals.md": "ab1a82258a51f04195a6d1c5f10bdf2d2de8c949327ed8d0fa54b9e853f72cb5",
-    "sdk/@reflag/react-sdk/globals.md": "7a99a3b2f41705ac655a5d8ebdad33242af8d10e389e7c21a10b9353e7853c43"
+    "supported-languages/react-sdk/README.md": "16bd345b9d9780f9c4ed9135a07ea58942ec7c02436566ff8fc3934ef77f4cc4",
+    "sdk/@reflag/react-sdk/README.md": "d4d466223d8b41aed0ab19f64fc6cf6a60aaa39e68879bcdb73399ce3259bcee",
+    "sdk/documents/react-sdk/README.md": "d4d466223d8b41aed0ab19f64fc6cf6a60aaa39e68879bcdb73399ce3259bcee",
+    "supported-languages/react-sdk/globals.md": "53ca18e9f2938b70f9d8393d5304911a5cc182c1c6c87020c0e750ad837ca7ef",
+    "sdk/@reflag/react-sdk/globals.md": "6e3f6214a29c1b9bfc8170687bcd49007b5907cba8762b48e86de25901f456d0"
   }
 }

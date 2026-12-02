@@ -5,9 +5,9 @@
   "version": "2.0.0",
   "files": {
     "supported-languages/_media/type-check-failed.png": "f04547c0bf0425bcf554aa1a1dddec56096ca9967d120bdca7737562327d4db8",
-    "supported-languages/node-sdk/README.md": "a7405394f995ee4f01a2398921191dea899cc08179c7021a402d7ce7fc395ab7",
-    "sdk/@reflag/node-sdk/README.md": "a0f48ea9224ee0f182eaa7f4ee14d98cec3312dfe9ce855dd628f79438cff429",
-    "supported-languages/node-sdk/globals.md": "bae8f76e3d334badeffa0bdf95760ab311956b9e76ee54d1db721186d911485a",
-    "sdk/@reflag/node-sdk/globals.md": "cc640d76599ed1fde917dba0a9264bc4c5c4a254424b5a22506151b420208ff0"
+    "supported-languages/node-sdk/README.md": "2048cc798287c80866f55cb6038e12dafc6934106310d335e803fb57286172f6",
+    "sdk/@reflag/node-sdk/README.md": "71251a73a0c441b56313696ccf18f5e68b35f43cae6dc5628d2e5b3bf1ade851",
+    "supported-languages/node-sdk/globals.md": "1df305730819569f29604fff038211e567252db548137a9e3dee290a5d008752",
+    "sdk/@reflag/node-sdk/globals.md": "ddfe67169bab133fb6f557ca20dc0249d5dd48b2891a225da5df82d27fd68f8c"
   }
 }

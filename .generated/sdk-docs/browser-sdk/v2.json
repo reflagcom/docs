@@ -4,11 +4,11 @@
   "package": "@reflag/browser-sdk",
   "version": "2.0.0",
   "files": {
-    "supported-languages/browser-sdk/README.md": "0922afb614a0c197048b96414b6c46b54b116129679a5a416508f1cff012f870",
-    "sdk/@reflag/browser-sdk/README.md": "8e2c19b4d117b9a1bbd1a58b0a27bb7bf9b8719310ee74893e2a3c661ea2506c",
-    "supported-languages/browser-sdk/globals.md": "6883659c1e05df302a1b9409233fcb27c328e242f79a7df99593ab2a91c8a0bf",
-    "sdk/@reflag/browser-sdk/globals.md": "49ac1629f1418cdd8c3457b982a5f9a1b4beb1eab36fac8ba1cfeca9a351e29d",
-    "supported-languages/browser-sdk/feedback.md": "9894226a4b5e21d07406c931d6f366c967382ebc6dba74304355d6ee63e7b276",
-    "sdk/documents/browser-sdk/FEEDBACK.md": "2f02238aa51bd6517500a022d08f5e715a523ab2a3b10103bdbc903e4ad9a8fd"
+    "supported-languages/browser-sdk/README.md": "c03c08dd0c3b7eeb2f2842bc590fecf9e4d3007c3f40e18b38ed17d7af95a6c3",
+    "sdk/@reflag/browser-sdk/README.md": "a55dd2296fe877104d947d1bf89e18387c04dcd8926155129ff38bc2264e67e1",
+    "supported-languages/browser-sdk/globals.md": "eca4098154d22ab1e4c0a75090d017be2667efdce4cf1638f9316197f110b6ad",
+    "sdk/@reflag/browser-sdk/globals.md": "674e7630defc914933f084d2007137c8030e4437045c0b942df8b17bc96807d2",
+    "supported-languages/browser-sdk/feedback.md": "8d2a9eed87495c0a5b02e4d5605ce2f2176ddfaa6fbce570bc23b01af19d1b4c",
+    "sdk/documents/browser-sdk/FEEDBACK.md": "95738869ac29239e7c5c4669855d3542644337944f2e75c36ac4050101cb4602"
   }
 }

@@ -20,7 +20,7 @@ about particular flags.
 
 ![image](https://github.com/reflagcom/javascript/assets/34348/c387bac1-f2e2-4efd-9dda-5030d76f9532)
 
-This page covers SDK v2.
+This page covers Browser SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/browser-sdk/feedback.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Global feedback configuration <a href="#global-feedback-configuration" id="global-feedback-configuration"></a>
 
@@ -473,5 +473,3 @@ new ReflagClient({
   },
 });
 ```
-
-Using v1? [Legacy docs](../../../legacy/v1/browser-sdk/feedback.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

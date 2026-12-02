@@ -7,7 +7,16 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 
 export const webSDKs = ["browser-sdk", "react-sdk", "vue-sdk", "node-sdk"];
-export const currentVersionNote = "This page covers SDK v2.";
+export const sdkLabels = {
+  "browser-sdk": "Browser SDK",
+  "react-sdk": "React SDK",
+  "vue-sdk": "Vue SDK",
+  "node-sdk": "Node.js SDK",
+};
+export const currentVersionNote = (label, legacy, migration) =>
+  `This page covers ${label} v2. For the legacy v1 SDK, see the [v1 docs](${legacy}) and the [upgrade guide](${migration}).`;
+export const currentVersionNotePattern =
+  /^This page covers .+ v2\. For the legacy v1 SDKs?, see the \[v1 docs\]\([^)\s]+\) and the \[upgrade guide\]\([^)\s]+\)\.$/;
 const references = [...webSDKs, "react-native-sdk", "management-sdk"];
 export const documentedPackages = [...references, "cli"];
 export const versionedDocsReady = (destination) =>
@@ -200,8 +209,17 @@ export function planPackage({ source, name, commit }) {
       /((?:src|href)=["'])([^"']+)(["'])/g,
       (_, open, url, close) => `${open}${route(url, { raw, file })}${close}`,
     );
+    const counterpart = docsPath(
+      name,
+      major === 1 ? 2 : 1,
+      kind === "feedback" ? "feedback.md" : kind === "reference" ? "globals.md" : "README.md",
+    );
+    const migration = relative(file, "supported-languages/migrating-from-v1.md");
     content = anchorHeadings(content, {
-      introNote: web && major === 2 ? currentVersionNote : undefined,
+      introNote:
+        web && major === 2
+          ? currentVersionNote(sdkLabels[name], relative(file, counterpart), migration)
+          : undefined,
     });
     if (web) {
       if (major === 1) {
@@ -222,19 +240,11 @@ export function planPackage({ source, name, commit }) {
           "$1@1",
         );
       }
-      const counterpart = docsPath(
-        name,
-        major === 1 ? 2 : 1,
-        kind === "feedback" ? "feedback.md" : kind === "reference" ? "globals.md" : "README.md",
-      );
-      const migration = relative(file, "supported-languages/migrating-from-v1.md");
-      content =
-        major === 1
-          ? withBanner(
-              content,
-              `**Protocol v1 — legacy.** [Current v2 documentation](${relative(file, counterpart)}) · [Migration guide](${migration})`,
-            )
-          : `${content.trimEnd()}\n\nUsing v1? [Legacy docs](${relative(file, counterpart)}) · [Upgrade guide](${migration}).\n`;
+      if (major === 1)
+        content = withBanner(
+          content,
+          `**Protocol v1 — legacy.** [Current v2 documentation](${relative(file, counterpart)}) · [Migration guide](${migration})`,
+        );
     }
     add(file, content);
   };

@@ -15,7 +15,7 @@ pagination:
 
 # @reflag/vue-sdk <a href="#reflagvue-sdk" id="reflagvue-sdk"></a>
 
-This page covers SDK v2.
+This page covers Vue SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/vue-sdk/globals.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Interfaces <a href="#interfaces" id="interfaces"></a>
 
@@ -1841,5 +1841,3 @@ Renames and re-exports [ReflagBootstrappedProvider](../../../supported-languages
 ### ReflagProvider <a href="#reflagprovider" id="reflagprovider"></a>
 
 Renames and re-exports [ReflagBootstrappedProvider](../../../supported-languages/vue-sdk/globals.md#reflagbootstrappedprovider)
-
-Using v1? [Legacy docs](../../../legacy/v1/vue-sdk/globals.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

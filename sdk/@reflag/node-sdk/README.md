@@ -19,7 +19,7 @@ Node.js, JavaScript/TypeScript client for [Reflag.com](https://reflag.com).
 
 Reflag supports flag toggling, tracking flag usage, collecting feedback on features, and [multivariate flags](#multivariate-flags) that return strings, numbers or JSON objects.
 
-This page covers SDK v2.
+This page covers Node.js SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/node-sdk/README.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Installation <a href="#installation" id="installation"></a>
 
@@ -1185,5 +1185,3 @@ through a package manager.
 
 > MIT License
 > Copyright (c) 2025 Bucket ApS
-
-Using v1? [Legacy docs](../../../legacy/v1/node-sdk/README.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

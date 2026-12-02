@@ -6,7 +6,7 @@ description: Use the Node.js and React SDKs with Next.js.
 
 Use the [Node.js SDK](node-sdk/README.md) to evaluate flags on the server and the [React SDK](react-sdk/README.md) in client components.
 
-This page covers SDK v2.
+This page covers Node.js SDK v2 and React SDK v2. For the legacy v1 SDKs, see the [v1 docs](../legacy/v1/README.md) and the [upgrade guide](migrating-from-v1.md).
 
 ## Server-side rendering
 
@@ -123,5 +123,3 @@ Replace the example IDs with your signed-in user and company. For a loading UI, 
 ## Server-to-client bootstrap
 
 To render flags on the client immediately, evaluate them on the server with the Node.js SDK's `getFlagsForBootstrap()` and pass the result to the React SDK's `ReflagBootstrappedProvider`. See [Bootstrap and SSR](react-sdk/README.md#server-side-rendering-and-bootstrapping) in the React SDK guide.
-
-Using v1? [Legacy docs](../legacy/v1/README.md) · [Upgrade guide](migrating-from-v1.md).

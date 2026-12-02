@@ -19,7 +19,7 @@ Basic client for [Reflag.com](https://reflag.com). If you're using React, you'll
 
 Reflag supports flag toggling, tracking flag usage, [collecting feedback](#qualitative-feedback-on-beta-flags) on flags, and [multivariate flags](#multivariate-flags) that return strings, numbers or JSON objects.
 
-This page covers SDK v2.
+This page covers Browser SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/browser-sdk/README.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Install <a href="#install" id="install"></a>
 
@@ -604,5 +604,3 @@ If you are including the Reflag tracking SDK with a `<script>`-tag from `jsdeliv
 
 > MIT License
 > Copyright (c) 2025 Bucket ApS
-
-Using v1? [Legacy docs](../../../legacy/v1/browser-sdk/README.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).
