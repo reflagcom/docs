@@ -55,10 +55,15 @@ To have Claude Code flag new work by default, add instructions to your `CLAUDE.m
 
 ### Claude Desktop and claude.ai
 
-1. Go to **Settings > Connectors**.
-2. Click **Add custom connector**.
-3. Enter `Reflag` as the name and `https://app.reflag.com/api/mcp` as the URL.
-4. Click **Connect** and sign in to Reflag.
+1. Go to **Customize > Connectors**.
+2. Click **+ Add**, then **Add custom connector**.
+3. Enter `Reflag` as the name and `https://app.reflag.com/api/mcp` as the URL, then click **Continue**.
+4. Keep the detected authentication settings, choose **Sign in now**, and click **Add**.
+5. Click **Connect** next to Reflag and sign in to Reflag.
+
+{% hint style="info" %}
+On Team and Enterprise plans, an Owner adds the connector in **Organization settings > Connectors**. Each member then clicks **Connect** in **Customize > Connectors** to sign in.
+{% endhint %}
 
 ### Cursor
 
@@ -122,7 +127,7 @@ For clients that only support local (stdio) servers, use [mcp-remote](https://ww
 
 ### Set up with the Reflag CLI
 
-The [Reflag CLI](cli.md#setting-up-mcp) can write the MCP configuration for Cursor, VS Code, Claude Desktop and Windsurf:
+The [Reflag CLI](cli.md#setting-up-mcp-with-the-cli) can write the MCP configuration for Cursor and VS Code:
 
 ```sh
 npx reflag mcp
