@@ -221,30 +221,27 @@ export function planPackage({ source, name, commit }) {
           ? currentVersionNote(sdkLabels[name], relative(file, counterpart), migration)
           : undefined,
     });
-    if (web) {
-      if (major === 1) {
-        // Only legacy installs need a major pin; current docs assume a fresh install.
-        content = content
-          .split("\n")
-          .map((line) => {
-            if (!/^\s*(?:npm (?:i|install)|yarn add|pnpm add|bun add|deno add|npx)\b/.test(line))
-              return line;
-            return line.replace(
-              /@reflag\/(?:node-sdk|browser-sdk|react-sdk|vue-sdk|cli)(?:@[\w.^~-]+)?(?![\w/-])/g,
-              (match) => `${match.replace(/@[^@/]+$/, "")}@1`,
-            );
-          })
-          .join("\n");
-        content = content.replace(
-          /(https:\/\/cdn\.jsdelivr\.net\/npm\/@reflag\/browser-sdk)(?:@[^/"'<>\s]+)?/g,
-          "$1@1",
-        );
-      }
-      if (major === 1)
-        content = withBanner(
-          content,
-          `**Protocol v1 — legacy.** [Current v2 documentation](${relative(file, counterpart)}) · [Migration guide](${migration})`,
-        );
+    if (web && major === 1) {
+      // Only legacy installs need a major pin; current docs assume a fresh install.
+      content = content
+        .split("\n")
+        .map((line) => {
+          if (!/^\s*(?:npm (?:i|install)|yarn add|pnpm add|bun add|deno add|npx)\b/.test(line))
+            return line;
+          return line.replace(
+            /@reflag\/(?:node-sdk|browser-sdk|react-sdk|vue-sdk|cli)(?:@[\w.^~-]+)?(?![\w/-])/g,
+            (match) => `${match.replace(/@[^@/]+$/, "")}@1`,
+          );
+        })
+        .join("\n");
+      content = content.replace(
+        /(https:\/\/cdn\.jsdelivr\.net\/npm\/@reflag\/browser-sdk)(?:@[^/"'<>\s]+)?/g,
+        "$1@1",
+      );
+      content = withBanner(
+        content,
+        `**Protocol v1 — legacy.** [Current v2 documentation](${relative(file, counterpart)}) · [Migration guide](${migration})`,
+      );
     }
     add(file, content);
   };
