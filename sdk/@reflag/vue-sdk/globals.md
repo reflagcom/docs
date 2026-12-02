@@ -30,6 +30,7 @@ A root read records selection identity, never its JSON payload.
 <tr>
 <th>Property</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -44,6 +45,11 @@ A root read records selection identity, never its JSON payload.
 `"check"`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -54,6 +60,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 [`ReflagContext`](../../../supported-languages/browser-sdk/globals.md#reflagcontext)
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -68,6 +79,11 @@ A root read records selection identity, never its JSON payload.
 [`EvaluationError`](../../../supported-languages/browser-sdk/globals.md#evaluationerror)[]
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -78,6 +94,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`[]
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -92,16 +113,28 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
 
-<a id="evalruleresults"></a> `evalRuleResults?`
+<a id="evalruleresults"></a> ~~`evalRuleResults?`~~
 
 </td>
 <td>
 
 `boolean`[]
+
+</td>
+<td>
+
+**Deprecated**
+
+Browser checks no longer include rule match results.
 
 </td>
 </tr>
@@ -116,6 +149,11 @@ A root read records selection identity, never its JSON payload.
 `number`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -128,6 +166,11 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -138,6 +181,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>

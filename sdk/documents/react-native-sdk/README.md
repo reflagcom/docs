@@ -19,7 +19,7 @@ A thin React Native wrapper around `@reflag/react-sdk`.
 
 For more usage details, see the [React SDK README](../../../supported-languages/react-sdk/README.md).
 
-An Expo example app lives in [packages/react-native-sdk/dev/expo](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/react-native-sdk/dev/expo).
+An Expo example app lives in [packages/react-native-sdk/dev/expo](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/react-native-sdk/dev/expo).
 
 ## Get started <a href="#get-started" id="get-started"></a>
 

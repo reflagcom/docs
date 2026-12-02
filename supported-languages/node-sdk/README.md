@@ -443,8 +443,10 @@ console.log(bootstrappedState);
 //     "huddle-settings": {
 //       "value": { "maxParticipants": 50, "videoQuality": "hd" },
 //       "variantKey": "enhanced",
+//       "sourceVersionId": "example-version",
 //       "resolved": true,
-//       ...
+//       "ruleResults": [{ "ruleId": "example-rule", "matched": true }],
+//       "errors": []
 //     }
 //   },
 //   flagStateVersion: 42
@@ -468,7 +470,7 @@ const bootstrappedState = boundClient.getFlagsForBootstrap();
 
 ### Key differences from `getFlags()` <a href="#key-differences-from-getflags" id="key-differences-from-getflags"></a>
 
-- **Raw data**: Returns the evaluated raw flags, including their values and evaluation details, as JSON serializable objects
+- **Bootstrap data**: Returns JSON-safe flag values and the metadata needed to record checks in the client, without the full evaluation trace
 - **Public flags only**: Leaves out flags that aren't marked `secret: false`
 - **No checks**: Doesn't record `check` events
 - **Context included**: Returns both the evaluated flags and the context used for evaluation
@@ -511,7 +513,7 @@ export default {
 };
 ```
 
-See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
+See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
 
 Reflag maintains a cached set of flag definitions in the memory of your worker which it uses to decide which flags to turn on for which users/companies.
 
@@ -626,7 +628,7 @@ current working directory.
 | `logLevel`              | string                                | The log level for the SDK (e.g., `"DEBUG"`, `"INFO"`, `"WARN"`, `"ERROR"`). Default: `INFO`                                                                                                                                                                  | REFLAG_LOG_LEVEL                            |
 | `offline`               | boolean                               | Operate in offline mode. Default: `false`, except when `NODE_ENV` is `test`, where it defaults to `true`. In offline mode the SDK does not fetch from Reflag and does not use `flagsFallbackProvider`.                                                       | REFLAG_OFFLINE                              |
 | `apiBaseUrl`            | string                                | The base API URL for the Reflag servers.                                                                                                                                                                                                                     | REFLAG_API_BASE_URL                         |
-| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
+| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
 | `flagsFallbackProvider` | `FlagsFallbackProvider`               | Optional provider used to load and save raw flag definitions for fallback startup when the initial live fetch fails. Available only through the constructor. Ignored in offline mode.                                                                        | -                                           |
 | `flagsSyncMode`         | `"polling" \| "in-request" \| "push"` | Flag-definition sync mode. `push` subscribes to live updates, `polling` uses periodic background refresh, and `in-request` refreshes stale flags during request handling. Default: `"push"`.                                                                 | -                                           |
 | `flagsPushUrl`          | string                                | Push endpoint used when `flagsSyncMode: "push"`. The SDK opens it as an authenticated streaming GET. Default: `https://front.reflag.com/sse/server`.                                                                                                         | -                                           |
@@ -964,7 +966,7 @@ app.get("/todos", async (_req, res) => {
 }
 ```
 
-See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/node-sdk/example/express/app.ts) for a full example.
+See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/example/express/app.ts) for a full example.
 
 ## Remote flag evaluation with stored context <a href="#remote-flag-evaluation-with-stored-context" id="remote-flag-evaluation-with-stored-context"></a>
 

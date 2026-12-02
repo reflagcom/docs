@@ -30,6 +30,7 @@ A root read records selection identity, never its JSON payload.
 <tr>
 <th>Property</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -44,6 +45,11 @@ A root read records selection identity, never its JSON payload.
 `"check"`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -54,6 +60,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 [`ReflagContext`](../../../supported-languages/browser-sdk/globals.md#reflagcontext)
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -68,6 +79,11 @@ A root read records selection identity, never its JSON payload.
 [`EvaluationError`](../../../supported-languages/browser-sdk/globals.md#evaluationerror)[]
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -78,6 +94,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`[]
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -92,16 +113,28 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
 
-<a id="evalruleresults"></a> `evalRuleResults?`
+<a id="evalruleresults"></a> ~~`evalRuleResults?`~~
 
 </td>
 <td>
 
 `boolean`[]
+
+</td>
+<td>
+
+**Deprecated**
+
+Browser checks no longer include rule match results.
 
 </td>
 </tr>
@@ -116,6 +149,11 @@ A root read records selection identity, never its JSON payload.
 `number`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -128,6 +166,11 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -138,6 +181,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -296,35 +344,8 @@ User name
 ### BootstrappedFlags <a href="#bootstrappedflags" id="bootstrappedflags"></a>
 
 ```ts
-type BootstrappedFlags = BootstrappedState & {
-  flags: RawFlags;
-};
+type BootstrappedFlags = BootstrappedState;
 ```
-
-#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
-
-<table>
-<thead>
-<tr>
-<th>Name</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`flags`
-
-</td>
-<td>
-
-[`RawFlags`](../../../supported-languages/browser-sdk/globals.md#rawflags)
-
-</td>
-</tr>
-</tbody>
-</table>
 
 ***
 
@@ -407,7 +428,7 @@ Includes all fields from [@reflag/browser-sdk!OptInFlag](../../../supported-lang
 `value`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](../../../supported-languages/react-sdk/globals.md#flagkey) type.
 
-#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
+#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
 
 <table>
 <thead>
@@ -454,7 +475,7 @@ type ReflagBootstrappedProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
+#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
 
 <table>
 <thead>
@@ -498,7 +519,7 @@ type ReflagClientProviderProps = Omit<ReflagPropsBase, "debug" | "logger"> & {
 
 Props for the ReflagClientProvider.
 
-#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
+#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
 
 <table>
 <thead>
@@ -557,7 +578,7 @@ type ReflagProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagProvider.
 
-#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
+#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
 
 <table>
 <thead>
@@ -672,7 +693,7 @@ type ReflagPropsBase = {
 
 Base props for the ReflagProvider and ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
+#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
 
 <table>
 <thead>
@@ -812,7 +833,7 @@ type SetOptInOptions = {
 
 Options for changing the current user or company's opt-in membership.
 
-#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
+#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
 
 <table>
 <thead>
@@ -872,7 +893,7 @@ type StorageAdapter = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
+#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
 
 <table>
 <thead>
@@ -935,7 +956,7 @@ type TrackEvent = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
+#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
 
 <table>
 <thead>
@@ -1015,7 +1036,7 @@ type UseOptInFlagsOptions = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
 
 <table>
 <thead>
@@ -1061,7 +1082,7 @@ type UseOptInFlagsResult = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
 
 <table>
 <thead>

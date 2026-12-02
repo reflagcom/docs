@@ -997,7 +997,7 @@ The company details.
 
 ```ts
 updateFlags(
-   flags: RawFlags,
+   flags: Record<string, Omit<RawFlag, "value" | "ruleResults"> & Partial<Pick<RawFlag, "value" | "ruleResults">>>,
    triggerEvent: boolean,
    flagStateVersion?: number): void
 ```
@@ -1024,7 +1024,7 @@ Update the flags.
 </td>
 <td>
 
-[`RawFlags`](globals.md#rawflags)
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<[`RawFlag`](globals.md#rawflag), `"value"` \| `"ruleResults"`\> & [`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<[`Pick`](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)\<[`RawFlag`](globals.md#rawflag), `"value"` \| `"ruleResults"`\>\>\>
 
 </td>
 <td>
@@ -1186,6 +1186,7 @@ A root read records selection identity, never its JSON payload.
 <tr>
 <th>Property</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -1200,6 +1201,11 @@ A root read records selection identity, never its JSON payload.
 `"check"`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -1210,6 +1216,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 [`ReflagContext`](globals.md#reflagcontext)
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -1224,6 +1235,11 @@ A root read records selection identity, never its JSON payload.
 [`EvaluationError`](globals.md#evaluationerror)[]
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -1234,6 +1250,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`[]
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -1248,16 +1269,28 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
 
-<a id="evalruleresults"></a> `evalRuleResults?`
+<a id="evalruleresults"></a> ~~`evalRuleResults?`~~
 
 </td>
 <td>
 
 `boolean`[]
+
+</td>
+<td>
+
+**Deprecated**
+
+Browser checks no longer include rule match results.
 
 </td>
 </tr>
@@ -1272,6 +1305,11 @@ A root read records selection identity, never its JSON payload.
 `number`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -1284,6 +1322,11 @@ A root read records selection identity, never its JSON payload.
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -1294,6 +1337,11 @@ A root read records selection identity, never its JSON payload.
 <td>
 
 `string`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -2462,7 +2510,7 @@ User name
 ```ts
 type BootstrappedState = {
   context: ReflagContext;
-  flags: RawFlags;
+  flags: Record<string, Omit<RawFlag, "value" | "ruleResults"> & Partial<Pick<RawFlag, "value" | "ruleResults">>>;
   flagStateVersion: number;
   protocolVersion: 2;
 };
@@ -2500,7 +2548,7 @@ Pre-fetched evaluated state used to bootstrap the client.
 </td>
 <td>
 
-[`RawFlags`](globals.md#rawflags)
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, [`Omit`](https://www.typescriptlang.org/docs/handbook/utility-types.html#omittype-keys)\<[`RawFlag`](globals.md#rawflag), `"value"` \| `"ruleResults"`\> & [`Partial`](https://www.typescriptlang.org/docs/handbook/utility-types.html#partialtype)\<[`Pick`](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)\<[`RawFlag`](globals.md#rawflag), `"value"` \| `"ruleResults"`\>\>\>
 
 </td>
 </tr>
@@ -4378,7 +4426,9 @@ Absent in Node bootstrap/older snapshots; null optIn means unavailable.
 </td>
 <td>
 
-&hyphen;
+**Deprecated**
+
+Browser results no longer include a rule trace. This array is always empty.
 
 </td>
 </tr>

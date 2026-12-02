@@ -3540,7 +3540,13 @@ For signals or process.exit(), await client.flush() in the application hook.
 ```ts
 type BootstrappedFlags = {
   context: Context;
-  flags: RawFlags;
+  flags: Record<string, Pick<RawFlag, "resolved" | "variantKey" | "sourceVersionId"> & {
+     errors: EvaluationError & {
+        source: never;
+       }[];
+     ruleResults: Pick<RawFlag["ruleResults"][number], "ruleId" | "matched">[];
+     value: FlagValue;
+    }>;
   flagStateVersion: number;
   protocolVersion: 2;
 };
@@ -3576,7 +3582,13 @@ type BootstrappedFlags = {
 </td>
 <td>
 
-[`RawFlags`](globals.md#rawflags)
+[`Record`](https://www.typescriptlang.org/docs/handbook/utility-types.html#recordkeys-type)\<`string`, [`Pick`](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)\<[`RawFlag`](globals.md#rawflag), `"resolved"` \| `"variantKey"` \| `"sourceVersionId"`\> & \{
+  `errors`: `EvaluationError` & \{
+     `source`: `never`;
+    \}[];
+  `ruleResults`: [`Pick`](https://www.typescriptlang.org/docs/handbook/utility-types.html#picktype-keys)\<[`RawFlag`](globals.md#rawflag)\[`"ruleResults"`\]\[`number`\], `"ruleId"` \| `"matched"`\>[];
+  `value`: [`FlagValue`](globals.md#flagvalue);
+ \}\>
 
 </td>
 </tr>

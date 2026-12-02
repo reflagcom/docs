@@ -71,7 +71,7 @@ if (isEnabled) {
 
 B. Script tag (client-side directly in html)
 
-See [example/browser.html](https://github.com/reflagcom/javascript/tree/6f9623f0d424b346a5c119743fdf10b41e5c0035/packages/browser-sdk/example/browser.html) for a working example:
+See [example/browser.html](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/browser-sdk/example/browser.html) for a working example:
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@reflag/browser-sdk"></script>

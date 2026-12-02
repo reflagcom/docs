@@ -1,0 +1,10 @@
+{
+  "sourceRepository": "https://github.com/reflagcom/javascript",
+  "sourceCommit": "c9a90ea187026e2e22bdf5bd56df189b0fb12316",
+  "package": "@reflag/cli",
+  "version": "2.0.1",
+  "files": {
+    "api/cli.md": "b91a06d00c06411e97146c303a8148f293ac681ec28ab0ffdbbe9086148961b7",
+    "sdk/documents/cli/README.md": "b91a06d00c06411e97146c303a8148f293ac681ec28ab0ffdbbe9086148961b7"
+  }
+}
