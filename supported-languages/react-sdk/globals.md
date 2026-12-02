@@ -15,7 +15,7 @@ pagination:
 
 # @reflag/react-sdk <a href="#reflagreact-sdk" id="reflagreact-sdk"></a>
 
-This page covers SDK v2.
+This page covers React SDK v2. For the legacy v1 SDK, see the [v1 docs](../../legacy/v1/react-sdk/globals.md) and the [upgrade guide](../migrating-from-v1.md).
 
 ## Interfaces <a href="#interfaces" id="interfaces"></a>
 
@@ -2265,5 +2265,3 @@ updateUser({ optInHuddles: "true" }).then(() => console.log("Flags updated"));
 ### Returns <a href="#returns-26" id="returns-26"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
-
-Using v1? [Legacy docs](../../legacy/v1/react-sdk/globals.md) · [Upgrade guide](../migrating-from-v1.md).

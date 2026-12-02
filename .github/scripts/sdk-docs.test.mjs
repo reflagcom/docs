@@ -17,6 +17,7 @@ import {
   anchorHeadings,
   applyPlan,
   currentVersionNote,
+  currentVersionNotePattern,
   docsPath,
   planPackage,
   releaseFiles,
@@ -156,7 +157,7 @@ test("v1 import owns only the archive, pins installers/CDN and routes SDK links 
   for (const [file, content] of files)
     if (file.endsWith(".md")) {
       assert.doesNotMatch(content.toString(), /generated from/i);
-      assert(!content.toString().includes(currentVersionNote));
+      assert(!content.toString().includes("This page covers"));
     }
   const manifest = JSON.parse(files.get(".generated/sdk-docs/react-sdk/v1.json"));
   assert.equal(manifest.sourceCommit, options.commit);
@@ -200,9 +201,11 @@ test("current docs retain the introduction, add one v2 scope line and keep unpin
   ]) {
     const content = files.get(file).toString();
     checkCurrentPagePresentation(content, file);
-    assert(content.indexOf("SDK introduction.") < content.indexOf(currentVersionNote));
-    assert(content.indexOf(currentVersionNote) < content.indexOf("## Setup"));
-    assert(content.indexOf("## Setup") < content.indexOf("Using v1?"));
+    const note = content.indexOf("This page covers React SDK v2.");
+    assert(content.indexOf("SDK introduction.") < note);
+    assert(note < content.indexOf("## Setup"));
+    assert(!content.includes("Using v1?"));
+    assert.match(content, /\[v1 docs\]\((?:\.\.\/)+legacy\/v1\/react-sdk\/README\.md\)/);
     assert.match(content, /npm install @reflag\/react-sdk\n/);
     assert.match(content, /npx @reflag\/cli new/);
     assert.match(content, /browser-sdk"><\/script>/);
@@ -217,21 +220,26 @@ test("current docs retain the introduction, add one v2 scope line and keep unpin
 });
 
 test("presentation checks reject repeated or leading notices and major-pinned current installs", () => {
-  const note = "Using v1? [Legacy docs](legacy.md) · [Upgrade guide](migration.md).";
-  const page = `# SDK\n\nGet started.\n\n${currentVersionNote}\n\n## Setup\n\nInstall the SDK.\n\n${note}\n`;
+  const scope = currentVersionNote("React SDK", "legacy.md", "migration.md");
+  assert.match(scope, currentVersionNotePattern);
+  const page = `# SDK\n\nGet started.\n\n${scope}\n\n## Setup\n\nInstall the SDK.\n`;
   checkCurrentPagePresentation(page, "page.md");
   assert.throws(
-    () => checkCurrentPagePresentation(page.replace(currentVersionNote, ""), "page.md"),
+    () => checkCurrentPagePresentation(page.replace(scope, "This page covers SDK v2."), "page.md"),
     /one SDK v2 scope note/,
   );
   assert.throws(
-    () => checkCurrentPagePresentation(`${currentVersionNote}\n\n${page}`, "page.md"),
+    () => checkCurrentPagePresentation(`${scope}\n\n${page}`, "page.md"),
     /one SDK v2 scope note/,
+  );
+  assert.throws(
+    () => checkCurrentPagePresentation(`${scope}\n\n${page.replace(scope, "")}`, "page.md"),
+    /in the introduction/,
   );
   assert.throws(
     () =>
       checkCurrentPagePresentation(
-        `${currentVersionNote}\n\n${page.replace(currentVersionNote, "")}`,
+        page.replace(`${scope}\n\n## Setup`, `## Setup\n\n${scope}`),
         "page.md",
       ),
     /in the introduction/,
@@ -239,15 +247,10 @@ test("presentation checks reject repeated or leading notices and major-pinned cu
   assert.throws(
     () =>
       checkCurrentPagePresentation(
-        page.replace(`${currentVersionNote}\n\n## Setup`, `## Setup\n\n${currentVersionNote}`),
+        `${page}\nUsing v1? [Legacy docs](legacy.md) · [Upgrade guide](migration.md).\n`,
         "page.md",
       ),
-    /in the introduction/,
-  );
-  assert.throws(() => checkCurrentPagePresentation(`${note}\n\n# SDK\n`, "page.md"), /at the end/);
-  assert.throws(
-    () => checkCurrentPagePresentation(`${note}\n\n${page}`, "page.md"),
-    /one succinct/,
+    /belongs in the scope note/,
   );
   assert.throws(
     () =>
@@ -268,7 +271,7 @@ test("React Native references route to its pinned React/Browser major, not works
   const files = planPackage({ ...options, name: "react-native-sdk" });
   const readme = files.get("supported-languages/react-native-sdk/README.md").toString();
   assert.match(readme, /legacy\/v1\/browser-sdk\/README.md/);
-  assert(!readme.includes(currentVersionNote));
+  assert(!readme.includes("This page covers"));
   assert(!files.has("supported-languages/react-sdk/README.md"));
   assert(!files.has("legacy/v1/react-sdk/README.md"));
 });
@@ -298,11 +301,12 @@ test("GitBook heading IDs preserve TypeDoc/generic deep links without changing c
 
 test("the current-version line stays in the introduction without entering code fences", () => {
   const content = "# SDK\n\nIntroduction.\n\n```md\n## Code example\n```\n\n## Setup\n";
-  const rendered = anchorHeadings(content, { introNote: currentVersionNote });
+  const note = currentVersionNote("React SDK", "legacy.md", "migration.md");
+  const rendered = anchorHeadings(content, { introNote: note });
   assert(rendered.includes("```md\n## Code example\n```"));
-  assert(rendered.indexOf(`\`\`\`\n\n${currentVersionNote}`) > rendered.indexOf("## Code example"));
-  assert(rendered.indexOf(currentVersionNote) < rendered.indexOf("## Setup"));
-  assert.equal(rendered.split(currentVersionNote).length - 1, 1);
+  assert(rendered.indexOf(`\`\`\`\n\n${note}`) > rendered.indexOf("## Code example"));
+  assert(rendered.indexOf(note) < rendered.indexOf("## Setup"));
+  assert.equal(rendered.split(note).length - 1, 1);
 });
 
 test("GitBook keeps deep API-member and linked-section anchors without outlining every parameter label", () => {

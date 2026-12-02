@@ -21,7 +21,7 @@ Reflag supports flag toggling, tracking flag usage, requesting feedback on featu
 
 The Reflag Vue SDK comes with the same built-in toolbar as the browser SDK which appears on `localhost` by default.
 
-This page covers SDK v2.
+This page covers Vue SDK v2. For the legacy v1 SDK, see the [v1 docs](../../legacy/v1/vue-sdk/README.md) and the [upgrade guide](../migrating-from-v1.md).
 
 ## Install <a href="#install" id="install"></a>
 
@@ -744,5 +744,3 @@ See [CSP](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743
 MIT License
 
 Copyright (c) 2025 Bucket ApS
-
-Using v1? [Legacy docs](../../legacy/v1/vue-sdk/README.md) · [Upgrade guide](../migrating-from-v1.md).

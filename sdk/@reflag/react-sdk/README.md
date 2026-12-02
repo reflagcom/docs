@@ -21,7 +21,7 @@ Reflag supports flag toggling, tracking flag usage, [requesting feedback](#usere
 
 The Reflag React SDK comes with a [built-in toolbar](../../../supported-languages/browser-sdk/README.md#toolbar) which appears on `localhost` by default.
 
-This page covers SDK v2.
+This page covers React SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/react-sdk/README.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Install <a href="#install" id="install"></a>
 
@@ -1000,5 +1000,3 @@ See [CSP](https://github.com/reflagcom/javascript/blob/6f9623f0d424b346a5c119743
 MIT License
 
 Copyright (c) 2025 Bucket ApS
-
-Using v1? [Legacy docs](../../../legacy/v1/react-sdk/README.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

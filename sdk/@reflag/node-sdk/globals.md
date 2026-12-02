@@ -15,7 +15,7 @@ pagination:
 
 # @reflag/node-sdk <a href="#reflagnode-sdk" id="reflagnode-sdk"></a>
 
-This page covers SDK v2.
+This page covers Node.js SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/node-sdk/globals.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Classes <a href="#classes" id="classes"></a>
 
@@ -5619,5 +5619,3 @@ createStaticFallbackProvider
 </tr>
 </tbody>
 </table>
-
-Using v1? [Legacy docs](../../../legacy/v1/node-sdk/globals.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).

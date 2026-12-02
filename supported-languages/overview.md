@@ -1,6 +1,6 @@
 ---
 description: >-
-  Reflag SDKs for React, Vue.js, Node.js, Next.js, and more. Supports
+  Reflag SDKs for React, Vue.js, Node.js, Next.js, Python, .NET, and more. Supports
   OpenFeature.
 ---
 

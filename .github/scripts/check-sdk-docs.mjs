@@ -4,13 +4,14 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 import {
-  currentVersionNote,
+  currentVersionNotePattern,
   docsPath,
   hash,
   webSDKs,
   documentedPackages,
   versionedDocsReady,
 } from "./sdk-docs.mjs";
+import { checkReadmeManifests } from "./sdk-readme.mjs";
 
 export const root = path.resolve(fileURLToPath(new URL("../../", import.meta.url)));
 const read = (base, file) => fs.readFileSync(path.join(base, file), "utf8");
@@ -101,18 +102,14 @@ export function sourceMatrix(base = root) {
 }
 
 export function checkCurrentPagePresentation(content, file) {
-  const notes = [...content.matchAll(/^Using v1\? .+$/gm)];
-  assert.equal(notes.length, 1, `Expected one succinct version note: ${file}`);
-  assert(content.trimEnd().endsWith(notes[0][0]), `Legacy link must be at the end: ${file}`);
+  assert(!/^Using v1\? /m.test(content), `The v1 link belongs in the scope note: ${file}`);
   const body = prose(content);
-  assert.equal(
-    body.split("\n").filter((line) => line === currentVersionNote).length,
-    1,
-    `Expected one SDK v2 scope note: ${file}`,
-  );
+  const lines = body.split("\n");
+  const notes = lines.filter((line) => currentVersionNotePattern.test(line));
+  assert.equal(notes.length, 1, `Expected one SDK v2 scope note linking to v1: ${file}`);
   const title = /^# .+$/m.exec(body);
   const firstSection = /^#{2,6} /m.exec(body);
-  const scope = body.indexOf(currentVersionNote);
+  const scope = body.indexOf(notes[0]);
   assert(
     title && scope > title.index + title[0].length && scope < (firstSection?.index ?? body.length),
     `SDK v2 scope note must be in the introduction: ${file}`,
@@ -256,6 +253,8 @@ export function checkSDKDocs(base = root) {
       ].includes(file),
     ),
   ]);
+  for (const file of checkReadmeManifests(base))
+    assert(navigation.includes(file), `SDK page missing from navigation: ${file}`);
   return { generatedPages: generated.size, navigationPages: navigation.length };
 }
 

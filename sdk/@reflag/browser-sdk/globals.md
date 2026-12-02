@@ -15,7 +15,7 @@ pagination:
 
 # @reflag/browser-sdk <a href="#reflagbrowser-sdk" id="reflagbrowser-sdk"></a>
 
-This page covers SDK v2.
+This page covers Browser SDK v2. For the legacy v1 SDK, see the [v1 docs](../../../legacy/v1/browser-sdk/globals.md) and the [upgrade guide](../../../supported-languages/migrating-from-v1.md).
 
 ## Classes <a href="#classes" id="classes"></a>
 
@@ -5217,5 +5217,3 @@ These events will be propagated to the feedback dialog
 #### See <a href="#see" id="see"></a>
 
 [https://developer.mozilla.org/en-US/docs/Web/API/Element#events](https://developer.mozilla.org/en-US/docs/Web/API/Element#events)
-
-Using v1? [Legacy docs](../../../legacy/v1/browser-sdk/globals.md) · [Upgrade guide](../../../supported-languages/migrating-from-v1.md).
