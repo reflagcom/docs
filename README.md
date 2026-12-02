@@ -30,7 +30,7 @@ See the [CLI docs](api/cli.md), and [Type safety](product-handbook/type-safety.m
 {% endtab %}
 
 {% tab title="MCP" %}
-You can create flags from your code editor via our [MCP](api/mcp.md).
+You can create flags from Claude Code or your code editor via our [MCP](api/mcp.md).
 {% endtab %}
 
 {% tab title="Linear" %}
