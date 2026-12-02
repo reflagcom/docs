@@ -11,6 +11,7 @@ import {
   documentedPackages,
   versionedDocsReady,
 } from "./sdk-docs.mjs";
+import { checkReadmeManifests } from "./sdk-readme.mjs";
 
 export const root = path.resolve(fileURLToPath(new URL("../../", import.meta.url)));
 const read = (base, file) => fs.readFileSync(path.join(base, file), "utf8");
@@ -252,6 +253,8 @@ export function checkSDKDocs(base = root) {
       ].includes(file),
     ),
   ]);
+  for (const file of checkReadmeManifests(base))
+    assert(navigation.includes(file), `SDK page missing from navigation: ${file}`);
   return { generatedPages: generated.size, navigationPages: navigation.length };
 }
 

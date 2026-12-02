@@ -1,0 +1,8 @@
+{
+  "sourceRepository": "https://github.com/reflagcom/python-sdk",
+  "sourceCommit": "e9d735fdc37a6044ce6ecc786b0b4185ee8dfb95",
+  "version": "0.1.2",
+  "files": {
+    "supported-languages/python-sdk.md": "d60ad4134ca85dc3026e9e2e2667258fed9be464dad83928eb1340b773b305e7"
+  }
+}

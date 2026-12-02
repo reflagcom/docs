@@ -618,4 +618,4 @@ var bound = client.BindClient(
 
 ## License
 
-MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/061f8c315876c3b2d98b9dfade845f0ba7964941/LICENSE).
