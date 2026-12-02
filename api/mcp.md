@@ -1,63 +1,71 @@
 ---
 description: >-
-  Reflag supports the MCP protocol. Understand how to connect the agent in your
-  code editor to your Reflag account.
+  Connect Claude Code, Cursor, VS Code or any other MCP client to your Reflag
+  account.
 ---
 
 # MCP
 
-## Set up MCP
+The Reflag MCP server lets your coding agent work with your feature flags. It can create flags, read their targeting and status, check who has access, and change rollouts, all without leaving your editor or terminal.
 
-Model Context Protocol enables seamless integration of your Large Language Model (LLM) with external data sources, such as a code editor. This guide will walk you through connecting your editor to Reflag data efficiently.
+Reflag hosts the server, so there's nothing to install. It uses HTTP and you sign in with OAuth, so you don't need an API key:
 
-{% embed url="https://139729605.fs1.hubspotusercontent-eu1.net/hubfs/139729605/Videos/bucketco-website/cursor-mcp-flag-feature_full-height_h264.mp4" %}
+```
+https://app.reflag.com/api/mcp
+```
 
-<p align="center">Guide to Integrating Model Context Protocol with Reflag Data</p>
-
-### Get started with Reflag Remote MCP
-
-The Model Context Protocol (MCP) is an open standard that facilitates seamless integration of AI models with various data sources and tools. In Reflag, MCP enhances your code editor's ability to interpret and manage feature flags, comprehending their states and interconnections within the codebase. This forms an efficient link between feature management workflows and AI-driven development tools. With Reflag hosting the MCP server, getting started is incredibly straightforward.
+## Claude Code
 
 {% stepper %}
 {% step %}
-#### One-click to add Reflag MCP in your IDE
+#### Add the server
 
-* [Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Reflag\&config=eyJ1cmwiOiJodHRwczovL2FwcC5yZWZsYWcuY29tL2FwaS9tY3AiLCJ0eXBlIjoiaHR0cCJ9)
-* [VSCode](vscode:mcp/install?%7B%22name%22%3A%22Reflag%22%2C%22gallery%22%3Afalse%2C%22url%22%3A%22https%3A%2F%2Fapp.reflag.com%2Fapi%2Fmcp%22%7D)
+In your project directory, run:
+
+```sh
+claude mcp add --transport http Reflag https://app.reflag.com/api/mcp
+```
+
+{% hint style="info" %}
+Add `--scope project` to save the server to `.mcp.json` in your project. Commit that file and everyone on your team gets Reflag MCP when they open the project in Claude Code.
+{% endhint %}
 {% endstep %}
 
 {% step %}
-#### That's it!
+#### Sign in
+
+Start `claude`, enter `/mcp`, select **Reflag** and choose **Authenticate**. Finish signing in to Reflag in your browser.
+{% endstep %}
+
+{% step %}
+#### Start prompting
+
+Try asking Claude Code:
+
+* "List my Reflag flags."
+* "Put this change behind a new Reflag flag."
+* "Does the company Acme have access to the `new-checkout` flag?"
+* "Roll out `new-checkout` to the beta testers segment."
 {% endstep %}
 {% endstepper %}
 
-{% hint style="info" %}
-Ensure your editor/client and [Node.js](https://nodejs.org/en/download) versions are up to date.
-{% endhint %}
+To have Claude Code flag new work by default, add instructions to your `CLAUDE.md`. See [Claude Code](../integrations/claude-code.md) for templates.
 
-### Using Reflag CLI
+## Other clients
 
-To install the MCP into your preferred editor, use the Reflag CLI. This tool will configure your editor and provide agent guidelines, enhancing editor intelligence.
+### Claude Desktop and claude.ai
 
-To set up the [MCP support](cli.md#setting-up-mcp), invoke:
+1. Go to **Settings > Connectors**.
+2. Click **Add custom connector**.
+3. Enter `Reflag` as the name and `https://app.reflag.com/api/mcp` as the URL.
+4. Click **Connect** and sign in to Reflag.
 
-```sh
-npx reflag mcp
-```
+### Cursor
 
-### Manual setup
+[Add Reflag MCP to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=Reflag\&config=eyJ1cmwiOiJodHRwczovL2FwcC5yZWZsYWcuY29tL2FwaS9tY3AiLCJ0eXBlIjoiaHR0cCJ9) with one click, or set it up manually:
 
-Below are the manual setup steps for some of the popular editors, but there are [more MCP-compatible clients](https://modelcontextprotocol.io/clients). Before you start with the manual setup, you first need the `App ID` from [your app settings page](https://app.reflag.com/env-current/settings/app-general).
-
-{% hint style="info" %}
-You can use [mcp-remote](https://www.npmjs.com/package/mcp-remote) to enable authentication and remote MCP connections in clients that don't yet support these features.
-{% endhint %}
-
-### [Cursor](https://docs.cursor.com/context/model-context-protocol)
-
-1. Open Cursor.
-2. Go to `Settings > Cursor Settings`.
-3. Click `MCP` and `New MCP Server` and make sure the Reflag MCP server entry is present:
+1. Go to **Settings > Cursor Settings > MCP**.
+2. Click **New MCP Server** and add the Reflag server:
 
 ```json
 {
@@ -70,38 +78,59 @@ You can use [mcp-remote](https://www.npmjs.com/package/mcp-remote) to enable aut
 ```
 
 {% hint style="info" %}
-Cursor also supports workspace-specific MCP servers by adding the above configuration to `.cursor/mcp.json` inside your project directory.
+To set up the server for one project only, add the configuration above to `.cursor/mcp.json` in your project directory.
 {% endhint %}
 
-4. Save, go back to Cursor, and start prompting!
+{% embed url="https://139729605.fs1.hubspotusercontent-eu1.net/hubfs/139729605/Videos/bucketco-website/cursor-mcp-flag-feature_full-height_h264.mp4" %}
 
-### [Visual Studio Code](https://code.visualstudio.com/docs/copilot/chat/mcp-servers)
+<p align="center">Creating a flag with Reflag MCP in Cursor</p>
+
+### Visual Studio Code
+
+[Add Reflag MCP to VS Code](vscode:mcp/install?%7B%22name%22%3A%22Reflag%22%2C%22gallery%22%3Afalse%2C%22url%22%3A%22https%3A%2F%2Fapp.reflag.com%2Fapi%2Fmcp%22%7D) with one click, or set it up manually:
 
 {% hint style="info" %}
-You must enable the [Copilot agent mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) to use MCP in Visual Studio Code Copilot chat.
+You must enable [Copilot agent mode](https://code.visualstudio.com/docs/copilot/chat/chat-agent-mode) to use MCP in Copilot chat.
 {% endhint %}
 
-1. Open VS Code.
-2. Open the command palette, typically `CMD + SHIFT + P` or `CTRL + SHIFT + P`.
-3. Type and select `MCP: Add Server...` .
-4. Select `HTTP` .
-5. Enter `https://app.reflag.com/api/mcp` as the URL
-6. Enter `Reflag` as the server ID.
+1. Open the command palette (`Cmd+Shift+P` or `Ctrl+Shift+P`).
+2. Select **MCP: Add Server...**.
+3. Select **HTTP**.
+4. Enter `https://app.reflag.com/api/mcp` as the URL.
+5. Enter `Reflag` as the server ID.
 
 {% hint style="info" %}
-VS Code also supports workspace-specific MCP servers by adding the above configuration to `.vscode/mcp.json` inside your project directory.
+To set up the server for one project only, add it to `.vscode/mcp.json` in your project directory.
 {% endhint %}
 
-9. Start prompting!
+### Other MCP clients
 
-### [Claude Desktop](https://modelcontextprotocol.io/quickstart/user)
+Any [MCP client](https://modelcontextprotocol.io/clients) that supports remote HTTP servers with OAuth can connect to `https://app.reflag.com/api/mcp`.
 
-1. Open Cursor Desktop.
-2. Go to `Settings > General > Claude Settings (Configure) > Connectors`
-3. Click Add Custom Connector
-4. Enter "Reflag" as the name and paste the MCP URL in: `https://app.reflag.com/api/mcp`
+For clients that only support local (stdio) servers, use [mcp-remote](https://www.npmjs.com/package/mcp-remote) as a bridge:
 
-### Claude Code
+```json
+{
+  "mcpServers": {
+    "Reflag": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://app.reflag.com/api/mcp"]
+    }
+  }
+}
+```
 
-1. On the command line inside your project directory, enter: `claude mcp add --transport http Reflag https://app.reflag.com/api/mcp`
-2. Start `claude` and enter `/mcp` to begin the authentication process
+### Set up with the Reflag CLI
+
+The [Reflag CLI](cli.md#setting-up-mcp) can write the MCP configuration for Cursor, VS Code, Claude Desktop and Windsurf:
+
+```sh
+npx reflag mcp
+```
+
+The CLI requires an up-to-date version of [Node.js](https://nodejs.org/en/download).
+
+## Troubleshooting
+
+* **Reflag tools don't show up.** Check that the server is connected: in Claude Code, run `/mcp`; in other clients, open their MCP settings. Then update your client to its latest version.
+* **Authentication fails or expires.** Sign in again. In Claude Code, run `/mcp`, select **Reflag** and choose **Authenticate**.

@@ -35,4 +35,4 @@ If the Reflag MCP is installed, you can create a flag through the Reflag MCP
 
 ### MCP
 
-See [mcp.md](../api/mcp.md "mention") page for Cursor instructions
+See [MCP](../api/mcp.md#cursor) for how to add Reflag MCP to Cursor.

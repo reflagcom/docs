@@ -42,6 +42,7 @@
 * [Overview](integrations/overview.md)
 * [Slack](integrations/slack.md)
 * [Linear](integrations/linear.md)
+* [Claude Code](integrations/claude-code.md)
 * [Cursor](integrations/cursor.md)
 * [GitHub](integrations/github.md)
 * [Vercel](https://flags-sdk.dev/providers/reflag)
