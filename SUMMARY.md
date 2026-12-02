@@ -19,6 +19,8 @@
 * [Node.js SDK](supported-languages/node-sdk/README.md)
   * [Reference](supported-languages/node-sdk/globals.md)
 * [Next.js](supported-languages/next.js.md)
+* [Python SDK](supported-languages/python-sdk.md)
+* [.NET SDK](supported-languages/dotnet-sdk.md)
 * [OpenFeature](supported-languages/openfeature.md)
 * [Ruby SDK](supported-languages/ruby-sdk.md)
 * [Migrating from v1](supported-languages/migrating-from-v1.md)
