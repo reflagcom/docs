@@ -71,9 +71,8 @@ export function planReadme({ name, source }) {
   const sdk = readmeSDKs[name];
   assert(sdk, `Unknown README SDK: ${name}`);
   const commit = git(source, "rev-parse", "HEAD");
-  const version = JSON.parse(fs.readFileSync(path.join(source, ".release-please-manifest.json")))[
-    "."
-  ];
+  // Read from the commit, not the working tree, so local edits can't pass as released.
+  const version = JSON.parse(git(source, "show", "HEAD:.release-please-manifest.json"))["."];
   assert(/^\d+\.\d+\.\d+$/.test(version ?? ""), `Invalid release version: ${version}`);
   // Only released READMEs are published, so the page matches the package users install.
   assert(
@@ -82,7 +81,7 @@ export function planReadme({ name, source }) {
   );
   const page = renderReadme({
     name,
-    readme: fs.readFileSync(path.join(source, "README.md"), "utf8"),
+    readme: git(source, "show", "HEAD:README.md"),
     commit,
   });
   const manifest = {

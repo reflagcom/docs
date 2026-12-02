@@ -57,7 +57,11 @@ test("only a release tag syncs, and hand edits to synced pages fail the check", 
   assert.throws(() => planReadme({ name: "python-sdk", source }), /not the v0\.2\.0 release tag/);
   git("tag", "v0.2.0");
 
+  fs.writeFileSync(path.join(source, "README.md"), "# Unreleased edit\n");
+  fs.writeFileSync(path.join(source, ".release-please-manifest.json"), '{ ".": "9.9.9" }\n');
   const files = planReadme({ name: "python-sdk", source });
+  assert.match(files.get("supported-languages/python-sdk.md"), /# Reflag Python SDK/);
+  assert(!files.get("supported-languages/python-sdk.md").includes("Unreleased edit"));
   applyReadme(files, destination);
   applyReadme(files, destination, { check: true });
   assert.deepEqual(checkReadmeManifests(destination), ["supported-languages/python-sdk.md"]);
