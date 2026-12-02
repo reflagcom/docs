@@ -13,6 +13,18 @@
 Now let's create your first flag.
 
 {% tabs %}
+{% tab title="MCP" %}
+1. Add Reflag MCP to Claude Code:
+
+   ```sh
+   claude mcp add --transport http Reflag https://app.reflag.com/api/mcp
+   ```
+2. Start `claude`, enter `/mcp`, select **Reflag** and choose **Authenticate** to sign in.
+3. Ask Claude Code to create a flag, for example: "Create a Reflag flag called My new flag."
+
+Using Cursor, VS Code or another client? See [MCP](api/mcp.md#other-clients).
+{% endtab %}
+
 {% tab title="CLI" %}
 ```
 npx @reflag/cli new
@@ -27,18 +39,6 @@ See the [CLI docs](api/cli.md), and [Type safety](product-handbook/type-safety.m
 3. Give your flag a name, and we'll suggest a `flag key`.
 
 <figure><img src=".gitbook/assets/Screenshot 2025-09-12 at 11.50.41.png" alt=""><figcaption></figcaption></figure>
-{% endtab %}
-
-{% tab title="MCP" %}
-1. Add Reflag MCP to Claude Code:
-
-   ```sh
-   claude mcp add --transport http Reflag https://app.reflag.com/api/mcp
-   ```
-2. Start `claude`, enter `/mcp`, select **Reflag** and choose **Authenticate** to sign in.
-3. Ask Claude Code to create a flag, for example: "Create a Reflag flag called My new flag."
-
-Using Cursor, VS Code or another client? See [MCP](api/mcp.md#other-clients).
 {% endtab %}
 
 {% tab title="Linear" %}
