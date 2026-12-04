@@ -52,7 +52,7 @@ Multivariate flags need one of these SDK versions:
 [Next.js](../supported-languages/next.js.md) apps use the React and Node.js SDKs, so they need v2 of both. To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
 
 {% hint style="warning" %}
-**SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them, so the flag appears to be missing. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
+**SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
 {% endhint %}
 
 ## Variants and values
