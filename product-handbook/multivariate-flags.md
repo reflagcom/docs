@@ -33,6 +33,28 @@ export function AssistantSettings() {
 
 The second argument supplies a default while flags load or if the flag is unavailable. In this example, the default is the `quick` model with a 512-token limit and citations turned off. Pass a default when reading a Multivariate flag; without one, `useFlag()` expects a Boolean value.
 
+## Supported SDKs
+
+Multivariate flags need one of these SDK versions:
+
+| SDK                                                               | Package                                | Supported from |
+| ----------------------------------------------------------------- | -------------------------------------- | -------------- |
+| [React](../supported-languages/react-sdk/README.md)               | `@reflag/react-sdk`                    | 2.0.0          |
+| [React Native](../supported-languages/react-native-sdk/README.md) | `@reflag/react-native-sdk`             | 2.0.0          |
+| [Vue](../supported-languages/vue-sdk/README.md)                   | `@reflag/vue-sdk`                      | 2.0.0          |
+| [Browser](../supported-languages/browser-sdk/README.md)           | `@reflag/browser-sdk`                  | 2.0.0          |
+| [Node.js](../supported-languages/node-sdk/README.md)              | `@reflag/node-sdk`                     | 2.0.0          |
+| [Python](../supported-languages/python-sdk.md)                    | `reflag`                               | 0.1.0          |
+| [.NET](../supported-languages/dotnet-sdk.md)                      | `Reflag.RuntimeSDK`                    | 0.3.0          |
+| [OpenFeature](../supported-languages/openfeature.md) (Node.js)    | `@reflag/openfeature-node-provider`    | 2.0.0          |
+| [OpenFeature](../supported-languages/openfeature.md) (Browser)    | `@reflag/openfeature-browser-provider` | 2.0.0          |
+
+[Next.js](../supported-languages/next.js.md) apps use the React and Node.js SDKs, so they need v2 of both. To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
+
+{% hint style="warning" %}
+**SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
+{% endhint %}
+
 ## Variants and values
 
 For each environment, configure:
@@ -93,7 +115,7 @@ If access and configuration are separate decisions, use a Boolean flag such as `
 1. Create a **Multivariate** flag.
 2. Open its **Variants** tab and configure variants, specific targets, rules, and the default for the selected environment.
 3. Save, then configure and verify any other environments separately.
-4. Read the value with a [Reflag SDK](../supported-languages/overview.md), passing a default.
+4. Read the value with a [supported SDK](#supported-sdks), passing a default.
 
 ## Migrating from Remote config
 
