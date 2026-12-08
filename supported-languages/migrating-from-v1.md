@@ -10,6 +10,7 @@ Version 2 of the Browser, React, React Native, Vue and Node.js SDKs changes how 
 
 - **Flags return their value directly.** `useFlag("new-editor")` returns `true` or `false` instead of `{ isEnabled }`.
 - **Move legacy Remote config to a new Multivariate flag.** Existing configs aren't converted automatically; read the new flag's value instead of `.config.payload`.
+- **Multivariate flags need v2.** v1 clients don't receive them. See [which SDKs support Multivariate flags](../product-handbook/multivariate-flags.md#supported-sdks).
 - **Tracking and feedback are separate.** They have their own hooks and client methods instead of being returned with a flag.
 - **React's `useFlag()` no longer suspends.** Use `useFlagSuspense()` when you want Suspense.
 - **The `fallbackFlags` option is removed.** Pass a default to each flag read instead.
@@ -106,6 +107,10 @@ const { maxItems } = useFlag("editor-config", { maxItems: 10 });
 ```
 
 Existing remote config is **not converted automatically**. If a v1 flag controlled both access and configuration, keep the existing Boolean flag for access and use the new Multivariate flag for settings. Follow the [Remote config migration steps](../product-handbook/multivariate-flags.md#migrating-from-remote-config).
+
+{% hint style="warning" %}
+Clients still on v1 can't read the new flag, so keep the legacy Remote config until none of them are left.
+{% endhint %}
 
 ## 3. Separate usage tracking and feedback
 
