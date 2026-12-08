@@ -51,6 +51,8 @@ To read Multivariate flags, use one of these SDKs at or above the version shown:
 
 [Next.js](../supported-languages/next.js.md) apps need v2 of each Reflag SDK they use (React, Node.js or both). To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
 
+These SDK versions don't support legacy Remote config. If your app still reads Remote config, [migrate it to a Multivariate flag](#migrating-from-remote-config) when you upgrade.
+
 {% hint style="warning" %}
 **SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
 {% endhint %}
