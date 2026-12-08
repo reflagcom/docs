@@ -35,7 +35,7 @@ The second argument supplies a default while flags load or if the flag is unavai
 
 ## Supported SDKs
 
-Multivariate flags need one of these SDK versions:
+To read Multivariate flags, use one of these SDKs at or above the version shown:
 
 | SDK                                                               | Package                                | Supported from |
 | ----------------------------------------------------------------- | -------------------------------------- | -------------- |
@@ -49,7 +49,7 @@ Multivariate flags need one of these SDK versions:
 | [OpenFeature](../supported-languages/openfeature.md) (Node.js)    | `@reflag/openfeature-node-provider`    | 2.0.0          |
 | [OpenFeature](../supported-languages/openfeature.md) (Browser)    | `@reflag/openfeature-browser-provider` | 2.0.0          |
 
-[Next.js](../supported-languages/next.js.md) apps use the React and Node.js SDKs, so they need v2 of both. To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
+[Next.js](../supported-languages/next.js.md) apps need v2 of each Reflag SDK they use (React, Node.js or both). To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
 
 {% hint style="warning" %}
 **SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).

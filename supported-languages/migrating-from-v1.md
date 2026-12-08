@@ -109,7 +109,7 @@ const { maxItems } = useFlag("editor-config", { maxItems: 10 });
 Existing remote config is **not converted automatically**. If a v1 flag controlled both access and configuration, keep the existing Boolean flag for access and use the new Multivariate flag for settings. Follow the [Remote config migration steps](../product-handbook/multivariate-flags.md#migrating-from-remote-config).
 
 {% hint style="warning" %}
-Clients still on v1 don't receive the new Multivariate flag, so they keep reading the legacy Remote config. Leave it in place until no supported clients use v1. Python, .NET and OpenFeature also support Multivariate flags; check the [minimum versions](../product-handbook/multivariate-flags.md#supported-sdks).
+Clients still on v1 can't read the new flag, so keep the legacy Remote config until none of them are left.
 {% endhint %}
 
 ## 3. Separate usage tracking and feedback
