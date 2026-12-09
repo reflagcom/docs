@@ -49,12 +49,12 @@ To read Multivariate flags, use one of these SDKs at or above the version shown:
 | [OpenFeature](../supported-languages/openfeature.md) (Node.js)    | `@reflag/openfeature-node-provider`    | 2.0.0          |
 | [OpenFeature](../supported-languages/openfeature.md) (Browser)    | `@reflag/openfeature-browser-provider` | 2.0.0          |
 
-[Next.js](../supported-languages/next.js.md) apps need v2 of each Reflag SDK they use (React, Node.js or both). To generate types for Multivariate flags, use [CLI](../api/cli.md) v2.
+[Next.js](../supported-languages/next.js.md) apps need 2.0.0 or later of each Reflag SDK they use (`@reflag/react-sdk`, `@reflag/node-sdk` or both). To generate types for Multivariate flags, use [`@reflag/cli`](../api/cli.md) 2.0.0 or later.
 
 These SDK versions don't support legacy Remote config. If your app still reads Remote config, [migrate it to a Multivariate flag](#migrating-from-remote-config) when you upgrade.
 
 {% hint style="warning" %}
-**SDK v1 doesn't support Multivariate flags.** v1 clients don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running v1 until they update. To upgrade, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
+**Older SDK versions don't support Multivariate flags.** Clients on an older version don't receive them. Older app versions, installed mobile builds and already-open browser tabs keep running their SDK version until they update. To upgrade a JavaScript SDK, see [Migrating from v1](../supported-languages/migrating-from-v1.md).
 {% endhint %}
 
 ## Variants and values
@@ -141,5 +141,5 @@ Start by asking for a migration plan, rather than an immediate bulk migration:
 2. **Create a Multivariate flag with a new key**, such as `assistant-settings`. Keep the original Release flag and its access rules in place while you migrate.
 3. **Shape the value for your app.** Use a single value for one setting, like `"pro"` or `10`, or a flat object with named fields for related settings. Keep nested data where it makes sense, but don't carry over `{ key, payload }` just because it was the old format. For example, if the app used `config.key` for the plan and `config.payload` for upgrade details, the new value could be `{ "plan": "pro", "upgradeLink": "/billing", "upgradeMessage": "Upgrade to unlock this feature." }`. The variant itself still has the key `pro`.
 4. **Recreate targeting in each environment.** Keep the variant keys and copy user/company assignments, rules, and the default. Preserve the original evaluation order when rules overlap.
-5. **Update and test your application.** [Upgrade to SDK v2](../supported-languages/migrating-from-v1.md) and read the new value directly, rather than through `.config`. Keep existing Boolean access checks and preserve any differences in behavior between `null` and missing fields. Compare the old and new behavior for representative users and companies in each environment.
-6. **Retire the old config once clients no longer use it.** Leave it available for any clients still on SDK v1. Don't delete a Release flag that's still used for access checks.
+5. **Update and test your application.** Upgrade to a [supported SDK version](#supported-sdks) and read the new value directly, rather than through `.config`. Keep existing Boolean access checks and preserve any differences in behavior between `null` and missing fields. Compare the old and new behavior for representative users and companies in each environment.
+6. **Retire the old config once clients no longer use it.** Leave it available for any clients still on an older SDK version. Don't delete a Release flag that's still used for access checks.
