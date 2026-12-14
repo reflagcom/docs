@@ -5192,6 +5192,10 @@ type RedisFallbackProviderOptions = {
      get: Promise<undefined | null | string>;
      set: Promise<unknown>;
     };
+  eval: (script: string, options: {
+     arguments: string[];
+     keys: string[];
+    }) => Promise<unknown>;
   keyPrefix: string;
 };
 ```
@@ -5258,6 +5262,29 @@ Optional Redis client. When omitted, a client is created using `REDIS_URL`.
 <td>
 
 &hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="eval"></a> `eval`?
+
+</td>
+<td>
+
+(`script`: `string`, `options`: \{
+  `arguments`: `string`[];
+  `keys`: `string`[];
+ \}) => [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`unknown`\>
+
+</td>
+<td>
+
+Optional node-redis-compatible script executor for a supplied client.
+Return the Redis script result so the provider can retry write conflicts.
+Without it, custom clients check the stored version with `get` before
+`set`, but cannot prevent races between writers.
 
 </td>
 </tr>

@@ -321,13 +321,21 @@ await client.initialize();
 
 The file provider stores one snapshot file per environment in the configured
 `directory`, using the filename
-`flags-fallback-v2-<secretKeyHash.slice(0, 16)>.json`.
+`flags-fallback-v2-<secretKeyHash.slice(0, 16)>.json`. Writers sharing the same file
+use a sibling `<snapshot>.lock` directory to check the stored `flagStateVersion` before
+replacing the snapshot. If a process crashes and leaves the lock behind, stop writers
+before removing that directory. Readers can still load the last complete snapshot.
 
 ### Redis provider <a href="#redis-provider" id="redis-provider"></a>
 
 The built-in Redis provider creates a Redis client automatically when omitted and uses `REDIS_URL` from the environment. It stores snapshots under the configured `keyPrefix` and appends the first 16 characters of the secret key hash to that prefix.
 
 Without a `keyPrefix` set, it will default to the key `reflag:flags-fallback:v2:<secretKeyHash.slice(0, 16)>`. When you provide a custom `keyPrefix`, any trailing `:` is trimmed before `:v2:` and the hash suffix are appended.
+
+The SDK reads and validates the stored snapshot before comparing `flagStateVersion`.
+The SDK-created Redis client uses a Lua script to write only if the stored value is
+still the one it read, and retries if another writer changed it. This requires `EVAL`,
+`GET`, and `SET` permissions.
 
 ```typescript
 import { ReflagClient, fallbackProviders } from "@reflag/node-sdk";
@@ -338,6 +346,23 @@ const client = new ReflagClient({
 });
 
 await client.initialize();
+```
+
+If you pass an existing Redis client without an `eval` adapter, the provider uses
+`get` and `set`. It checks the stored version before writing, but another writer can
+update the key between those two commands. To make saves atomic, pass an `eval`
+adapter that returns the script result. For example, ioredis takes the key count,
+followed by the keys and arguments:
+
+```typescript
+import { fallbackProviders } from "@reflag/node-sdk";
+
+// ioredisClient is your existing ioredis connection.
+const flagsFallbackProvider = fallbackProviders.redis({
+  client: ioredisClient,
+  eval: (script, { keys, arguments: args }) =>
+    ioredisClient.eval(script, keys.length, ...keys, ...args),
+});
 ```
 
 ### S3 provider <a href="#s3-provider" id="s3-provider"></a>
@@ -513,7 +538,7 @@ export default {
 };
 ```
 
-See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
+See [examples/cloudflare-worker](https://github.com/reflagcom/javascript/tree/4d8df0a759d6b38e52104aa49672458369262acb/packages/node-sdk/examples/cloudflare-worker/src/index.ts) for a deployable example.
 
 Reflag maintains a cached set of flag definitions in the memory of your worker which it uses to decide which flags to turn on for which users/companies.
 
@@ -628,7 +653,7 @@ current working directory.
 | `logLevel`              | string                                | The log level for the SDK (e.g., `"DEBUG"`, `"INFO"`, `"WARN"`, `"ERROR"`). Default: `INFO`                                                                                                                                                                  | REFLAG_LOG_LEVEL                            |
 | `offline`               | boolean                               | Operate in offline mode. Default: `false`, except when `NODE_ENV` is `test`, where it defaults to `true`. In offline mode the SDK does not fetch from Reflag and does not use `flagsFallbackProvider`.                                                       | REFLAG_OFFLINE                              |
 | `apiBaseUrl`            | string                                | The base API URL for the Reflag servers.                                                                                                                                                                                                                     | REFLAG_API_BASE_URL                         |
-| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
+| `flagOverrides`         | Record<string, JSON value>            | An object specifying flag values to override for testing or local development. See [examples/express/app.test.ts](https://github.com/reflagcom/javascript/tree/4d8df0a759d6b38e52104aa49672458369262acb/packages/node-sdk/examples/express/app.test.ts) for how to use `flagOverrides` in tests. | REFLAG_FLAGS_ENABLED, REFLAG_FLAGS_DISABLED |
 | `flagsFallbackProvider` | `FlagsFallbackProvider`               | Optional provider used to load and save raw flag definitions for fallback startup when the initial live fetch fails. Available only through the constructor. Ignored in offline mode.                                                                        | -                                           |
 | `flagsSyncMode`         | `"polling" \| "in-request" \| "push"` | Flag-definition sync mode. `push` subscribes to live updates, `polling` uses periodic background refresh, and `in-request` refreshes stale flags during request handling. Default: `"push"`.                                                                 | -                                           |
 | `flagsPushUrl`          | string                                | Push endpoint used when `flagsSyncMode: "push"`. The SDK opens it as an authenticated streaming GET. Default: `https://front.reflag.com/sse/server`.                                                                                                         | -                                           |
@@ -966,7 +991,7 @@ app.get("/todos", async (_req, res) => {
 }
 ```
 
-See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/node-sdk/example/express/app.ts) for a full example.
+See [examples/express/app.ts](https://github.com/reflagcom/javascript/tree/4d8df0a759d6b38e52104aa49672458369262acb/packages/node-sdk/example/express/app.ts) for a full example.
 
 ## Remote flag evaluation with stored context <a href="#remote-flag-evaluation-with-stored-context" id="remote-flag-evaluation-with-stored-context"></a>
 
