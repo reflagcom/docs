@@ -2065,6 +2065,31 @@ warn(message: string, ...args: any[]): void
 <tr>
 <td>
 
+<a id="onaftersubmit"></a> `onAfterSubmit?`
+
+</td>
+<td>
+
+(`data`: [`FeedbackSubmission`](../../../supported-languages/browser-sdk/globals.md#feedbacksubmission)) => `void`
+
+</td>
+<td>
+
+Handle a copy of submitted feedback, for example to send it to analytics
+or your own CRM. Called once per form after a successful Send, or when
+the form closes with a saved score but no successful Send. Replacing the
+form with another feedback form also counts as closing it.
+
+On close, waits for pending saves and reports the latest saved score
+with an empty comment. Drafts and failed comments are never included.
+Closing without saved feedback does not trigger the callback. Navigating
+away or closing the tab can prevent the callback from running.
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="onclose"></a> `onClose?`
 
 </td>
@@ -3224,6 +3249,7 @@ type FeedbackPromptHandlerOpenFeedbackFormOptions = Omit<RequestFeedbackOptions,
 type FeedbackPromptReply = {
   comment: string;
   companyId: string;
+  feedbackId: string;
   question: string;
   score: number;
 };
@@ -3236,6 +3262,7 @@ type FeedbackPromptReply = {
 <tr>
 <th>Name</th>
 <th>Type</th>
+<th>Description</th>
 </tr>
 </thead>
 <tbody>
@@ -3250,6 +3277,11 @@ type FeedbackPromptReply = {
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -3260,6 +3292,28 @@ type FeedbackPromptReply = {
 <td>
 
 `string`
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="feedbackid-3"></a> `feedbackId`?
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+ID of the saved feedback to update when changing a rating or adding a comment.
 
 </td>
 </tr>
@@ -3274,6 +3328,11 @@ type FeedbackPromptReply = {
 `string`
 
 </td>
+<td>
+
+&hyphen;
+
+</td>
 </tr>
 <tr>
 <td>
@@ -3284,6 +3343,11 @@ type FeedbackPromptReply = {
 <td>
 
 `number`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -4615,7 +4679,6 @@ type RawFlags = Record<string, RawFlag>;
 type RequestFeedbackData = Omit<OpenFeedbackFormOptions, "key" | "onSubmit"> & {
   companyId: string;
   flagKey: string;
-  onAfterSubmit: (data: FeedbackSubmission) => void;
 };
 ```
 
@@ -4661,27 +4724,6 @@ Company ID from your own application.
 <td>
 
 Flag key.
-
-</td>
-</tr>
-<tr>
-<td>
-
-`onAfterSubmit`?
-
-</td>
-<td>
-
-(`data`: [`FeedbackSubmission`](../../../supported-languages/browser-sdk/globals.md#feedbacksubmission)) => `void`
-
-</td>
-<td>
-
-Allows you to handle a copy of the already submitted
-feedback.
-
-This can be used for side effects, such as storing a
-copy of the feedback in your own application or CRM.
 
 </td>
 </tr>
@@ -5086,7 +5128,7 @@ User supplied comment about your flag.
 <tr>
 <td>
 
-<a id="feedbackid-3"></a> `feedbackId`?
+<a id="feedbackid-4"></a> `feedbackId`?
 
 </td>
 <td>
