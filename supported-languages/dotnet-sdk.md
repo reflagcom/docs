@@ -18,7 +18,7 @@ Or add the package reference directly:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Reflag.RuntimeSDK" Version="0.4.0" />
+  <PackageReference Include="Reflag.RuntimeSDK" Version="0.4.1" />
 </ItemGroup>
 ```
 
@@ -182,6 +182,10 @@ var client = new ReflagClient(new ReflagClientOptions
     }),
 });
 ```
+
+The file and Redis providers use `flagStateVersion` to prevent older snapshots from
+replacing newer ones. The Redis provider needs `EVAL`, `GET`, and `SET` permissions to
+compare and write in one operation.
 
 ## Bootstrapping client-side applications
 
@@ -547,4 +551,4 @@ Remote config is not supported by this SDK. Use [multivariate flags](#multivaria
 
 ## License
 
-MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/f4b58dc5d89b7de01be30dce54df22f560b2992c/LICENSE).
+MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/e5a1e817dc78c5bb188a9d9ab8544a5b586d78eb/LICENSE).
