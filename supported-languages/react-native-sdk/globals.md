@@ -369,6 +369,67 @@ type FlagKey = keyof Flags extends never ? string : Extract<keyof Flags, string>
 
 ***
 
+### FlagUpdatedEvent <a href="#flagupdatedevent" id="flagupdatedevent"></a>
+
+```ts
+type FlagUpdatedEvent = {
+  flag: RawFlag | undefined;
+  key: string;
+};
+```
+
+An initial flag, a change to its effective JSON value, or a removal.
+
+#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="flag"></a> `flag`
+
+</td>
+<td>
+
+[`RawFlag`](../browser-sdk/globals.md#rawflag) \| `undefined`
+
+</td>
+<td>
+
+The evaluated result including overrides, or undefined on removal.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="key-1"></a> `key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
 ### FlagValue <a href="#flagvalue" id="flagvalue"></a>
 
 ```ts
@@ -426,7 +487,7 @@ Includes all fields from [@reflag/browser-sdk!OptInFlag](../browser-sdk/globals.
 `value`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](globals.md#flagkey) type.
 
-#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
+#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
 
 <table>
 <thead>
@@ -473,7 +534,7 @@ type ReflagBootstrappedProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
+#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
 
 <table>
 <thead>
@@ -517,7 +578,7 @@ type ReflagClientProviderProps = Omit<ReflagPropsBase, "debug" | "logger"> & {
 
 Props for the ReflagClientProvider.
 
-#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
+#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
 
 <table>
 <thead>
@@ -576,7 +637,7 @@ type ReflagProps = ReflagPropsBase & ReflagInitOptionsBase & {
 
 Props for the ReflagProvider.
 
-#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
+#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
 
 <table>
 <thead>
@@ -691,7 +752,7 @@ type ReflagPropsBase = {
 
 Base props for the ReflagProvider and ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
+#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
 
 <table>
 <thead>
@@ -831,7 +892,7 @@ type SetOptInOptions = {
 
 Options for changing the current user or company's opt-in membership.
 
-#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
+#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
 
 <table>
 <thead>
@@ -891,7 +952,7 @@ type StorageAdapter = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
+#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
 
 <table>
 <thead>
@@ -954,7 +1015,7 @@ type TrackEvent = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
+#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
 
 <table>
 <thead>
@@ -1034,7 +1095,7 @@ type UseOptInFlagsOptions = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
 
 <table>
 <thead>
@@ -1080,7 +1141,7 @@ type UseOptInFlagsResult = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
 
 <table>
 <thead>
@@ -1818,8 +1879,8 @@ The Reflag client to listen to. If not provided, the client will be retrieved fr
 ```ts
 import { useOnEvent } from '@reflag/react-sdk';
 
-useOnEvent("flagsUpdated", () => {
-  console.log("flags updated");
+useOnEvent("flagUpdated", ({ key, flag }) => {
+  console.log(key, flag?.value);
 });
 ```
 
@@ -1883,7 +1944,7 @@ function useRequestFeedback(): (options: RequestFeedbackData) => void
 Returns a function to open up the feedback form
 Note: When calling `useRequestFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/c9a90ea187026e2e22bdf5bd56df189b0fb12316/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
+See [link](https://github.com/reflagcom/javascript/blob/2fbd21673d5e956af230e8efb667e9845e2f9787/browser-sdk/FEEDBACK.md#reflagclientrequestfeedback-options) for more information
 
 ```ts
 const requestFeedback = useRequestFeedback();
@@ -1939,7 +2000,7 @@ function useSendFeedback(): (opts: UnassignedFeedback) => Promise<
 Returns a function to manually send feedback collected from a user.
 Note: When calling `useSendFeedback`, user/company must already be set.
 
-See [link](https://github.com/reflagcom/javascript/blob/c9a90ea187026e2e22bdf5bd56df189b0fb12316/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
+See [link](https://github.com/reflagcom/javascript/blob/2fbd21673d5e956af230e8efb667e9845e2f9787/browser-sdk/FEEDBACK.md#using-your-own-ui-to-collect-feedback) for more information
 
 ```ts
 const sendFeedback = useSendFeedback();

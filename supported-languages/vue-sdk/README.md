@@ -556,7 +556,7 @@ const requestFeedback = useRequestFeedback();
 </template>
 ```
 
-See the [Feedback Documentation](https://github.com/reflagcom/javascript/blob/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/browser-sdk/FEEDBACK.md#manual-feedback-collection) for more information on `requestFeedback` options.
+See the [Feedback Documentation](https://github.com/reflagcom/javascript/blob/2fbd21673d5e956af230e8efb667e9845e2f9787/packages/browser-sdk/FEEDBACK.md#manual-feedback-collection) for more information on `requestFeedback` options.
 
 ### `useSendFeedback()` <a href="#usesendfeedback" id="usesendfeedback"></a>
 
@@ -678,16 +678,17 @@ Vue composable for listening to Reflag client events. This composable automatica
 
 Available events include:
 
-- `flagsUpdated`: Triggered when flags are updated
+- `flagUpdated`: Initial flag values if already subscribed during initialization, then additions, removals and JSON value changes, including local overrides
+- `flagsUpdated`: The full set of results, including metadata-only updates
 - `track`: Triggered when tracking events are sent
 
 ```vue
 <script setup lang="ts">
 import { useOnEvent } from "@reflag/vue-sdk";
 
-// Listen to flag updates
-useOnEvent("flagsUpdated", () => {
-  console.log("Flags have been updated");
+useOnEvent("flagUpdated", ({ key, flag }) => {
+  if (flag === undefined) console.log(key, "removed");
+  else console.log(key, flag.value);
 });
 </script>
 
@@ -737,7 +738,7 @@ See the [migration guide](https://docs.reflag.com/supported-languages/migrating-
 
 ## Content Security Policy (CSP) <a href="#content-security-policy-csp" id="content-security-policy-csp"></a>
 
-See [CSP](https://github.com/reflagcom/javascript/blob/c9a90ea187026e2e22bdf5bd56df189b0fb12316/packages/browser-sdk/README.md#content-security-policy-csp) for info on using Reflag React SDK with CSP
+See [CSP](https://github.com/reflagcom/javascript/blob/2fbd21673d5e956af230e8efb667e9845e2f9787/packages/browser-sdk/README.md#content-security-policy-csp) for info on using Reflag React SDK with CSP
 
 ## License <a href="#license" id="license"></a>
 

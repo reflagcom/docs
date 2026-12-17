@@ -369,6 +369,67 @@ type FlagKey = keyof Flags extends never ? string : Extract<keyof Flags, string>
 
 ***
 
+### FlagUpdatedEvent <a href="#flagupdatedevent" id="flagupdatedevent"></a>
+
+```ts
+type FlagUpdatedEvent = {
+  flag: RawFlag | undefined;
+  key: string;
+};
+```
+
+An initial flag, a change to its effective JSON value, or a removal.
+
+#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="flag"></a> `flag`
+
+</td>
+<td>
+
+[`RawFlag`](../browser-sdk/globals.md#rawflag) \| `undefined`
+
+</td>
+<td>
+
+The evaluated result including overrides, or undefined on removal.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="key-1"></a> `key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
 ### FlagValue <a href="#flagvalue" id="flagvalue"></a>
 
 ```ts
@@ -426,7 +487,7 @@ Includes all fields from [BrowserOptInFlag](../browser-sdk/globals.md#optinflag)
 `value`, `userOptedIn`, `companyOptedIn`, and `isOptedIn`.
 Only `key` is narrowed to the generated [FlagKey](globals.md#flagkey) type.
 
-#### Type declaration <a href="#type-declaration" id="type-declaration"></a>
+#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
 
 <table>
 <thead>
@@ -467,7 +528,7 @@ type ReflagBaseProps = {
 
 Base props for the ReflagProvider and ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
+#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
 
 <table>
 <thead>
@@ -546,7 +607,7 @@ type ReflagBootstrappedProps = ReflagInitOptionsBase & ReflagBaseProps & {
 
 Props for the ReflagBootstrappedProvider.
 
-#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
+#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
 
 <table>
 <thead>
@@ -590,7 +651,7 @@ type ReflagClientProviderProps = Omit<ReflagBaseProps, "debug" | "logger"> & {
 
 Props for the ReflagClientProvider.
 
-#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
+#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
 
 <table>
 <thead>
@@ -655,7 +716,7 @@ type ReflagProps = ReflagInitOptionsBase & ReflagBaseProps & {
 
 Props for the ReflagProvider.
 
-#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
+#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
 
 <table>
 <thead>
@@ -772,7 +833,7 @@ type SetOptInOptions = {
 
 Options for changing the current user or company's opt-in membership.
 
-#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
+#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
 
 <table>
 <thead>
@@ -834,7 +895,7 @@ type TrackEvent = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
+#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
 
 <table>
 <thead>
@@ -918,7 +979,7 @@ type UseOptInFlagsResult = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
+#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
 
 <table>
 <thead>
@@ -1000,7 +1061,7 @@ default: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
 
 <table>
 <thead>

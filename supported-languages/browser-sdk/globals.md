@@ -415,6 +415,46 @@ getFlagsForBootstrap(): BootstrappedState
 
 [`BootstrappedState`](globals.md#bootstrappedstate)
 
+### getFlagValueToken() <a href="#getflagvaluetoken" id="getflagvaluetoken"></a>
+
+```ts
+getFlagValueToken(key: string): undefined | object
+```
+
+**`Internal`**
+
+Stable identity for framework subscriptions. Checking for a missed update
+must not copy all results or record an application read.
+
+###### Parameters <a href="#parameters-6" id="parameters-6"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+###### Returns <a href="#returns-11" id="returns-11"></a>
+
+`undefined` \| `object`
+
 ### getIsLoadingOptInFlags() <a href="#getisloadingoptinflags" id="getisloadingoptinflags"></a>
 
 ```ts
@@ -425,7 +465,21 @@ Returns whether opt-in flags are loading for the current context.
 
 Calling this method requests opt-in metadata if it is not already available.
 
-###### Returns <a href="#returns-11" id="returns-11"></a>
+###### Returns <a href="#returns-12" id="returns-12"></a>
+
+`boolean`
+
+### getIsUpdatingContext() <a href="#getisupdatingcontext" id="getisupdatingcontext"></a>
+
+```ts
+getIsUpdatingContext(): boolean
+```
+
+**`Internal`**
+
+Distinguish a context change from first initialization.
+
+###### Returns <a href="#returns-13" id="returns-13"></a>
 
 `boolean`
 
@@ -437,9 +491,23 @@ getOptInFlags(): OptInFlag[]
 
 Returns opt-in-enabled flags for the current context.
 
-###### Returns <a href="#returns-12" id="returns-12"></a>
+###### Returns <a href="#returns-14" id="returns-14"></a>
 
 [`OptInFlag`](globals.md#optinflag)[]
+
+### getOptInFlagsRevision() <a href="#getoptinflagsrevision" id="getoptinflagsrevision"></a>
+
+```ts
+getOptInFlagsRevision(): number
+```
+
+**`Internal`**
+
+Check-free snapshot version including metadata and loading changes.
+
+###### Returns <a href="#returns-15" id="returns-15"></a>
+
+`number`
 
 ### getState() <a href="#getstate" id="getstate"></a>
 
@@ -447,7 +515,7 @@ Returns opt-in-enabled flags for the current context.
 getState(): State
 ```
 
-###### Returns <a href="#returns-13" id="returns-13"></a>
+###### Returns <a href="#returns-16" id="returns-16"></a>
 
 [`State`](globals.md#state)
 
@@ -461,7 +529,7 @@ Initialize the Reflag SDK.
 
 Must be called before calling other SDK methods.
 
-###### Returns <a href="#returns-14" id="returns-14"></a>
+###### Returns <a href="#returns-17" id="returns-17"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -492,7 +560,7 @@ Remove an event listener
 </tbody>
 </table>
 
-###### Parameters <a href="#parameters-6" id="parameters-6"></a>
+###### Parameters <a href="#parameters-7" id="parameters-7"></a>
 
 <table>
 <thead>
@@ -540,7 +608,7 @@ The same function that was passed to `on`.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-15" id="returns-15"></a>
+###### Returns <a href="#returns-18" id="returns-18"></a>
 
 `void`
 
@@ -573,7 +641,7 @@ Add an event listener
 </tbody>
 </table>
 
-###### Parameters <a href="#parameters-7" id="parameters-7"></a>
+###### Parameters <a href="#parameters-8" id="parameters-8"></a>
 
 <table>
 <thead>
@@ -621,13 +689,13 @@ The function to call when the event is triggered.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-16" id="returns-16"></a>
+###### Returns <a href="#returns-19" id="returns-19"></a>
 
 `Function`
 
 A function to remove the hook.
 
-###### Returns <a href="#returns-17" id="returns-17"></a>
+###### Returns <a href="#returns-20" id="returns-20"></a>
 
 `void`
 
@@ -639,7 +707,7 @@ refresh(): Promise<undefined | RawFlags>
 
 Force refresh flags from the API, bypassing cache.
 
-###### Returns <a href="#returns-18" id="returns-18"></a>
+###### Returns <a href="#returns-21" id="returns-21"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`undefined` \| [`RawFlags`](globals.md#rawflags)\>
 
@@ -653,7 +721,7 @@ Display the Reflag feedback form UI programmatically.
 
 This can be used to collect feedback from users in Reflag in cases where Automated Feedback Surveys isn't appropriate.
 
-###### Parameters <a href="#parameters-8" id="parameters-8"></a>
+###### Parameters <a href="#parameters-9" id="parameters-9"></a>
 
 <table>
 <thead>
@@ -678,7 +746,7 @@ This can be used to collect feedback from users in Reflag in cases where Automat
 </tbody>
 </table>
 
-###### Returns <a href="#returns-19" id="returns-19"></a>
+###### Returns <a href="#returns-22" id="returns-22"></a>
 
 `void`
 
@@ -691,7 +759,7 @@ setContext(context: ReflagDeprecatedContext): Promise<void>
 Update the context.
 Replaces the existing context with a new context.
 
-###### Parameters <a href="#parameters-9" id="parameters-9"></a>
+###### Parameters <a href="#parameters-10" id="parameters-10"></a>
 
 <table>
 <thead>
@@ -722,7 +790,7 @@ The context to update.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-20" id="returns-20"></a>
+###### Returns <a href="#returns-23" id="returns-23"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -734,7 +802,7 @@ setFlagOverride(key: string, value: undefined | FlagValue): void
 
 Overrides are applied after server evaluation and never invent selections.
 
-###### Parameters <a href="#parameters-10" id="parameters-10"></a>
+###### Parameters <a href="#parameters-11" id="parameters-11"></a>
 
 <table>
 <thead>
@@ -771,7 +839,7 @@ Overrides are applied after server evaluation and never invent selections.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-21" id="returns-21"></a>
+###### Returns <a href="#returns-24" id="returns-24"></a>
 
 `void`
 
@@ -791,7 +859,7 @@ without refreshing flags. Offline mode, invalid arguments, or missing scoped
 context return undefined. Network and confirmation failures reject; a
 confirmation failure may occur after membership changed remotely.
 
-###### Parameters <a href="#parameters-11" id="parameters-11"></a>
+###### Parameters <a href="#parameters-12" id="parameters-12"></a>
 
 <table>
 <thead>
@@ -828,7 +896,7 @@ confirmation failure may occur after membership changed remotely.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-22" id="returns-22"></a>
+###### Returns <a href="#returns-25" id="returns-25"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| `undefined`
@@ -840,7 +908,7 @@ confirmation failure may occur after membership changed remotely.
 showToolbarToggle(position?: ToolbarPosition): void
 ```
 
-###### Parameters <a href="#parameters-12" id="parameters-12"></a>
+###### Parameters <a href="#parameters-13" id="parameters-13"></a>
 
 <table>
 <thead>
@@ -865,7 +933,7 @@ showToolbarToggle(position?: ToolbarPosition): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-23" id="returns-23"></a>
+###### Returns <a href="#returns-26" id="returns-26"></a>
 
 `void`
 
@@ -878,7 +946,7 @@ stop(): Promise<void>
 Stop the SDK.
 This will stop any automated feedback surveys.
 
-###### Returns <a href="#returns-24" id="returns-24"></a>
+###### Returns <a href="#returns-27" id="returns-27"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -894,7 +962,7 @@ track(eventName: string, attributes?:
 
 Track an event in Reflag.
 
-###### Parameters <a href="#parameters-13" id="parameters-13"></a>
+###### Parameters <a href="#parameters-14" id="parameters-14"></a>
 
 <table>
 <thead>
@@ -942,7 +1010,7 @@ Any attributes you want to attach to the event.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-25" id="returns-25"></a>
+###### Returns <a href="#returns-28" id="returns-28"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<
   \| `undefined`
@@ -958,7 +1026,7 @@ Update the company context.
 Performs a shallow merge with the existing company context.
 It will not update the context if nothing has changed.
 
-###### Parameters <a href="#parameters-14" id="parameters-14"></a>
+###### Parameters <a href="#parameters-15" id="parameters-15"></a>
 
 <table>
 <thead>
@@ -989,7 +1057,7 @@ The company details.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-26" id="returns-26"></a>
+###### Returns <a href="#returns-29" id="returns-29"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1004,7 +1072,7 @@ updateFlags(
 
 Update the flags.
 
-###### Parameters <a href="#parameters-15" id="parameters-15"></a>
+###### Parameters <a href="#parameters-16" id="parameters-16"></a>
 
 <table>
 <thead>
@@ -1056,7 +1124,7 @@ The flags to update.
 </td>
 <td>
 
-Whether to trigger the `flagsUpdated` event.
+Whether to notify `flagUpdated` and `flagsUpdated` listeners.
 
 </td>
 </tr>
@@ -1085,7 +1153,7 @@ Whether to trigger the `flagsUpdated` event.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-27" id="returns-27"></a>
+###### Returns <a href="#returns-30" id="returns-30"></a>
 
 `void`
 
@@ -1099,7 +1167,7 @@ Update the company context.
 Performs a shallow merge with the existing company context.
 It will not update the context if nothing has changed.
 
-###### Parameters <a href="#parameters-16" id="parameters-16"></a>
+###### Parameters <a href="#parameters-17" id="parameters-17"></a>
 
 <table>
 <thead>
@@ -1130,7 +1198,7 @@ Additional context.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-28" id="returns-28"></a>
+###### Returns <a href="#returns-31" id="returns-31"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1144,7 +1212,7 @@ Update the user context.
 Performs a shallow merge with the existing user context.
 It will not update the context if nothing has changed.
 
-###### Parameters <a href="#parameters-17" id="parameters-17"></a>
+###### Parameters <a href="#parameters-18" id="parameters-18"></a>
 
 <table>
 <thead>
@@ -1169,7 +1237,7 @@ It will not update the context if nothing has changed.
 </tbody>
 </table>
 
-###### Returns <a href="#returns-29" id="returns-29"></a>
+###### Returns <a href="#returns-32" id="returns-32"></a>
 
 [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\>
 
@@ -1739,6 +1807,25 @@ Use `flagsUpdated` instead.
 <tr>
 <td>
 
+<a id="flagupdated"></a> `flagUpdated`
+
+</td>
+<td>
+
+[`FlagUpdatedEvent`](globals.md#flagupdatedevent)
+
+</td>
+<td>
+
+Initial values are published during initialization, including bootstrapped flags.
+Subsequent events report changes to the effective JSON value or flag presence.
+Use `flagsUpdated` for changes to selection, diagnostics or opt-in metadata.
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="optinflagsloadingupdated"></a> `optInFlagsLoadingUpdated`
 
 </td>
@@ -1819,53 +1906,6 @@ Use `flagsUpdated` instead.
 debug(message: string, ...args: any[]): void
 ```
 
-###### Parameters <a href="#parameters-18" id="parameters-18"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`message`
-
-</td>
-<td>
-
-`string`
-
-</td>
-</tr>
-<tr>
-<td>
-
-...`args`
-
-</td>
-<td>
-
-`any`[]
-
-</td>
-</tr>
-</tbody>
-</table>
-
-###### Returns <a href="#returns-30" id="returns-30"></a>
-
-`void`
-
-### error() <a href="#error" id="error"></a>
-
-```ts
-error(message: string, ...args: any[]): void
-```
-
 ###### Parameters <a href="#parameters-19" id="parameters-19"></a>
 
 <table>
@@ -1903,14 +1943,14 @@ error(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-31" id="returns-31"></a>
+###### Returns <a href="#returns-33" id="returns-33"></a>
 
 `void`
 
-### info() <a href="#info" id="info"></a>
+### error() <a href="#error" id="error"></a>
 
 ```ts
-info(message: string, ...args: any[]): void
+error(message: string, ...args: any[]): void
 ```
 
 ###### Parameters <a href="#parameters-20" id="parameters-20"></a>
@@ -1950,14 +1990,14 @@ info(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-32" id="returns-32"></a>
+###### Returns <a href="#returns-34" id="returns-34"></a>
 
 `void`
 
-### warn() <a href="#warn" id="warn"></a>
+### info() <a href="#info" id="info"></a>
 
 ```ts
-warn(message: string, ...args: any[]): void
+info(message: string, ...args: any[]): void
 ```
 
 ###### Parameters <a href="#parameters-21" id="parameters-21"></a>
@@ -1997,7 +2037,54 @@ warn(message: string, ...args: any[]): void
 </tbody>
 </table>
 
-###### Returns <a href="#returns-33" id="returns-33"></a>
+###### Returns <a href="#returns-35" id="returns-35"></a>
+
+`void`
+
+### warn() <a href="#warn" id="warn"></a>
+
+```ts
+warn(message: string, ...args: any[]): void
+```
+
+###### Parameters <a href="#parameters-22" id="parameters-22"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`message`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+<tr>
+<td>
+
+...`args`
+
+</td>
+<td>
+
+`any`[]
+
+</td>
+</tr>
+</tbody>
+</table>
+
+###### Returns <a href="#returns-36" id="returns-36"></a>
 
 `void`
 
@@ -2763,7 +2850,7 @@ type EvaluationError = {
 type EventSourceFactory = (url: string) => EventSourceLike;
 ```
 
-#### Parameters <a href="#parameters-22" id="parameters-22"></a>
+#### Parameters <a href="#parameters-23" id="parameters-23"></a>
 
 <table>
 <thead>
@@ -2788,7 +2875,7 @@ type EventSourceFactory = (url: string) => EventSourceLike;
 </tbody>
 </table>
 
-#### Returns <a href="#returns-34" id="returns-34"></a>
+#### Returns <a href="#returns-37" id="returns-37"></a>
 
 [`EventSourceLike`](globals.md#eventsourcelike)
 
@@ -3138,7 +3225,7 @@ Feedback prompt will not be shown after this time
 type FeedbackPromptHandler = (prompt: FeedbackPrompt, handlers: FeedbackPromptHandlerCallbacks) => void;
 ```
 
-#### Parameters <a href="#parameters-23" id="parameters-23"></a>
+#### Parameters <a href="#parameters-24" id="parameters-24"></a>
 
 <table>
 <thead>
@@ -3175,7 +3262,7 @@ type FeedbackPromptHandler = (prompt: FeedbackPrompt, handlers: FeedbackPromptHa
 </tbody>
 </table>
 
-#### Returns <a href="#returns-35" id="returns-35"></a>
+#### Returns <a href="#returns-38" id="returns-38"></a>
 
 `void`
 
@@ -3383,7 +3470,7 @@ type FeedbackPromptReplyHandler = <T>(reply: T) => T extends null ? Promise<void
 </tbody>
 </table>
 
-#### Parameters <a href="#parameters-24" id="parameters-24"></a>
+#### Parameters <a href="#parameters-25" id="parameters-25"></a>
 
 <table>
 <thead>
@@ -3408,7 +3495,7 @@ type FeedbackPromptReplyHandler = <T>(reply: T) => T extends null ? Promise<void
 </tbody>
 </table>
 
-#### Returns <a href="#returns-36" id="returns-36"></a>
+#### Returns <a href="#returns-39" id="returns-39"></a>
 
 `T` *extends* `null` ? [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<`void`\> : [`Promise`](https://developer.mozilla.org/docs/Web/JavaScript/Reference/Global_Objects/Promise)\<\{
   `feedbackId`: `string`;
@@ -3655,6 +3742,67 @@ type FlagOverrides = Record<string, FlagValue | undefined>;
 
 ***
 
+### FlagUpdatedEvent <a href="#flagupdatedevent" id="flagupdatedevent"></a>
+
+```ts
+type FlagUpdatedEvent = {
+  flag: RawFlag | undefined;
+  key: string;
+};
+```
+
+An initial flag, a change to its effective JSON value, or a removal.
+
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="flag"></a> `flag`
+
+</td>
+<td>
+
+[`RawFlag`](globals.md#rawflag) \| `undefined`
+
+</td>
+<td>
+
+The evaluated result including overrides, or undefined on removal.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="key-2"></a> `key`
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
 ### FlagValue <a href="#flagvalue" id="flagvalue"></a>
 
 ```ts
@@ -3740,7 +3888,7 @@ type InitOptions = ReflagDeprecatedContext & {
 
 ReflagClient initialization options.
 
-#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
 
 <table>
 <thead>
@@ -4207,7 +4355,7 @@ type Offset = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
+#### Type declaration <a href="#type-declaration-11" id="type-declaration-11"></a>
 
 <table>
 <thead>
@@ -4266,7 +4414,7 @@ type OptInFlag = RawFlagOptIn & {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-11" id="type-declaration-11"></a>
+#### Type declaration <a href="#type-declaration-12" id="type-declaration-12"></a>
 
 <table>
 <thead>
@@ -4364,7 +4512,7 @@ type RawFlag = {
 
 Evaluated diagnostics for v2 transport/bootstrap, not a flag wrapper.
 
-#### Type declaration <a href="#type-declaration-12" id="type-declaration-12"></a>
+#### Type declaration <a href="#type-declaration-13" id="type-declaration-13"></a>
 
 <table>
 <thead>
@@ -4564,7 +4712,7 @@ type RawFlagOptIn = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-13" id="type-declaration-13"></a>
+#### Type declaration <a href="#type-declaration-14" id="type-declaration-14"></a>
 
 <table>
 <thead>
@@ -4682,7 +4830,7 @@ type RequestFeedbackData = Omit<OpenFeedbackFormOptions, "key" | "onSubmit"> & {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-14" id="type-declaration-14"></a>
+#### Type declaration <a href="#type-declaration-15" id="type-declaration-15"></a>
 
 <table>
 <thead>
@@ -4740,7 +4888,7 @@ type RequestFeedbackOptions = RequestFeedbackData & {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-15" id="type-declaration-15"></a>
+#### Type declaration <a href="#type-declaration-16" id="type-declaration-16"></a>
 
 <table>
 <thead>
@@ -4790,7 +4938,7 @@ type RuleEvaluationResult = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-16" id="type-declaration-16"></a>
+#### Type declaration <a href="#type-declaration-17" id="type-declaration-17"></a>
 
 <table>
 <thead>
@@ -4870,7 +5018,7 @@ type SetOptInOptions = {
 
 Options for changing the current user or company's opt-in membership.
 
-#### Type declaration <a href="#type-declaration-17" id="type-declaration-17"></a>
+#### Type declaration <a href="#type-declaration-18" id="type-declaration-18"></a>
 
 <table>
 <thead>
@@ -4940,7 +5088,7 @@ type StorageAdapter = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-18" id="type-declaration-18"></a>
+#### Type declaration <a href="#type-declaration-19" id="type-declaration-19"></a>
 
 <table>
 <thead>
@@ -5018,7 +5166,7 @@ type TrackEvent = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-19" id="type-declaration-19"></a>
+#### Type declaration <a href="#type-declaration-20" id="type-declaration-20"></a>
 
 <table>
 <thead>
@@ -5097,7 +5245,7 @@ type UnassignedFeedback = {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-20" id="type-declaration-20"></a>
+#### Type declaration <a href="#type-declaration-21" id="type-declaration-21"></a>
 
 <table>
 <thead>

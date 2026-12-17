@@ -1,13 +1,13 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "c9a90ea187026e2e22bdf5bd56df189b0fb12316",
+  "sourceCommit": "2fbd21673d5e956af230e8efb667e9845e2f9787",
   "package": "@reflag/react-sdk",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "files": {
-    "supported-languages/react-sdk/README.md": "a85265d45f330bb673ebb49f32a459996f65f6b11512ca6edaf40321fc65b3f1",
-    "sdk/@reflag/react-sdk/README.md": "53218e71a21b9d58cc5c47aff01a4a6a73a5137b07006a157c045291dc9ac4a6",
-    "sdk/documents/react-sdk/README.md": "53218e71a21b9d58cc5c47aff01a4a6a73a5137b07006a157c045291dc9ac4a6",
-    "supported-languages/react-sdk/globals.md": "cb1fc9a218715312e3007d14bb79c877a2a46b0204bdd82074f9dbf7fd047e0c",
-    "sdk/@reflag/react-sdk/globals.md": "aff60ca7e7117bce0f11d00ea4ec88243818762fd8dc02bdb62eff66ab78622f"
+    "supported-languages/react-sdk/README.md": "577df5b06c8959552d93046f32b098369c5b2e26daa1970fe28e285abd13d927",
+    "sdk/@reflag/react-sdk/README.md": "d0ee9a8bb4d6b047f1d96f7b405b61ca9559671b15b664f3a7dd5fe5363c3a79",
+    "sdk/documents/react-sdk/README.md": "d0ee9a8bb4d6b047f1d96f7b405b61ca9559671b15b664f3a7dd5fe5363c3a79",
+    "supported-languages/react-sdk/globals.md": "817322eb8c576386de29da4046a3b83f6c67cc00384969209801e6ddb3c17df2",
+    "sdk/@reflag/react-sdk/globals.md": "7cb0a96991f2e18376087485bfbb23683c8ff10f15b487d25573cd193083ae03"
   }
 }
