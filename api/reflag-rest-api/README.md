@@ -20,6 +20,34 @@ To begin, generate a new [API key](../api-access.md) from your Reflag app settin
 
 Pass API keys to the Reflag Management API through the `Authorization` header using the `Bearer` scheme.
 
+## API key permissions
+
+Each key belongs to one app and works across **all its environments, including production**. You can't limit a key to staging. Give each integration its own key and select only the scopes it needs.
+
+| Scope | What it allows |
+| --- | --- |
+| `read` | Read app data, including flags and targeting. The key creation dialog always includes this scope. |
+| `create:flag` | Create flags. If the starting stage enables targeting in production, you also need `write:flag:targeting`. |
+| `write:flag` | Edit a flag's `name`, `description`, `ownerUserId`, and `permanent` status. Making a flag temporary can make it eligible for automatic archiving. |
+| `write:flag:targeting` | Change targeting, including setting a Boolean flag to everyone or no one and adding or removing specific user or company assignments. Also archive or unarchive flags (`isArchived`), change visibility (`secret`), and change a Boolean flag's stage (`stageId`). |
+| `write:entities` | Create, update, and **delete** users and companies. Assigning flags to them requires `write:flag:targeting` separately. |
+
+{% hint style="warning" %}
+A key with `write:flag:targeting` can make a server-only flag available to client SDKs by setting `secret` to `false`. It can also archive a flag across all environments. Review existing keys with this scope, even if you only use them for individual assignments.
+{% endhint %}
+
+For example, to rename a flag, select `write:flag` and send only `name` to `PATCH /apps/{appId}/flags/{flagId}`. To rename and archive it in one request, select both `write:flag` and `write:flag:targeting`. Every field you send needs its scope, even if the value hasn't changed. If a scope is missing, the API returns `403` and applies none of the changes.
+
+When updating an existing flag:
+
+* To clear an owner, send `ownerUserId: null`, not an empty string.
+* Changing `stageId` doesn't apply the stage's targeting rules.
+* Neither flag scope allows you to delete flags or edit opt-in settings.
+
+Starter includes `read` and `create:flag`. When Starter limits apply, choose a starting stage with no targeting enabled in any environment. A scope marked **inactive** isn't available on your current plan.
+
+To change a key's scopes, create a replacement, switch your integration to it, then delete the old key.
+
 ## Use Cases
 
 This section covers a few simple use cases for the Reflag Management API.
