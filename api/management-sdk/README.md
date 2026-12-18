@@ -19,7 +19,7 @@ Typed SDK for interacting with Reflag’s Management API.
 
 Use `@reflag/management-sdk` to programmatically manage feature flags such as listing flags, and enabling or disabling them for specific users or companies.
 
-For a practical example of what you can build, see the [Customer Admin Panel](https://github.com/reflagcom/javascript/blob/55672eb5a1f913066044867a3a3a5679f5e66765/packages/management-sdk/examples/customer-admin-panel/README.md) example app.
+For a practical example of what you can build, see the [Customer Admin Panel](https://github.com/reflagcom/javascript/blob/be7da8b1b48e2ccf5be8ff076f0f9b6e1991408d/packages/management-sdk/examples/customer-admin-panel/README.md) example app.
 
 ## Installation <a href="#installation" id="installation"></a>
 

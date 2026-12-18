@@ -761,7 +761,7 @@ Get environment details
 getFlagTargeting(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<FlagTargeting>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 Get flag targeting for an environment
 
 ###### Parameters <a href="#parameters-13" id="parameters-13"></a>
@@ -815,7 +815,7 @@ Get flag targeting for an environment
 getFlagTargetingRaw(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<FlagTargeting>>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 Get flag targeting for an environment
 
 ###### Parameters <a href="#parameters-14" id="parameters-14"></a>
@@ -1406,7 +1406,7 @@ protected request(context: RequestOpts, initOverrides?: RequestInit | InitOverri
 updateCompanyFlags(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a company
 
 ###### Parameters <a href="#parameters-25" id="parameters-25"></a>
@@ -1460,7 +1460,7 @@ Update flag targeting for a company
 updateCompanyFlagsRaw(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a company
 
 ###### Parameters <a href="#parameters-26" id="parameters-26"></a>
@@ -1514,7 +1514,7 @@ Update flag targeting for a company
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-27" id="parameters-27"></a>
@@ -1568,7 +1568,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-28" id="parameters-28"></a>
@@ -1622,7 +1622,7 @@ Update a flag
 updateUserFlags(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a user
 
 ###### Parameters <a href="#parameters-29" id="parameters-29"></a>
@@ -1676,7 +1676,7 @@ Update flag targeting for a user
 updateUserFlagsRaw(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a user
 
 ###### Parameters <a href="#parameters-30" id="parameters-30"></a>
@@ -3639,7 +3639,7 @@ Get environment details
 getFlagTargeting(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<FlagTargeting>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 Get flag targeting for an environment
 
 ###### Parameters <a href="#parameters-61" id="parameters-61"></a>
@@ -3693,7 +3693,7 @@ Get flag targeting for an environment
 getFlagTargetingRaw(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<FlagTargeting>>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 Get flag targeting for an environment
 
 ###### Parameters <a href="#parameters-62" id="parameters-62"></a>
@@ -4284,7 +4284,7 @@ protected request(context: RequestOpts, initOverrides?: RequestInit | InitOverri
 updateCompanyFlags(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a company
 
 ###### Parameters <a href="#parameters-73" id="parameters-73"></a>
@@ -4338,7 +4338,7 @@ Update flag targeting for a company
 updateCompanyFlagsRaw(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a company
 
 ###### Parameters <a href="#parameters-74" id="parameters-74"></a>
@@ -4392,7 +4392,7 @@ Update flag targeting for a company
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-75" id="parameters-75"></a>
@@ -4446,7 +4446,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-76" id="parameters-76"></a>
@@ -4500,7 +4500,7 @@ Update a flag
 updateUserFlags(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a user
 
 ###### Parameters <a href="#parameters-77" id="parameters-77"></a>
@@ -4554,7 +4554,7 @@ Update flag targeting for a user
 updateUserFlagsRaw(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a user
 
 ###### Parameters <a href="#parameters-78" id="parameters-78"></a>
@@ -7300,6 +7300,23 @@ Whether the flag is archived
 <tr>
 <td>
 
+<a id="automatedsurveysenabled"></a> `automatedSurveysEnabled?`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Whether automated surveys are enabled for this flag
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="coderefscleanedup"></a> `codeRefsCleanedUp`
 
 </td>
@@ -7504,6 +7521,23 @@ Whether the flag has no recent access checks
 <tr>
 <td>
 
+<a id="optinenabled"></a> `optInEnabled`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Flag-wide end-user opt-in setting. Opt-ins are inactive in environments targeting no one.
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="owner"></a> `owner?`
 
 </td>
@@ -7566,6 +7600,23 @@ Whether the flag is permanent
 <td>
 
 Timestamp when the flag was rolled out to everyone
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="secret"></a> `secret`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Whether the flag is restricted to server SDKs
 
 </td>
 </tr>
@@ -7749,7 +7800,7 @@ Name of the flag
 <tr>
 <td>
 
-<a id="secret"></a> `secret?`
+<a id="secret-1"></a> `secret?`
 
 </td>
 <td>
@@ -7909,7 +7960,7 @@ Name of the flag
 <tr>
 <td>
 
-<a id="secret-1"></a> `secret?`
+<a id="secret-2"></a> `secret?`
 
 </td>
 <td>
@@ -8631,7 +8682,7 @@ Request parameters for this operation.
 getFlagTargeting(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<FlagTargeting>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 Get flag targeting for an environment
 
 ###### Parameters <a href="#parameters-109" id="parameters-109"></a>
@@ -8681,7 +8732,7 @@ Get flag targeting for an environment
 getFlagTargetingRaw(requestParameters: GetFlagTargetingRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<FlagTargeting>>
 ```
 
-Read a flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules with read scope. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
+Read a Boolean flag\'s authored targeting mode, saved explicit assignments, and compiled runtime enable rules. Requires `read`. Saved targets may remain configured while No one disables all effective rules. Version, mode, assignments, and effective rules come from one configuration snapshot. This does not guarantee SDK propagation or replay a live evaluation context.
 
 ###### Parameters <a href="#parameters-110" id="parameters-110"></a>
 
@@ -9191,7 +9242,7 @@ Request parameters for this operation.
 updateCompanyFlags(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a company
 
 ###### Parameters <a href="#parameters-119" id="parameters-119"></a>
@@ -9241,7 +9292,7 @@ Update flag targeting for a company
 updateCompanyFlagsRaw(requestParameters: UpdateCompanyFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a company in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a company in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 
 ###### Parameters <a href="#parameters-120" id="parameters-120"></a>
 
@@ -9303,7 +9354,7 @@ Request parameters for this operation.
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-121" id="parameters-121"></a>
@@ -9353,7 +9404,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Update an existing flag. Returns the current flag-state version for every environment, including any versions advanced by this update.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 
 ###### Parameters <a href="#parameters-122" id="parameters-122"></a>
 
@@ -9415,7 +9466,7 @@ Request parameters for this operation.
 updateUserFlags(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<UpdateEntityFlagsResponse>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 Update flag targeting for a user
 
 ###### Parameters <a href="#parameters-123" id="parameters-123"></a>
@@ -9465,7 +9516,7 @@ Update flag targeting for a user
 updateUserFlagsRaw(requestParameters: UpdateUserFlagsRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<UpdateEntityFlagsResponse>>
 ```
 
-Update specific targeting for flags for a user in an environment. Returns the environment flag-state version containing the completed update.
+Add (`true`) or remove (`null`) specific Boolean flag assignments for a user in an environment. Requires `write:flag:targeting`. Returns the environment flag-state version containing the completed update.
 
 ###### Parameters <a href="#parameters-124" id="parameters-124"></a>
 
@@ -11423,6 +11474,23 @@ Whether the flag has no recent access checks
 <tr>
 <td>
 
+<a id="optinenabled-1"></a> `optInEnabled`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Flag-wide end-user opt-in setting. Opt-ins are inactive in environments targeting no one.
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="owner-1"></a> `owner?`
 
 </td>
@@ -13148,13 +13216,9 @@ Total number of flags
 
 ***
 
-### UpdateFlagOperationRequest <a href="#updateflagoperationrequest" id="updateflagoperationrequest"></a>
+### UpdateFlagRequest <a href="#updateflagrequest" id="updateflagrequest"></a>
 
 UpdateFlagRequest
-
-#### Extends <a href="#extends-9" id="extends-9"></a>
-
-- [`UpdateFlagRequest`](globals.md#updateflagrequest)
 
 #### Properties <a href="#properties-63" id="properties-63"></a>
 
@@ -13170,46 +13234,12 @@ UpdateFlagRequest
 <tr>
 <td>
 
-<a id="appid-11"></a> `appId`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
 <a id="description-4"></a> `description?`
 
 </td>
 <td>
 
 `null` \| `string`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="flagid"></a> `flagId`
-
-</td>
-<td>
-
-`string`
 
 </td>
 <td>
@@ -13231,7 +13261,7 @@ UpdateFlagRequest
 </td>
 <td>
 
-&hyphen;
+True to archive, false to unarchive across all environments. Requires `write:flag:targeting`.
 
 </td>
 </tr>
@@ -13248,7 +13278,24 @@ UpdateFlagRequest
 </td>
 <td>
 
-Name of the flag
+Flag name. Requires `write:flag`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="optinenabled-2"></a> `optInEnabled?`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+Enable or disable end-user opt-in across all environments for a public Boolean flag. Preserves memberships and targeting modes. Requires `write:flag:targeting`.
 
 </td>
 </tr>
@@ -13282,150 +13329,7 @@ Name of the flag
 </td>
 <td>
 
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="secret-2"></a> `secret?`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-Whether the flag is secret
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="stageid-2"></a> `stageId?`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-Stage ID of the flag
-
-</td>
-</tr>
-</tbody>
-</table>
-
-***
-
-### UpdateFlagRequest <a href="#updateflagrequest" id="updateflagrequest"></a>
-
-UpdateFlagRequest
-
-#### Extended by <a href="#extended-by-5" id="extended-by-5"></a>
-
-- [`UpdateFlagOperationRequest`](globals.md#updateflagoperationrequest)
-
-#### Properties <a href="#properties-64" id="properties-64"></a>
-
-<table>
-<thead>
-<tr>
-<th>Property</th>
-<th>Type</th>
-<th>Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-<a id="description-5"></a> `description?`
-
-</td>
-<td>
-
-`null` \| `string`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="isarchived-1"></a> `isArchived?`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="name-18"></a> `name?`
-
-</td>
-<td>
-
-`string`
-
-</td>
-<td>
-
-Name of the flag
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="owneruserid-3"></a> `ownerUserId?`
-
-</td>
-<td>
-
-`null` \| `string`
-
-</td>
-<td>
-
-&hyphen;
-
-</td>
-</tr>
-<tr>
-<td>
-
-<a id="permanent-5"></a> `permanent?`
-
-</td>
-<td>
-
-`boolean`
-
-</td>
-<td>
-
-&hyphen;
+True for permanent, false for temporary. Temporary flags may be automatically archived if configured. Multivariate flags are always permanent. Requires `write:flag`.
 
 </td>
 </tr>
@@ -13442,14 +13346,14 @@ Name of the flag
 </td>
 <td>
 
-Whether the flag is secret
+True for server SDKs only, false to make the flag available to client SDKs too. Flags with end-user opt-in enabled cannot be secret. Requires `write:flag:targeting`.
 
 </td>
 </tr>
 <tr>
 <td>
 
-<a id="stageid-3"></a> `stageId?`
+<a id="stageid-2"></a> `stageId?`
 
 </td>
 <td>
@@ -13459,7 +13363,113 @@ Whether the flag is secret
 </td>
 <td>
 
-Stage ID of the flag
+Stage ID in this app for a Boolean flag. Does not apply the stage's targeting template or change rules. Cannot be cleared. Requires `write:flag:targeting`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="targeting"></a> `targeting?`
+
+</td>
+<td>
+
+[`UpdateFlagRequestTargeting`](globals.md#updateflagrequesttargeting)
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
+### UpdateFlagRequestTargeting <a href="#updateflagrequesttargeting" id="updateflagrequesttargeting"></a>
+
+Enable or disable an active Boolean flag in one environment without deleting saved targets or rules. Requires `write:flag:targeting`.
+ UpdateFlagRequestTargeting
+
+#### Properties <a href="#properties-64" id="properties-64"></a>
+
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="changedescription-2"></a> `changeDescription?`
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+Reason for the change, recorded in targeting history.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="envid-7"></a> `envId`
+
+</td>
+<td>
+
+`string`
+
+</td>
+<td>
+
+Environment identifier
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="expectedversion"></a> `expectedVersion?`
+
+</td>
+<td>
+
+`number`
+
+</td>
+<td>
+
+Only apply the update if the version from getFlagTargeting still matches (0 if never saved). Omit to apply to the latest targeting. This is not flagStateVersion.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="mode"></a> `mode`
+
+</td>
+<td>
+
+[`UpdateFlagRequestTargetingModeEnum`](globals.md#updateflagrequesttargetingmodeenum)
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -13473,7 +13483,7 @@ Stage ID of the flag
 Request body for updating flags for an entity
  UpdateEntityFlagsBody
 
-#### Extends <a href="#extends-10" id="extends-10"></a>
+#### Extends <a href="#extends-9" id="extends-9"></a>
 
 - [`UpdateEntityFlagsBody`](globals.md#updateentityflagsbody)
 
@@ -13491,7 +13501,7 @@ Request body for updating flags for an entity
 <tr>
 <td>
 
-<a id="appid-12"></a> `appId`
+<a id="appid-11"></a> `appId`
 
 </td>
 <td>
@@ -13508,7 +13518,7 @@ Request body for updating flags for an entity
 <tr>
 <td>
 
-<a id="changedescription-2"></a> `changeDescription?`
+<a id="changedescription-3"></a> `changeDescription?`
 
 </td>
 <td>
@@ -13525,7 +13535,7 @@ Description of the change for audit history
 <tr>
 <td>
 
-<a id="envid-7"></a> `envId`
+<a id="envid-8"></a> `envId`
 
 </td>
 <td>
@@ -13647,7 +13657,7 @@ Company ID within your application
 <tr>
 <td>
 
-<a id="name-19"></a> `name?`
+<a id="name-18"></a> `name?`
 
 </td>
 <td>
@@ -13670,7 +13680,7 @@ Company name. Omit it to preserve an existing name; new companies may be unnamed
 
 UpsertCompanyRequest
 
-#### Extends <a href="#extends-11" id="extends-11"></a>
+#### Extends <a href="#extends-10" id="extends-10"></a>
 
 - [`UpsertCompanyRequest`](globals.md#upsertcompanyrequest)
 
@@ -13688,7 +13698,7 @@ UpsertCompanyRequest
 <tr>
 <td>
 
-<a id="appid-13"></a> `appId`
+<a id="appid-12"></a> `appId`
 
 </td>
 <td>
@@ -13739,7 +13749,7 @@ UpsertCompanyRequest
 <tr>
 <td>
 
-<a id="envid-8"></a> `envId`
+<a id="envid-9"></a> `envId`
 
 </td>
 <td>
@@ -13756,7 +13766,7 @@ UpsertCompanyRequest
 <tr>
 <td>
 
-<a id="name-20"></a> `name?`
+<a id="name-19"></a> `name?`
 
 </td>
 <td>
@@ -13779,7 +13789,7 @@ Company name. Omit it to preserve an existing name; new companies may be unnamed
 
 UpsertCompanyRequest
 
-#### Extended by <a href="#extended-by-6" id="extended-by-6"></a>
+#### Extended by <a href="#extended-by-5" id="extended-by-5"></a>
 
 - [`UpsertCompanyOperationRequest`](globals.md#upsertcompanyoperationrequest)
 
@@ -13814,7 +13824,7 @@ UpsertCompanyRequest
 <tr>
 <td>
 
-<a id="name-21"></a> `name?`
+<a id="name-20"></a> `name?`
 
 </td>
 <td>
@@ -13885,7 +13895,7 @@ User ID within your application
 <tr>
 <td>
 
-<a id="name-22"></a> `name?`
+<a id="name-21"></a> `name?`
 
 </td>
 <td>
@@ -13908,7 +13918,7 @@ User name. Omit it to preserve an existing name; new users may be unnamed.
 
 UpsertUserRequest
 
-#### Extends <a href="#extends-12" id="extends-12"></a>
+#### Extends <a href="#extends-11" id="extends-11"></a>
 
 - [`UpsertUserRequest`](globals.md#upsertuserrequest)
 
@@ -13926,7 +13936,7 @@ UpsertUserRequest
 <tr>
 <td>
 
-<a id="appid-14"></a> `appId`
+<a id="appid-13"></a> `appId`
 
 </td>
 <td>
@@ -13960,7 +13970,7 @@ UpsertUserRequest
 <tr>
 <td>
 
-<a id="envid-9"></a> `envId`
+<a id="envid-10"></a> `envId`
 
 </td>
 <td>
@@ -13977,7 +13987,7 @@ UpsertUserRequest
 <tr>
 <td>
 
-<a id="name-23"></a> `name?`
+<a id="name-22"></a> `name?`
 
 </td>
 <td>
@@ -14017,7 +14027,7 @@ User name. Omit it to preserve an existing name; new users may be unnamed.
 
 UpsertUserRequest
 
-#### Extended by <a href="#extended-by-7" id="extended-by-7"></a>
+#### Extended by <a href="#extended-by-6" id="extended-by-6"></a>
 
 - [`UpsertUserOperationRequest`](globals.md#upsertuseroperationrequest)
 
@@ -14052,7 +14062,7 @@ UpsertUserRequest
 <tr>
 <td>
 
-<a id="name-24"></a> `name?`
+<a id="name-23"></a> `name?`
 
 </td>
 <td>
@@ -14460,9 +14470,9 @@ type ModelPropertyNaming = "camelCase" | "snake_case" | "PascalCase" | "original
 ### OmitAppIdParam\<F\> <a href="#omitappidparamf" id="omitappidparamf"></a>
 
 ```ts
-type OmitAppIdParam<F> = F extends (arg1: infer A, ...rest: infer R) => infer Ret ? A extends {
+type OmitAppIdParam<F> = F extends (arg1: infer A, ...rest: infer R) => infer Ret ? [A] extends [{
   appId: string;
- } ? (arg1: Omit<A, "appId">, ...rest: R) => Ret : F : F;
+ }] ? (arg1: WithoutAppId<A>, ...rest: R) => Ret : F : F;
 ```
 
 #### Type Parameters <a href="#type-parameters-13" id="type-parameters-13"></a>
@@ -14508,6 +14518,57 @@ type SortOrder = typeof SortOrder[keyof typeof SortOrder];
 type UpdateEntityFlagsBodyNotificationsEnum = typeof UpdateEntityFlagsBodyNotificationsEnum[keyof typeof UpdateEntityFlagsBodyNotificationsEnum];
 ```
 
+***
+
+### UpdateFlagOperationRequest <a href="#updateflagoperationrequest" id="updateflagoperationrequest"></a>
+
+```ts
+type UpdateFlagOperationRequest = UpdateFlagRequest &
+  | {
+  flagId: string;
+  flagKey: never;
+ }
+  | {
+  flagId: never;
+  flagKey: string;
+ } & {
+  appId: string;
+};
+```
+
+#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`appId`
+
+</td>
+<td>
+
+`string`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
+### UpdateFlagRequestTargetingModeEnum <a href="#updateflagrequesttargetingmodeenum" id="updateflagrequesttargetingmodeenum"></a>
+
+```ts
+type UpdateFlagRequestTargetingModeEnum = typeof UpdateFlagRequestTargetingModeEnum[keyof typeof UpdateFlagRequestTargetingModeEnum];
+```
+
 ## Variables <a href="#variables" id="variables"></a>
 
 ### BASE\_PATH <a href="#base_path" id="base_path"></a>
@@ -14538,7 +14599,7 @@ const COLLECTION_FORMATS: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-1" id="type-declaration-1"></a>
+#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
 
 <table>
 <thead>
@@ -14638,7 +14699,7 @@ const EffectiveFlagFilterConstantTypeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-2" id="type-declaration-2"></a>
+#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
 
 <table>
 <thead>
@@ -14694,7 +14755,7 @@ const EffectiveFlagFilterContextOperatorEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-3" id="type-declaration-3"></a>
+#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
 
 <table>
 <thead>
@@ -14990,7 +15051,7 @@ const EffectiveFlagFilterContextTypeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-4" id="type-declaration-4"></a>
+#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
 
 <table>
 <thead>
@@ -15032,7 +15093,7 @@ const EffectiveFlagFilterGroupOperatorEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-5" id="type-declaration-5"></a>
+#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
 
 <table>
 <thead>
@@ -15090,7 +15151,7 @@ const EffectiveFlagFilterGroupTypeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-6" id="type-declaration-6"></a>
+#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
 
 <table>
 <thead>
@@ -15131,7 +15192,7 @@ const EffectiveFlagFilterNegationTypeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-7" id="type-declaration-7"></a>
+#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
 
 <table>
 <thead>
@@ -15172,7 +15233,7 @@ const EffectiveFlagFilterRolloutPercentageTypeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-8" id="type-declaration-8"></a>
+#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
 
 <table>
 <thead>
@@ -15213,7 +15274,7 @@ const EntityFlagUpdateSpecificTargetValueEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-9" id="type-declaration-9"></a>
+#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
 
 <table>
 <thead>
@@ -15257,7 +15318,7 @@ const EnvironmentHeaderSortByColumn: {
 
 The column to sort by
 
-#### Type declaration <a href="#type-declaration-10" id="type-declaration-10"></a>
+#### Type declaration <a href="#type-declaration-11" id="type-declaration-11"></a>
 
 <table>
 <thead>
@@ -15271,7 +15332,7 @@ The column to sort by
 <tr>
 <td>
 
-<a id="name-25"></a> `Name`
+<a id="name-24"></a> `Name`
 
 </td>
 <td>
@@ -15322,7 +15383,7 @@ const ErrorResponseErrorCodeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-11" id="type-declaration-11"></a>
+#### Type declaration <a href="#type-declaration-12" id="type-declaration-12"></a>
 
 <table>
 <thead>
@@ -15493,7 +15554,7 @@ const FlagHeaderCollectionSortByEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-12" id="type-declaration-12"></a>
+#### Type declaration <a href="#type-declaration-13" id="type-declaration-13"></a>
 
 <table>
 <thead>
@@ -15626,7 +15687,7 @@ const FlagHeaderCollectionSortByEnum: {
 <tr>
 <td>
 
-<a id="name-26"></a> `Name`
+<a id="name-25"></a> `Name`
 
 </td>
 <td>
@@ -15729,7 +15790,7 @@ const FlagKeyFormat: {
 
 The enforced key format when creating flags
 
-#### Type declaration <a href="#type-declaration-13" id="type-declaration-13"></a>
+#### Type declaration <a href="#type-declaration-14" id="type-declaration-14"></a>
 
 <table>
 <thead>
@@ -15874,7 +15935,7 @@ const FlagTargetingTargetingModeEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-14" id="type-declaration-14"></a>
+#### Type declaration <a href="#type-declaration-15" id="type-declaration-15"></a>
 
 <table>
 <thead>
@@ -15952,7 +16013,7 @@ const FlagType: {
 
 The flag type: boolean (release) or multivariate
 
-#### Type declaration <a href="#type-declaration-15" id="type-declaration-15"></a>
+#### Type declaration <a href="#type-declaration-16" id="type-declaration-16"></a>
 
 <table>
 <thead>
@@ -16012,7 +16073,7 @@ const FlagValue: {
 
 The saved explicit value for the audience; does not imply that targeting is active.
 
-#### Type declaration <a href="#type-declaration-16" id="type-declaration-16"></a>
+#### Type declaration <a href="#type-declaration-17" id="type-declaration-17"></a>
 
 <table>
 <thead>
@@ -16056,7 +16117,7 @@ const SegmentType: {
 
 Segment type
 
-#### Type declaration <a href="#type-declaration-17" id="type-declaration-17"></a>
+#### Type declaration <a href="#type-declaration-18" id="type-declaration-18"></a>
 
 <table>
 <thead>
@@ -16117,7 +16178,7 @@ const SortOrder: {
 
 Sort order applied to the sorting column
 
-#### Type declaration <a href="#type-declaration-18" id="type-declaration-18"></a>
+#### Type declaration <a href="#type-declaration-19" id="type-declaration-19"></a>
 
 <table>
 <thead>
@@ -16176,7 +16237,7 @@ const UpdateEntityFlagsBodyNotificationsEnum: {
 };
 ```
 
-#### Type declaration <a href="#type-declaration-19" id="type-declaration-19"></a>
+#### Type declaration <a href="#type-declaration-20" id="type-declaration-20"></a>
 
 <table>
 <thead>
@@ -16218,6 +16279,65 @@ const UpdateEntityFlagsBodyNotificationsEnum: {
 <td>
 
 'slack'
+
+</td>
+</tr>
+</tbody>
+</table>
+
+***
+
+### UpdateFlagRequestTargetingModeEnum <a href="#updateflagrequesttargetingmodeenum-1" id="updateflagrequesttargetingmodeenum-1"></a>
+
+```ts
+const UpdateFlagRequestTargetingModeEnum: {
+  Everyone: "everyone";
+  None: "none";
+};
+```
+
+#### Type declaration <a href="#type-declaration-21" id="type-declaration-21"></a>
+
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Type</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+<a id="everyone-1"></a> `Everyone`
+
+</td>
+<td>
+
+`"everyone"`
+
+</td>
+<td>
+
+'everyone'
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="none-1"></a> `None`
+
+</td>
+<td>
+
+`"none"`
+
+</td>
+<td>
+
+'none'
 
 </td>
 </tr>
@@ -23593,13 +23713,13 @@ Check if a given object implements the UpdateFlagRequest interface.
 
 ***
 
-### instanceOfUpsertCompany200Response() <a href="#instanceofupsertcompany200response" id="instanceofupsertcompany200response"></a>
+### instanceOfUpdateFlagRequestTargeting() <a href="#instanceofupdateflagrequesttargeting" id="instanceofupdateflagrequesttargeting"></a>
 
 ```ts
-function instanceOfUpsertCompany200Response(value: object): value is UpsertCompany200Response
+function instanceOfUpdateFlagRequestTargeting(value: object): value is UpdateFlagRequestTargeting
 ```
 
-Check if a given object implements the UpsertCompany200Response interface.
+Check if a given object implements the UpdateFlagRequestTargeting interface.
 
 #### Parameters <a href="#parameters-302" id="parameters-302"></a>
 
@@ -23628,17 +23748,17 @@ Check if a given object implements the UpsertCompany200Response interface.
 
 #### Returns <a href="#returns-317" id="returns-317"></a>
 
-`value is UpsertCompany200Response`
+`value is UpdateFlagRequestTargeting`
 
 ***
 
-### instanceOfUpsertCompanyRequest() <a href="#instanceofupsertcompanyrequest" id="instanceofupsertcompanyrequest"></a>
+### instanceOfUpsertCompany200Response() <a href="#instanceofupsertcompany200response" id="instanceofupsertcompany200response"></a>
 
 ```ts
-function instanceOfUpsertCompanyRequest(value: object): value is UpsertCompanyRequest
+function instanceOfUpsertCompany200Response(value: object): value is UpsertCompany200Response
 ```
 
-Check if a given object implements the UpsertCompanyRequest interface.
+Check if a given object implements the UpsertCompany200Response interface.
 
 #### Parameters <a href="#parameters-303" id="parameters-303"></a>
 
@@ -23667,17 +23787,17 @@ Check if a given object implements the UpsertCompanyRequest interface.
 
 #### Returns <a href="#returns-318" id="returns-318"></a>
 
-`value is UpsertCompanyRequest`
+`value is UpsertCompany200Response`
 
 ***
 
-### instanceOfUpsertUser200Response() <a href="#instanceofupsertuser200response" id="instanceofupsertuser200response"></a>
+### instanceOfUpsertCompanyRequest() <a href="#instanceofupsertcompanyrequest" id="instanceofupsertcompanyrequest"></a>
 
 ```ts
-function instanceOfUpsertUser200Response(value: object): value is UpsertUser200Response
+function instanceOfUpsertCompanyRequest(value: object): value is UpsertCompanyRequest
 ```
 
-Check if a given object implements the UpsertUser200Response interface.
+Check if a given object implements the UpsertCompanyRequest interface.
 
 #### Parameters <a href="#parameters-304" id="parameters-304"></a>
 
@@ -23706,17 +23826,17 @@ Check if a given object implements the UpsertUser200Response interface.
 
 #### Returns <a href="#returns-319" id="returns-319"></a>
 
-`value is UpsertUser200Response`
+`value is UpsertCompanyRequest`
 
 ***
 
-### instanceOfUpsertUserRequest() <a href="#instanceofupsertuserrequest" id="instanceofupsertuserrequest"></a>
+### instanceOfUpsertUser200Response() <a href="#instanceofupsertuser200response" id="instanceofupsertuser200response"></a>
 
 ```ts
-function instanceOfUpsertUserRequest(value: object): value is UpsertUserRequest
+function instanceOfUpsertUser200Response(value: object): value is UpsertUser200Response
 ```
 
-Check if a given object implements the UpsertUserRequest interface.
+Check if a given object implements the UpsertUser200Response interface.
 
 #### Parameters <a href="#parameters-305" id="parameters-305"></a>
 
@@ -23745,6 +23865,45 @@ Check if a given object implements the UpsertUserRequest interface.
 
 #### Returns <a href="#returns-320" id="returns-320"></a>
 
+`value is UpsertUser200Response`
+
+***
+
+### instanceOfUpsertUserRequest() <a href="#instanceofupsertuserrequest" id="instanceofupsertuserrequest"></a>
+
+```ts
+function instanceOfUpsertUserRequest(value: object): value is UpsertUserRequest
+```
+
+Check if a given object implements the UpsertUserRequest interface.
+
+#### Parameters <a href="#parameters-306" id="parameters-306"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`value`
+
+</td>
+<td>
+
+`object`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-321" id="returns-321"></a>
+
 `value is UpsertUserRequest`
 
 ***
@@ -23755,7 +23914,7 @@ Check if a given object implements the UpsertUserRequest interface.
 function mapValues(data: any, fn: (item: any) => any): {}
 ```
 
-#### Parameters <a href="#parameters-306" id="parameters-306"></a>
+#### Parameters <a href="#parameters-307" id="parameters-307"></a>
 
 <table>
 <thead>
@@ -23792,7 +23951,7 @@ function mapValues(data: any, fn: (item: any) => any): {}
 </tbody>
 </table>
 
-#### Returns <a href="#returns-321" id="returns-321"></a>
+#### Returns <a href="#returns-322" id="returns-322"></a>
 
 ```ts
 {}
@@ -23806,7 +23965,7 @@ function mapValues(data: any, fn: (item: any) => any): {}
 function OrgHeaderFromJSON(json: any): OrgHeader
 ```
 
-#### Parameters <a href="#parameters-307" id="parameters-307"></a>
+#### Parameters <a href="#parameters-308" id="parameters-308"></a>
 
 <table>
 <thead>
@@ -23831,7 +23990,7 @@ function OrgHeaderFromJSON(json: any): OrgHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-322" id="returns-322"></a>
+#### Returns <a href="#returns-323" id="returns-323"></a>
 
 [`OrgHeader`](globals.md#orgheader)
 
@@ -23843,7 +24002,7 @@ function OrgHeaderFromJSON(json: any): OrgHeader
 function OrgHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): OrgHeader
 ```
 
-#### Parameters <a href="#parameters-308" id="parameters-308"></a>
+#### Parameters <a href="#parameters-309" id="parameters-309"></a>
 
 <table>
 <thead>
@@ -23880,7 +24039,7 @@ function OrgHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): OrgHea
 </tbody>
 </table>
 
-#### Returns <a href="#returns-323" id="returns-323"></a>
+#### Returns <a href="#returns-324" id="returns-324"></a>
 
 [`OrgHeader`](globals.md#orgheader)
 
@@ -23892,7 +24051,7 @@ function OrgHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): OrgHea
 function OrgHeaderToJSON(json: any): OrgHeader
 ```
 
-#### Parameters <a href="#parameters-309" id="parameters-309"></a>
+#### Parameters <a href="#parameters-310" id="parameters-310"></a>
 
 <table>
 <thead>
@@ -23917,7 +24076,7 @@ function OrgHeaderToJSON(json: any): OrgHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-324" id="returns-324"></a>
+#### Returns <a href="#returns-325" id="returns-325"></a>
 
 [`OrgHeader`](globals.md#orgheader)
 
@@ -23929,7 +24088,7 @@ function OrgHeaderToJSON(json: any): OrgHeader
 function OrgHeaderToJSONTyped(value?: null | OrgHeader, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-310" id="parameters-310"></a>
+#### Parameters <a href="#parameters-311" id="parameters-311"></a>
 
 <table>
 <thead>
@@ -23977,7 +24136,7 @@ function OrgHeaderToJSONTyped(value?: null | OrgHeader, ignoreDiscriminator?: bo
 </tbody>
 </table>
 
-#### Returns <a href="#returns-325" id="returns-325"></a>
+#### Returns <a href="#returns-326" id="returns-326"></a>
 
 `any`
 
@@ -23989,7 +24148,7 @@ function OrgHeaderToJSONTyped(value?: null | OrgHeader, ignoreDiscriminator?: bo
 function querystring(params: HTTPQuery, prefix: string): string
 ```
 
-#### Parameters <a href="#parameters-311" id="parameters-311"></a>
+#### Parameters <a href="#parameters-312" id="parameters-312"></a>
 
 <table>
 <thead>
@@ -24037,7 +24196,7 @@ function querystring(params: HTTPQuery, prefix: string): string
 </tbody>
 </table>
 
-#### Returns <a href="#returns-326" id="returns-326"></a>
+#### Returns <a href="#returns-327" id="returns-327"></a>
 
 `string`
 
@@ -24049,7 +24208,7 @@ function querystring(params: HTTPQuery, prefix: string): string
 function ReflagUserHeaderFromJSON(json: any): ReflagUserHeader
 ```
 
-#### Parameters <a href="#parameters-312" id="parameters-312"></a>
+#### Parameters <a href="#parameters-313" id="parameters-313"></a>
 
 <table>
 <thead>
@@ -24074,7 +24233,7 @@ function ReflagUserHeaderFromJSON(json: any): ReflagUserHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-327" id="returns-327"></a>
+#### Returns <a href="#returns-328" id="returns-328"></a>
 
 [`ReflagUserHeader`](globals.md#reflaguserheader)
 
@@ -24086,7 +24245,7 @@ function ReflagUserHeaderFromJSON(json: any): ReflagUserHeader
 function ReflagUserHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): ReflagUserHeader
 ```
 
-#### Parameters <a href="#parameters-313" id="parameters-313"></a>
+#### Parameters <a href="#parameters-314" id="parameters-314"></a>
 
 <table>
 <thead>
@@ -24123,7 +24282,7 @@ function ReflagUserHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 </tbody>
 </table>
 
-#### Returns <a href="#returns-328" id="returns-328"></a>
+#### Returns <a href="#returns-329" id="returns-329"></a>
 
 [`ReflagUserHeader`](globals.md#reflaguserheader)
 
@@ -24135,7 +24294,7 @@ function ReflagUserHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean):
 function ReflagUserHeaderToJSON(json: any): ReflagUserHeader
 ```
 
-#### Parameters <a href="#parameters-314" id="parameters-314"></a>
+#### Parameters <a href="#parameters-315" id="parameters-315"></a>
 
 <table>
 <thead>
@@ -24160,7 +24319,7 @@ function ReflagUserHeaderToJSON(json: any): ReflagUserHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-329" id="returns-329"></a>
+#### Returns <a href="#returns-330" id="returns-330"></a>
 
 [`ReflagUserHeader`](globals.md#reflaguserheader)
 
@@ -24172,7 +24331,7 @@ function ReflagUserHeaderToJSON(json: any): ReflagUserHeader
 function ReflagUserHeaderToJSONTyped(value?: null | ReflagUserHeader, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-315" id="parameters-315"></a>
+#### Parameters <a href="#parameters-316" id="parameters-316"></a>
 
 <table>
 <thead>
@@ -24220,7 +24379,7 @@ function ReflagUserHeaderToJSONTyped(value?: null | ReflagUserHeader, ignoreDisc
 </tbody>
 </table>
 
-#### Returns <a href="#returns-330" id="returns-330"></a>
+#### Returns <a href="#returns-331" id="returns-331"></a>
 
 `any`
 
@@ -24232,7 +24391,7 @@ function ReflagUserHeaderToJSONTyped(value?: null | ReflagUserHeader, ignoreDisc
 function Schema0FromJSON(json: any): Schema0
 ```
 
-#### Parameters <a href="#parameters-316" id="parameters-316"></a>
+#### Parameters <a href="#parameters-317" id="parameters-317"></a>
 
 <table>
 <thead>
@@ -24257,7 +24416,7 @@ function Schema0FromJSON(json: any): Schema0
 </tbody>
 </table>
 
-#### Returns <a href="#returns-331" id="returns-331"></a>
+#### Returns <a href="#returns-332" id="returns-332"></a>
 
 [`Schema0`](globals.md#schema0)
 
@@ -24269,7 +24428,7 @@ function Schema0FromJSON(json: any): Schema0
 function Schema0FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema0
 ```
 
-#### Parameters <a href="#parameters-317" id="parameters-317"></a>
+#### Parameters <a href="#parameters-318" id="parameters-318"></a>
 
 <table>
 <thead>
@@ -24306,7 +24465,7 @@ function Schema0FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema0
 </tbody>
 </table>
 
-#### Returns <a href="#returns-332" id="returns-332"></a>
+#### Returns <a href="#returns-333" id="returns-333"></a>
 
 [`Schema0`](globals.md#schema0)
 
@@ -24318,7 +24477,7 @@ function Schema0FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema0
 function Schema0ToJSON(json: any): Schema0
 ```
 
-#### Parameters <a href="#parameters-318" id="parameters-318"></a>
+#### Parameters <a href="#parameters-319" id="parameters-319"></a>
 
 <table>
 <thead>
@@ -24343,7 +24502,7 @@ function Schema0ToJSON(json: any): Schema0
 </tbody>
 </table>
 
-#### Returns <a href="#returns-333" id="returns-333"></a>
+#### Returns <a href="#returns-334" id="returns-334"></a>
 
 [`Schema0`](globals.md#schema0)
 
@@ -24355,7 +24514,7 @@ function Schema0ToJSON(json: any): Schema0
 function Schema0ToJSONTyped(value?: null | Schema0, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-319" id="parameters-319"></a>
+#### Parameters <a href="#parameters-320" id="parameters-320"></a>
 
 <table>
 <thead>
@@ -24403,7 +24562,7 @@ function Schema0ToJSONTyped(value?: null | Schema0, ignoreDiscriminator?: boolea
 </tbody>
 </table>
 
-#### Returns <a href="#returns-334" id="returns-334"></a>
+#### Returns <a href="#returns-335" id="returns-335"></a>
 
 `any`
 
@@ -24415,7 +24574,7 @@ function Schema0ToJSONTyped(value?: null | Schema0, ignoreDiscriminator?: boolea
 function Schema1FromJSON(json: any): Schema1
 ```
 
-#### Parameters <a href="#parameters-320" id="parameters-320"></a>
+#### Parameters <a href="#parameters-321" id="parameters-321"></a>
 
 <table>
 <thead>
@@ -24440,7 +24599,7 @@ function Schema1FromJSON(json: any): Schema1
 </tbody>
 </table>
 
-#### Returns <a href="#returns-335" id="returns-335"></a>
+#### Returns <a href="#returns-336" id="returns-336"></a>
 
 [`Schema1`](globals.md#schema1)
 
@@ -24452,7 +24611,7 @@ function Schema1FromJSON(json: any): Schema1
 function Schema1FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema1
 ```
 
-#### Parameters <a href="#parameters-321" id="parameters-321"></a>
+#### Parameters <a href="#parameters-322" id="parameters-322"></a>
 
 <table>
 <thead>
@@ -24489,7 +24648,7 @@ function Schema1FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema1
 </tbody>
 </table>
 
-#### Returns <a href="#returns-336" id="returns-336"></a>
+#### Returns <a href="#returns-337" id="returns-337"></a>
 
 [`Schema1`](globals.md#schema1)
 
@@ -24501,7 +24660,7 @@ function Schema1FromJSONTyped(json: any, ignoreDiscriminator: boolean): Schema1
 function Schema1ToJSON(json: any): Schema1
 ```
 
-#### Parameters <a href="#parameters-322" id="parameters-322"></a>
+#### Parameters <a href="#parameters-323" id="parameters-323"></a>
 
 <table>
 <thead>
@@ -24526,7 +24685,7 @@ function Schema1ToJSON(json: any): Schema1
 </tbody>
 </table>
 
-#### Returns <a href="#returns-337" id="returns-337"></a>
+#### Returns <a href="#returns-338" id="returns-338"></a>
 
 [`Schema1`](globals.md#schema1)
 
@@ -24538,7 +24697,7 @@ function Schema1ToJSON(json: any): Schema1
 function Schema1ToJSONTyped(value?: null | Schema1, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-323" id="parameters-323"></a>
+#### Parameters <a href="#parameters-324" id="parameters-324"></a>
 
 <table>
 <thead>
@@ -24586,7 +24745,7 @@ function Schema1ToJSONTyped(value?: null | Schema1, ignoreDiscriminator?: boolea
 </tbody>
 </table>
 
-#### Returns <a href="#returns-338" id="returns-338"></a>
+#### Returns <a href="#returns-339" id="returns-339"></a>
 
 `any`
 
@@ -24598,7 +24757,7 @@ function Schema1ToJSONTyped(value?: null | Schema1, ignoreDiscriminator?: boolea
 function SegmentHeaderFromJSON(json: any): SegmentHeader
 ```
 
-#### Parameters <a href="#parameters-324" id="parameters-324"></a>
+#### Parameters <a href="#parameters-325" id="parameters-325"></a>
 
 <table>
 <thead>
@@ -24623,7 +24782,7 @@ function SegmentHeaderFromJSON(json: any): SegmentHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-339" id="returns-339"></a>
+#### Returns <a href="#returns-340" id="returns-340"></a>
 
 [`SegmentHeader`](globals.md#segmentheader)
 
@@ -24635,7 +24794,7 @@ function SegmentHeaderFromJSON(json: any): SegmentHeader
 function SegmentHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentHeader
 ```
 
-#### Parameters <a href="#parameters-325" id="parameters-325"></a>
+#### Parameters <a href="#parameters-326" id="parameters-326"></a>
 
 <table>
 <thead>
@@ -24672,7 +24831,7 @@ function SegmentHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Se
 </tbody>
 </table>
 
-#### Returns <a href="#returns-340" id="returns-340"></a>
+#### Returns <a href="#returns-341" id="returns-341"></a>
 
 [`SegmentHeader`](globals.md#segmentheader)
 
@@ -24684,7 +24843,7 @@ function SegmentHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Se
 function SegmentHeaderToJSON(json: any): SegmentHeader
 ```
 
-#### Parameters <a href="#parameters-326" id="parameters-326"></a>
+#### Parameters <a href="#parameters-327" id="parameters-327"></a>
 
 <table>
 <thead>
@@ -24709,7 +24868,7 @@ function SegmentHeaderToJSON(json: any): SegmentHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-341" id="returns-341"></a>
+#### Returns <a href="#returns-342" id="returns-342"></a>
 
 [`SegmentHeader`](globals.md#segmentheader)
 
@@ -24721,7 +24880,7 @@ function SegmentHeaderToJSON(json: any): SegmentHeader
 function SegmentHeaderToJSONTyped(value?: null | SegmentHeader, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-327" id="parameters-327"></a>
+#### Parameters <a href="#parameters-328" id="parameters-328"></a>
 
 <table>
 <thead>
@@ -24769,7 +24928,7 @@ function SegmentHeaderToJSONTyped(value?: null | SegmentHeader, ignoreDiscrimina
 </tbody>
 </table>
 
-#### Returns <a href="#returns-342" id="returns-342"></a>
+#### Returns <a href="#returns-343" id="returns-343"></a>
 
 `any`
 
@@ -24779,43 +24938,6 @@ function SegmentHeaderToJSONTyped(value?: null | SegmentHeader, ignoreDiscrimina
 
 ```ts
 function SegmentTypeFromJSON(json: any): SegmentType
-```
-
-#### Parameters <a href="#parameters-328" id="parameters-328"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`json`
-
-</td>
-<td>
-
-`any`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Returns <a href="#returns-343" id="returns-343"></a>
-
-[`SegmentType`](globals.md#segmenttype)
-
-***
-
-### SegmentTypeFromJSONTyped() <a href="#segmenttypefromjsontyped" id="segmenttypefromjsontyped"></a>
-
-```ts
-function SegmentTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentType
 ```
 
 #### Parameters <a href="#parameters-329" id="parameters-329"></a>
@@ -24840,6 +24962,43 @@ function SegmentTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Segm
 
 </td>
 </tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-344" id="returns-344"></a>
+
+[`SegmentType`](globals.md#segmenttype)
+
+***
+
+### SegmentTypeFromJSONTyped() <a href="#segmenttypefromjsontyped" id="segmenttypefromjsontyped"></a>
+
+```ts
+function SegmentTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): SegmentType
+```
+
+#### Parameters <a href="#parameters-330" id="parameters-330"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`json`
+
+</td>
+<td>
+
+`any`
+
+</td>
+</tr>
 <tr>
 <td>
 
@@ -24855,7 +25014,7 @@ function SegmentTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Segm
 </tbody>
 </table>
 
-#### Returns <a href="#returns-344" id="returns-344"></a>
+#### Returns <a href="#returns-345" id="returns-345"></a>
 
 [`SegmentType`](globals.md#segmenttype)
 
@@ -24867,7 +25026,7 @@ function SegmentTypeFromJSONTyped(json: any, ignoreDiscriminator: boolean): Segm
 function SegmentTypeToJSON(value?: null | SegmentType): any
 ```
 
-#### Parameters <a href="#parameters-330" id="parameters-330"></a>
+#### Parameters <a href="#parameters-331" id="parameters-331"></a>
 
 <table>
 <thead>
@@ -24892,7 +25051,7 @@ function SegmentTypeToJSON(value?: null | SegmentType): any
 </tbody>
 </table>
 
-#### Returns <a href="#returns-345" id="returns-345"></a>
+#### Returns <a href="#returns-346" id="returns-346"></a>
 
 `any`
 
@@ -24904,7 +25063,7 @@ function SegmentTypeToJSON(value?: null | SegmentType): any
 function SegmentTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): SegmentType
 ```
 
-#### Parameters <a href="#parameters-331" id="parameters-331"></a>
+#### Parameters <a href="#parameters-332" id="parameters-332"></a>
 
 <table>
 <thead>
@@ -24941,7 +25100,7 @@ function SegmentTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): Segme
 </tbody>
 </table>
 
-#### Returns <a href="#returns-346" id="returns-346"></a>
+#### Returns <a href="#returns-347" id="returns-347"></a>
 
 [`SegmentType`](globals.md#segmenttype)
 
@@ -24951,43 +25110,6 @@ function SegmentTypeToJSONTyped(value: any, ignoreDiscriminator: boolean): Segme
 
 ```ts
 function SortOrderFromJSON(json: any): SortOrder
-```
-
-#### Parameters <a href="#parameters-332" id="parameters-332"></a>
-
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Type</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>
-
-`json`
-
-</td>
-<td>
-
-`any`
-
-</td>
-</tr>
-</tbody>
-</table>
-
-#### Returns <a href="#returns-347" id="returns-347"></a>
-
-[`SortOrder`](globals.md#sortorder)
-
-***
-
-### SortOrderFromJSONTyped() <a href="#sortorderfromjsontyped" id="sortorderfromjsontyped"></a>
-
-```ts
-function SortOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SortOrder
 ```
 
 #### Parameters <a href="#parameters-333" id="parameters-333"></a>
@@ -25012,6 +25134,43 @@ function SortOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SortOr
 
 </td>
 </tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-348" id="returns-348"></a>
+
+[`SortOrder`](globals.md#sortorder)
+
+***
+
+### SortOrderFromJSONTyped() <a href="#sortorderfromjsontyped" id="sortorderfromjsontyped"></a>
+
+```ts
+function SortOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SortOrder
+```
+
+#### Parameters <a href="#parameters-334" id="parameters-334"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`json`
+
+</td>
+<td>
+
+`any`
+
+</td>
+</tr>
 <tr>
 <td>
 
@@ -25027,7 +25186,7 @@ function SortOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SortOr
 </tbody>
 </table>
 
-#### Returns <a href="#returns-348" id="returns-348"></a>
+#### Returns <a href="#returns-349" id="returns-349"></a>
 
 [`SortOrder`](globals.md#sortorder)
 
@@ -25039,7 +25198,7 @@ function SortOrderFromJSONTyped(json: any, ignoreDiscriminator: boolean): SortOr
 function SortOrderToJSON(value?: null | SortOrder): any
 ```
 
-#### Parameters <a href="#parameters-334" id="parameters-334"></a>
+#### Parameters <a href="#parameters-335" id="parameters-335"></a>
 
 <table>
 <thead>
@@ -25064,7 +25223,7 @@ function SortOrderToJSON(value?: null | SortOrder): any
 </tbody>
 </table>
 
-#### Returns <a href="#returns-349" id="returns-349"></a>
+#### Returns <a href="#returns-350" id="returns-350"></a>
 
 `any`
 
@@ -25076,7 +25235,7 @@ function SortOrderToJSON(value?: null | SortOrder): any
 function SortOrderToJSONTyped(value: any, ignoreDiscriminator: boolean): SortOrder
 ```
 
-#### Parameters <a href="#parameters-335" id="parameters-335"></a>
+#### Parameters <a href="#parameters-336" id="parameters-336"></a>
 
 <table>
 <thead>
@@ -25113,7 +25272,7 @@ function SortOrderToJSONTyped(value: any, ignoreDiscriminator: boolean): SortOrd
 </tbody>
 </table>
 
-#### Returns <a href="#returns-350" id="returns-350"></a>
+#### Returns <a href="#returns-351" id="returns-351"></a>
 
 [`SortOrder`](globals.md#sortorder)
 
@@ -25125,7 +25284,7 @@ function SortOrderToJSONTyped(value: any, ignoreDiscriminator: boolean): SortOrd
 function StageHeaderFromJSON(json: any): StageHeader
 ```
 
-#### Parameters <a href="#parameters-336" id="parameters-336"></a>
+#### Parameters <a href="#parameters-337" id="parameters-337"></a>
 
 <table>
 <thead>
@@ -25150,7 +25309,7 @@ function StageHeaderFromJSON(json: any): StageHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-351" id="returns-351"></a>
+#### Returns <a href="#returns-352" id="returns-352"></a>
 
 [`StageHeader`](globals.md#stageheader)
 
@@ -25162,7 +25321,7 @@ function StageHeaderFromJSON(json: any): StageHeader
 function StageHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): StageHeader
 ```
 
-#### Parameters <a href="#parameters-337" id="parameters-337"></a>
+#### Parameters <a href="#parameters-338" id="parameters-338"></a>
 
 <table>
 <thead>
@@ -25199,7 +25358,7 @@ function StageHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Stag
 </tbody>
 </table>
 
-#### Returns <a href="#returns-352" id="returns-352"></a>
+#### Returns <a href="#returns-353" id="returns-353"></a>
 
 [`StageHeader`](globals.md#stageheader)
 
@@ -25211,7 +25370,7 @@ function StageHeaderFromJSONTyped(json: any, ignoreDiscriminator: boolean): Stag
 function StageHeaderToJSON(json: any): StageHeader
 ```
 
-#### Parameters <a href="#parameters-338" id="parameters-338"></a>
+#### Parameters <a href="#parameters-339" id="parameters-339"></a>
 
 <table>
 <thead>
@@ -25236,7 +25395,7 @@ function StageHeaderToJSON(json: any): StageHeader
 </tbody>
 </table>
 
-#### Returns <a href="#returns-353" id="returns-353"></a>
+#### Returns <a href="#returns-354" id="returns-354"></a>
 
 [`StageHeader`](globals.md#stageheader)
 
@@ -25248,7 +25407,7 @@ function StageHeaderToJSON(json: any): StageHeader
 function StageHeaderToJSONTyped(value?: null | StageHeader, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-339" id="parameters-339"></a>
+#### Parameters <a href="#parameters-340" id="parameters-340"></a>
 
 <table>
 <thead>
@@ -25296,7 +25455,7 @@ function StageHeaderToJSONTyped(value?: null | StageHeader, ignoreDiscriminator?
 </tbody>
 </table>
 
-#### Returns <a href="#returns-354" id="returns-354"></a>
+#### Returns <a href="#returns-355" id="returns-355"></a>
 
 `any`
 
@@ -25308,7 +25467,7 @@ function StageHeaderToJSONTyped(value?: null | StageHeader, ignoreDiscriminator?
 function UpdateEntityFlagsBodyFromJSON(json: any): UpdateEntityFlagsBody
 ```
 
-#### Parameters <a href="#parameters-340" id="parameters-340"></a>
+#### Parameters <a href="#parameters-341" id="parameters-341"></a>
 
 <table>
 <thead>
@@ -25333,7 +25492,7 @@ function UpdateEntityFlagsBodyFromJSON(json: any): UpdateEntityFlagsBody
 </tbody>
 </table>
 
-#### Returns <a href="#returns-355" id="returns-355"></a>
+#### Returns <a href="#returns-356" id="returns-356"></a>
 
 [`UpdateEntityFlagsBody`](globals.md#updateentityflagsbody)
 
@@ -25345,7 +25504,7 @@ function UpdateEntityFlagsBodyFromJSON(json: any): UpdateEntityFlagsBody
 function UpdateEntityFlagsBodyFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateEntityFlagsBody
 ```
 
-#### Parameters <a href="#parameters-341" id="parameters-341"></a>
+#### Parameters <a href="#parameters-342" id="parameters-342"></a>
 
 <table>
 <thead>
@@ -25382,7 +25541,7 @@ function UpdateEntityFlagsBodyFromJSONTyped(json: any, ignoreDiscriminator: bool
 </tbody>
 </table>
 
-#### Returns <a href="#returns-356" id="returns-356"></a>
+#### Returns <a href="#returns-357" id="returns-357"></a>
 
 [`UpdateEntityFlagsBody`](globals.md#updateentityflagsbody)
 
@@ -25394,7 +25553,7 @@ function UpdateEntityFlagsBodyFromJSONTyped(json: any, ignoreDiscriminator: bool
 function UpdateEntityFlagsBodyToJSON(json: any): UpdateEntityFlagsBody
 ```
 
-#### Parameters <a href="#parameters-342" id="parameters-342"></a>
+#### Parameters <a href="#parameters-343" id="parameters-343"></a>
 
 <table>
 <thead>
@@ -25419,7 +25578,7 @@ function UpdateEntityFlagsBodyToJSON(json: any): UpdateEntityFlagsBody
 </tbody>
 </table>
 
-#### Returns <a href="#returns-357" id="returns-357"></a>
+#### Returns <a href="#returns-358" id="returns-358"></a>
 
 [`UpdateEntityFlagsBody`](globals.md#updateentityflagsbody)
 
@@ -25431,7 +25590,7 @@ function UpdateEntityFlagsBodyToJSON(json: any): UpdateEntityFlagsBody
 function UpdateEntityFlagsBodyToJSONTyped(value?: null | UpdateEntityFlagsBody, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-343" id="parameters-343"></a>
+#### Parameters <a href="#parameters-344" id="parameters-344"></a>
 
 <table>
 <thead>
@@ -25479,7 +25638,7 @@ function UpdateEntityFlagsBodyToJSONTyped(value?: null | UpdateEntityFlagsBody, 
 </tbody>
 </table>
 
-#### Returns <a href="#returns-358" id="returns-358"></a>
+#### Returns <a href="#returns-359" id="returns-359"></a>
 
 `any`
 
@@ -25491,7 +25650,7 @@ function UpdateEntityFlagsBodyToJSONTyped(value?: null | UpdateEntityFlagsBody, 
 function UpdateEntityFlagsResponseFromJSON(json: any): UpdateEntityFlagsResponse
 ```
 
-#### Parameters <a href="#parameters-344" id="parameters-344"></a>
+#### Parameters <a href="#parameters-345" id="parameters-345"></a>
 
 <table>
 <thead>
@@ -25516,7 +25675,7 @@ function UpdateEntityFlagsResponseFromJSON(json: any): UpdateEntityFlagsResponse
 </tbody>
 </table>
 
-#### Returns <a href="#returns-359" id="returns-359"></a>
+#### Returns <a href="#returns-360" id="returns-360"></a>
 
 [`UpdateEntityFlagsResponse`](globals.md#updateentityflagsresponse)
 
@@ -25528,7 +25687,7 @@ function UpdateEntityFlagsResponseFromJSON(json: any): UpdateEntityFlagsResponse
 function UpdateEntityFlagsResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateEntityFlagsResponse
 ```
 
-#### Parameters <a href="#parameters-345" id="parameters-345"></a>
+#### Parameters <a href="#parameters-346" id="parameters-346"></a>
 
 <table>
 <thead>
@@ -25565,7 +25724,7 @@ function UpdateEntityFlagsResponseFromJSONTyped(json: any, ignoreDiscriminator: 
 </tbody>
 </table>
 
-#### Returns <a href="#returns-360" id="returns-360"></a>
+#### Returns <a href="#returns-361" id="returns-361"></a>
 
 [`UpdateEntityFlagsResponse`](globals.md#updateentityflagsresponse)
 
@@ -25577,7 +25736,7 @@ function UpdateEntityFlagsResponseFromJSONTyped(json: any, ignoreDiscriminator: 
 function UpdateEntityFlagsResponseToJSON(json: any): UpdateEntityFlagsResponse
 ```
 
-#### Parameters <a href="#parameters-346" id="parameters-346"></a>
+#### Parameters <a href="#parameters-347" id="parameters-347"></a>
 
 <table>
 <thead>
@@ -25602,7 +25761,7 @@ function UpdateEntityFlagsResponseToJSON(json: any): UpdateEntityFlagsResponse
 </tbody>
 </table>
 
-#### Returns <a href="#returns-361" id="returns-361"></a>
+#### Returns <a href="#returns-362" id="returns-362"></a>
 
 [`UpdateEntityFlagsResponse`](globals.md#updateentityflagsresponse)
 
@@ -25616,7 +25775,7 @@ function UpdateEntityFlagsResponseToJSONTyped(value?:
   | UpdateEntityFlagsResponse, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-347" id="parameters-347"></a>
+#### Parameters <a href="#parameters-348" id="parameters-348"></a>
 
 <table>
 <thead>
@@ -25664,7 +25823,7 @@ function UpdateEntityFlagsResponseToJSONTyped(value?:
 </tbody>
 </table>
 
-#### Returns <a href="#returns-362" id="returns-362"></a>
+#### Returns <a href="#returns-363" id="returns-363"></a>
 
 `any`
 
@@ -25676,7 +25835,7 @@ function UpdateEntityFlagsResponseToJSONTyped(value?:
 function UpdateFlagRequestFromJSON(json: any): UpdateFlagRequest
 ```
 
-#### Parameters <a href="#parameters-348" id="parameters-348"></a>
+#### Parameters <a href="#parameters-349" id="parameters-349"></a>
 
 <table>
 <thead>
@@ -25701,7 +25860,7 @@ function UpdateFlagRequestFromJSON(json: any): UpdateFlagRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-363" id="returns-363"></a>
+#### Returns <a href="#returns-364" id="returns-364"></a>
 
 [`UpdateFlagRequest`](globals.md#updateflagrequest)
 
@@ -25713,7 +25872,7 @@ function UpdateFlagRequestFromJSON(json: any): UpdateFlagRequest
 function UpdateFlagRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateFlagRequest
 ```
 
-#### Parameters <a href="#parameters-349" id="parameters-349"></a>
+#### Parameters <a href="#parameters-350" id="parameters-350"></a>
 
 <table>
 <thead>
@@ -25750,19 +25909,19 @@ function UpdateFlagRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 </tbody>
 </table>
 
-#### Returns <a href="#returns-364" id="returns-364"></a>
+#### Returns <a href="#returns-365" id="returns-365"></a>
 
 [`UpdateFlagRequest`](globals.md#updateflagrequest)
 
 ***
 
-### UpdateFlagRequestToJSON() <a href="#updateflagrequesttojson" id="updateflagrequesttojson"></a>
+### UpdateFlagRequestTargetingFromJSON() <a href="#updateflagrequesttargetingfromjson" id="updateflagrequesttargetingfromjson"></a>
 
 ```ts
-function UpdateFlagRequestToJSON(json: any): UpdateFlagRequest
+function UpdateFlagRequestTargetingFromJSON(json: any): UpdateFlagRequestTargeting
 ```
 
-#### Parameters <a href="#parameters-350" id="parameters-350"></a>
+#### Parameters <a href="#parameters-351" id="parameters-351"></a>
 
 <table>
 <thead>
@@ -25787,7 +25946,192 @@ function UpdateFlagRequestToJSON(json: any): UpdateFlagRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-365" id="returns-365"></a>
+#### Returns <a href="#returns-366" id="returns-366"></a>
+
+[`UpdateFlagRequestTargeting`](globals.md#updateflagrequesttargeting)
+
+***
+
+### UpdateFlagRequestTargetingFromJSONTyped() <a href="#updateflagrequesttargetingfromjsontyped" id="updateflagrequesttargetingfromjsontyped"></a>
+
+```ts
+function UpdateFlagRequestTargetingFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpdateFlagRequestTargeting
+```
+
+#### Parameters <a href="#parameters-352" id="parameters-352"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`json`
+
+</td>
+<td>
+
+`any`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`ignoreDiscriminator`
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-367" id="returns-367"></a>
+
+[`UpdateFlagRequestTargeting`](globals.md#updateflagrequesttargeting)
+
+***
+
+### UpdateFlagRequestTargetingToJSON() <a href="#updateflagrequesttargetingtojson" id="updateflagrequesttargetingtojson"></a>
+
+```ts
+function UpdateFlagRequestTargetingToJSON(json: any): UpdateFlagRequestTargeting
+```
+
+#### Parameters <a href="#parameters-353" id="parameters-353"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`json`
+
+</td>
+<td>
+
+`any`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-368" id="returns-368"></a>
+
+[`UpdateFlagRequestTargeting`](globals.md#updateflagrequesttargeting)
+
+***
+
+### UpdateFlagRequestTargetingToJSONTyped() <a href="#updateflagrequesttargetingtojsontyped" id="updateflagrequesttargetingtojsontyped"></a>
+
+```ts
+function UpdateFlagRequestTargetingToJSONTyped(value?:
+  | null
+  | UpdateFlagRequestTargeting, ignoreDiscriminator?: boolean): any
+```
+
+#### Parameters <a href="#parameters-354" id="parameters-354"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+<th>Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`value`?
+
+</td>
+<td>
+
+ \| `null` \| [`UpdateFlagRequestTargeting`](globals.md#updateflagrequesttargeting)
+
+</td>
+<td>
+
+`undefined`
+
+</td>
+</tr>
+<tr>
+<td>
+
+`ignoreDiscriminator`?
+
+</td>
+<td>
+
+`boolean`
+
+</td>
+<td>
+
+`false`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-369" id="returns-369"></a>
+
+`any`
+
+***
+
+### UpdateFlagRequestToJSON() <a href="#updateflagrequesttojson" id="updateflagrequesttojson"></a>
+
+```ts
+function UpdateFlagRequestToJSON(json: any): UpdateFlagRequest
+```
+
+#### Parameters <a href="#parameters-355" id="parameters-355"></a>
+
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+
+`json`
+
+</td>
+<td>
+
+`any`
+
+</td>
+</tr>
+</tbody>
+</table>
+
+#### Returns <a href="#returns-370" id="returns-370"></a>
 
 [`UpdateFlagRequest`](globals.md#updateflagrequest)
 
@@ -25799,7 +26143,7 @@ function UpdateFlagRequestToJSON(json: any): UpdateFlagRequest
 function UpdateFlagRequestToJSONTyped(value?: null | UpdateFlagRequest, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-351" id="parameters-351"></a>
+#### Parameters <a href="#parameters-356" id="parameters-356"></a>
 
 <table>
 <thead>
@@ -25847,7 +26191,7 @@ function UpdateFlagRequestToJSONTyped(value?: null | UpdateFlagRequest, ignoreDi
 </tbody>
 </table>
 
-#### Returns <a href="#returns-366" id="returns-366"></a>
+#### Returns <a href="#returns-371" id="returns-371"></a>
 
 `any`
 
@@ -25859,7 +26203,7 @@ function UpdateFlagRequestToJSONTyped(value?: null | UpdateFlagRequest, ignoreDi
 function UpsertCompany200ResponseFromJSON(json: any): UpsertCompany200Response
 ```
 
-#### Parameters <a href="#parameters-352" id="parameters-352"></a>
+#### Parameters <a href="#parameters-357" id="parameters-357"></a>
 
 <table>
 <thead>
@@ -25884,7 +26228,7 @@ function UpsertCompany200ResponseFromJSON(json: any): UpsertCompany200Response
 </tbody>
 </table>
 
-#### Returns <a href="#returns-367" id="returns-367"></a>
+#### Returns <a href="#returns-372" id="returns-372"></a>
 
 [`UpsertCompany200Response`](globals.md#upsertcompany200response)
 
@@ -25896,7 +26240,7 @@ function UpsertCompany200ResponseFromJSON(json: any): UpsertCompany200Response
 function UpsertCompany200ResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertCompany200Response
 ```
 
-#### Parameters <a href="#parameters-353" id="parameters-353"></a>
+#### Parameters <a href="#parameters-358" id="parameters-358"></a>
 
 <table>
 <thead>
@@ -25933,7 +26277,7 @@ function UpsertCompany200ResponseFromJSONTyped(json: any, ignoreDiscriminator: b
 </tbody>
 </table>
 
-#### Returns <a href="#returns-368" id="returns-368"></a>
+#### Returns <a href="#returns-373" id="returns-373"></a>
 
 [`UpsertCompany200Response`](globals.md#upsertcompany200response)
 
@@ -25945,7 +26289,7 @@ function UpsertCompany200ResponseFromJSONTyped(json: any, ignoreDiscriminator: b
 function UpsertCompany200ResponseToJSON(json: any): UpsertCompany200Response
 ```
 
-#### Parameters <a href="#parameters-354" id="parameters-354"></a>
+#### Parameters <a href="#parameters-359" id="parameters-359"></a>
 
 <table>
 <thead>
@@ -25970,7 +26314,7 @@ function UpsertCompany200ResponseToJSON(json: any): UpsertCompany200Response
 </tbody>
 </table>
 
-#### Returns <a href="#returns-369" id="returns-369"></a>
+#### Returns <a href="#returns-374" id="returns-374"></a>
 
 [`UpsertCompany200Response`](globals.md#upsertcompany200response)
 
@@ -25984,7 +26328,7 @@ function UpsertCompany200ResponseToJSONTyped(value?:
   | UpsertCompany200Response, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-355" id="parameters-355"></a>
+#### Parameters <a href="#parameters-360" id="parameters-360"></a>
 
 <table>
 <thead>
@@ -26032,7 +26376,7 @@ function UpsertCompany200ResponseToJSONTyped(value?:
 </tbody>
 </table>
 
-#### Returns <a href="#returns-370" id="returns-370"></a>
+#### Returns <a href="#returns-375" id="returns-375"></a>
 
 `any`
 
@@ -26044,7 +26388,7 @@ function UpsertCompany200ResponseToJSONTyped(value?:
 function UpsertCompanyRequestFromJSON(json: any): UpsertCompanyRequest
 ```
 
-#### Parameters <a href="#parameters-356" id="parameters-356"></a>
+#### Parameters <a href="#parameters-361" id="parameters-361"></a>
 
 <table>
 <thead>
@@ -26069,7 +26413,7 @@ function UpsertCompanyRequestFromJSON(json: any): UpsertCompanyRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-371" id="returns-371"></a>
+#### Returns <a href="#returns-376" id="returns-376"></a>
 
 [`UpsertCompanyRequest`](globals.md#upsertcompanyrequest)
 
@@ -26081,7 +26425,7 @@ function UpsertCompanyRequestFromJSON(json: any): UpsertCompanyRequest
 function UpsertCompanyRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertCompanyRequest
 ```
 
-#### Parameters <a href="#parameters-357" id="parameters-357"></a>
+#### Parameters <a href="#parameters-362" id="parameters-362"></a>
 
 <table>
 <thead>
@@ -26118,7 +26462,7 @@ function UpsertCompanyRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
 </tbody>
 </table>
 
-#### Returns <a href="#returns-372" id="returns-372"></a>
+#### Returns <a href="#returns-377" id="returns-377"></a>
 
 [`UpsertCompanyRequest`](globals.md#upsertcompanyrequest)
 
@@ -26130,7 +26474,7 @@ function UpsertCompanyRequestFromJSONTyped(json: any, ignoreDiscriminator: boole
 function UpsertCompanyRequestToJSON(json: any): UpsertCompanyRequest
 ```
 
-#### Parameters <a href="#parameters-358" id="parameters-358"></a>
+#### Parameters <a href="#parameters-363" id="parameters-363"></a>
 
 <table>
 <thead>
@@ -26155,7 +26499,7 @@ function UpsertCompanyRequestToJSON(json: any): UpsertCompanyRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-373" id="returns-373"></a>
+#### Returns <a href="#returns-378" id="returns-378"></a>
 
 [`UpsertCompanyRequest`](globals.md#upsertcompanyrequest)
 
@@ -26167,7 +26511,7 @@ function UpsertCompanyRequestToJSON(json: any): UpsertCompanyRequest
 function UpsertCompanyRequestToJSONTyped(value?: null | UpsertCompanyRequest, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-359" id="parameters-359"></a>
+#### Parameters <a href="#parameters-364" id="parameters-364"></a>
 
 <table>
 <thead>
@@ -26215,7 +26559,7 @@ function UpsertCompanyRequestToJSONTyped(value?: null | UpsertCompanyRequest, ig
 </tbody>
 </table>
 
-#### Returns <a href="#returns-374" id="returns-374"></a>
+#### Returns <a href="#returns-379" id="returns-379"></a>
 
 `any`
 
@@ -26227,7 +26571,7 @@ function UpsertCompanyRequestToJSONTyped(value?: null | UpsertCompanyRequest, ig
 function UpsertUser200ResponseFromJSON(json: any): UpsertUser200Response
 ```
 
-#### Parameters <a href="#parameters-360" id="parameters-360"></a>
+#### Parameters <a href="#parameters-365" id="parameters-365"></a>
 
 <table>
 <thead>
@@ -26252,7 +26596,7 @@ function UpsertUser200ResponseFromJSON(json: any): UpsertUser200Response
 </tbody>
 </table>
 
-#### Returns <a href="#returns-375" id="returns-375"></a>
+#### Returns <a href="#returns-380" id="returns-380"></a>
 
 [`UpsertUser200Response`](globals.md#upsertuser200response)
 
@@ -26264,7 +26608,7 @@ function UpsertUser200ResponseFromJSON(json: any): UpsertUser200Response
 function UpsertUser200ResponseFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertUser200Response
 ```
 
-#### Parameters <a href="#parameters-361" id="parameters-361"></a>
+#### Parameters <a href="#parameters-366" id="parameters-366"></a>
 
 <table>
 <thead>
@@ -26301,7 +26645,7 @@ function UpsertUser200ResponseFromJSONTyped(json: any, ignoreDiscriminator: bool
 </tbody>
 </table>
 
-#### Returns <a href="#returns-376" id="returns-376"></a>
+#### Returns <a href="#returns-381" id="returns-381"></a>
 
 [`UpsertUser200Response`](globals.md#upsertuser200response)
 
@@ -26313,7 +26657,7 @@ function UpsertUser200ResponseFromJSONTyped(json: any, ignoreDiscriminator: bool
 function UpsertUser200ResponseToJSON(json: any): UpsertUser200Response
 ```
 
-#### Parameters <a href="#parameters-362" id="parameters-362"></a>
+#### Parameters <a href="#parameters-367" id="parameters-367"></a>
 
 <table>
 <thead>
@@ -26338,7 +26682,7 @@ function UpsertUser200ResponseToJSON(json: any): UpsertUser200Response
 </tbody>
 </table>
 
-#### Returns <a href="#returns-377" id="returns-377"></a>
+#### Returns <a href="#returns-382" id="returns-382"></a>
 
 [`UpsertUser200Response`](globals.md#upsertuser200response)
 
@@ -26350,7 +26694,7 @@ function UpsertUser200ResponseToJSON(json: any): UpsertUser200Response
 function UpsertUser200ResponseToJSONTyped(value?: null | UpsertUser200Response, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-363" id="parameters-363"></a>
+#### Parameters <a href="#parameters-368" id="parameters-368"></a>
 
 <table>
 <thead>
@@ -26398,7 +26742,7 @@ function UpsertUser200ResponseToJSONTyped(value?: null | UpsertUser200Response, 
 </tbody>
 </table>
 
-#### Returns <a href="#returns-378" id="returns-378"></a>
+#### Returns <a href="#returns-383" id="returns-383"></a>
 
 `any`
 
@@ -26410,7 +26754,7 @@ function UpsertUser200ResponseToJSONTyped(value?: null | UpsertUser200Response, 
 function UpsertUserRequestFromJSON(json: any): UpsertUserRequest
 ```
 
-#### Parameters <a href="#parameters-364" id="parameters-364"></a>
+#### Parameters <a href="#parameters-369" id="parameters-369"></a>
 
 <table>
 <thead>
@@ -26435,7 +26779,7 @@ function UpsertUserRequestFromJSON(json: any): UpsertUserRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-379" id="returns-379"></a>
+#### Returns <a href="#returns-384" id="returns-384"></a>
 
 [`UpsertUserRequest`](globals.md#upsertuserrequest)
 
@@ -26447,7 +26791,7 @@ function UpsertUserRequestFromJSON(json: any): UpsertUserRequest
 function UpsertUserRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean): UpsertUserRequest
 ```
 
-#### Parameters <a href="#parameters-365" id="parameters-365"></a>
+#### Parameters <a href="#parameters-370" id="parameters-370"></a>
 
 <table>
 <thead>
@@ -26484,7 +26828,7 @@ function UpsertUserRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 </tbody>
 </table>
 
-#### Returns <a href="#returns-380" id="returns-380"></a>
+#### Returns <a href="#returns-385" id="returns-385"></a>
 
 [`UpsertUserRequest`](globals.md#upsertuserrequest)
 
@@ -26496,7 +26840,7 @@ function UpsertUserRequestFromJSONTyped(json: any, ignoreDiscriminator: boolean)
 function UpsertUserRequestToJSON(json: any): UpsertUserRequest
 ```
 
-#### Parameters <a href="#parameters-366" id="parameters-366"></a>
+#### Parameters <a href="#parameters-371" id="parameters-371"></a>
 
 <table>
 <thead>
@@ -26521,7 +26865,7 @@ function UpsertUserRequestToJSON(json: any): UpsertUserRequest
 </tbody>
 </table>
 
-#### Returns <a href="#returns-381" id="returns-381"></a>
+#### Returns <a href="#returns-386" id="returns-386"></a>
 
 [`UpsertUserRequest`](globals.md#upsertuserrequest)
 
@@ -26533,7 +26877,7 @@ function UpsertUserRequestToJSON(json: any): UpsertUserRequest
 function UpsertUserRequestToJSONTyped(value?: null | UpsertUserRequest, ignoreDiscriminator?: boolean): any
 ```
 
-#### Parameters <a href="#parameters-367" id="parameters-367"></a>
+#### Parameters <a href="#parameters-372" id="parameters-372"></a>
 
 <table>
 <thead>
@@ -26581,6 +26925,6 @@ function UpsertUserRequestToJSONTyped(value?: null | UpsertUserRequest, ignoreDi
 </tbody>
 </table>
 
-#### Returns <a href="#returns-382" id="returns-382"></a>
+#### Returns <a href="#returns-387" id="returns-387"></a>
 
 `any`
