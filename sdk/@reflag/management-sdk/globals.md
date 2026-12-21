@@ -1514,7 +1514,7 @@ Update flag targeting for a company
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-27" id="parameters-27"></a>
@@ -1568,7 +1568,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-28" id="parameters-28"></a>
@@ -4392,7 +4392,7 @@ Update flag targeting for a company
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-75" id="parameters-75"></a>
@@ -4446,7 +4446,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-76" id="parameters-76"></a>
@@ -7766,6 +7766,23 @@ Name of the flag
 <tr>
 <td>
 
+<a id="owneremail"></a> `ownerEmail?`
+
+</td>
+<td>
+
+`null` \| `string`
+
+</td>
+<td>
+
+&hyphen;
+
+</td>
+</tr>
+<tr>
+<td>
+
 <a id="owneruserid"></a> `ownerUserId?`
 
 </td>
@@ -7920,6 +7937,23 @@ Key of the flag
 <td>
 
 Name of the flag
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="owneremail-1"></a> `ownerEmail?`
+
+</td>
+<td>
+
+`null` \| `string`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
@@ -9354,7 +9388,7 @@ Request parameters for this operation.
 updateFlag(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<CreateFlag200Response>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 Update a flag
 
 ###### Parameters <a href="#parameters-121" id="parameters-121"></a>
@@ -9404,7 +9438,7 @@ Update a flag
 updateFlagRaw(requestParameters: UpdateFlagOperationRequest, initOverrides?: RequestInit | InitOverrideFunction): Promise<ApiResponse<CreateFlag200Response>>
 ```
 
-Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
+Supply exactly one of `flagId` or `flagKey` and at least one field to update. Keys are case-sensitive and scoped to the app. Omitted fields are unchanged. All changes are atomic.  `write:flag` allows `name`, `description`, `ownerUserId`, `ownerEmail` and `permanent`. `write:flag:targeting` allows `isArchived`, `secret`, `optInEnabled`, `stageId` and `targeting`. Every supplied field requires its scope, even for unchanged values. Mixed updates require both scopes.  Set `optInEnabled` to true or false on a public Boolean flag to toggle end-user opt-in across all environments, including production. This does not change targeting modes. Opt-ins stay inactive where targeting is `none`. Disabling preserves memberships; re-enabling restores their effect. A flag cannot be both secret and opt-in enabled.  For an active Boolean flag, set `targeting.mode` to `everyone` or `none` in `targeting.envId`. Saved targets, rules and opt-ins are preserved. Stage and visibility changes affect all environments, including production. Changing stage does not apply its targeting template. Archive or unarchive separately from targeting changes.  Omit `targeting.expectedVersion` to apply the mode to the latest configuration, or pass the version from `getFlagTargeting` to reject concurrent edits. The response includes the current flag-state version for each environment, not the targeting version.
 
 ###### Parameters <a href="#parameters-122" id="parameters-122"></a>
 
@@ -13296,6 +13330,23 @@ Flag name. Requires `write:flag`.
 <td>
 
 Enable or disable end-user opt-in across all environments for a public Boolean flag. Preserves memberships and targeting modes. Requires `write:flag:targeting`.
+
+</td>
+</tr>
+<tr>
+<td>
+
+<a id="owneremail-2"></a> `ownerEmail?`
+
+</td>
+<td>
+
+`null` \| `string`
+
+</td>
+<td>
+
+&hyphen;
 
 </td>
 </tr>
