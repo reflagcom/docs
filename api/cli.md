@@ -144,7 +144,7 @@ Over SSH, or on a machine without a browser, the CLI prints the sign-in URL inst
 
 `logout` revokes the refresh token and removes the stored credentials.
 
-Commands that need a login start the same sign-in automatically in an interactive terminal. In CI or other non-interactive shells they fail immediately instead; use an API key there (see [Using in CI/CD Pipelines](#using-in-cicd-pipelines)).
+Commands that need a login start the same sign-in automatically in an interactive terminal. In CI or other non-interactive shells they, and `reflag login` itself, fail immediately instead; use an API key there (see [Using in CI/CD Pipelines](#using-in-cicd-pipelines)).
 
 ### `reflag apps` <a href="#reflag-apps" id="reflag-apps"></a>
 
@@ -197,6 +197,12 @@ npx reflag companies delete <id> [--delete-users] [--yes]
 ```
 
 `target` gives the company specific targeting for Boolean flags; `--remove` takes it away. `upsert` merges attributes as SDK tracking would; values that parse as JSON (numbers, `true`, `null`) keep their type. `delete` asks for confirmation unless you pass `--yes`.
+
+`target`, `upsert` and `delete` also take `--env-id <id>` instead of `--env`. With an app ID and no `--org-id`/`orgId`, the change is sent straight to that environment without loading the app first, so an API key with only write scopes (`write:entities` for `upsert` and `delete`, `write:flag:targeting` for `target`) works. The IDs aren't checked beforehand: a typo is reported as not found or forbidden. With an organization pinned, the environment ID is checked against the app as usual.
+
+```bash
+REFLAG_API_KEY=... npx reflag users upsert alice --app-id <app-id> --env-id <env-id> --attribute plan=pro
+```
 
 ## Global Options <a href="#global-options" id="global-options"></a>
 
@@ -251,15 +257,17 @@ Then start `claude` and run `/mcp` to sign in. For other clients, see the [MCP d
 The `mcp` command adds the Reflag MCP server to your editor's MCP configuration file.
 
 ```bash
-npx reflag mcp [--editor <cursor|vscode>] [--scope <local|global>]
+npx reflag mcp [--editor <cursor|vscode|claude|windsurf>] [--scope <local|global>]
 ```
 
 Options:
 
-- `--editor`: The editor to configure: `cursor` ([Cursor](https://www.cursor.com/)) or `vscode` ([Visual Studio Code](https://code.visualstudio.com/)). Leave it out to choose interactively.
+- `--editor`: The editor to configure: `cursor` ([Cursor](https://www.cursor.com/)), `vscode` ([Visual Studio Code](https://code.visualstudio.com/)), `claude` ([Claude Desktop](https://claude.ai/download)) or `windsurf` ([Windsurf](https://windsurf.com/)). Leave it out to choose interactively.
 - `--scope`: `local` adds the server to your project (`.cursor/mcp.json` or `.vscode/mcp.json`). `global` adds it to your user configuration.
 
 The command asks which Reflag app to connect to, then writes the configuration. Restart your editor to load the server.
+
+Claude Desktop's configuration file only runs local servers, so for `claude` the command adds a bridge that runs `npx -y mcp-remote https://app.reflag.com/api/mcp` (this needs Node.js). Quit and restart Claude Desktop to load it. Alternatively, skip the command and add `https://app.reflag.com/api/mcp` as a custom connector in Claude Desktop under Settings → Connectors.
 
 ## Using in CI/CD Pipelines <a href="#using-in-cicd-pipelines" id="using-in-cicd-pipelines"></a>
 

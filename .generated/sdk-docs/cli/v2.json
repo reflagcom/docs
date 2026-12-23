@@ -1,10 +1,10 @@
 {
   "sourceRepository": "https://github.com/reflagcom/javascript",
-  "sourceCommit": "ba803bf79340463dc730e0ea1666d5e4d32cd27d",
+  "sourceCommit": "1a6f22fa8232c937cdcb1a00977075d02b68ff77",
   "package": "@reflag/cli",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "files": {
-    "api/cli.md": "243f4ebcc29d4cb6bbb5867216d473ec9b6cf316a91641b7fffba474dfcd7014",
-    "sdk/documents/cli/README.md": "243f4ebcc29d4cb6bbb5867216d473ec9b6cf316a91641b7fffba474dfcd7014"
+    "api/cli.md": "3a1aac3fb9dbf6b8fbd20fcc967c0b5ad2ae74b9731c074752e7fb70b2d9e075",
+    "sdk/documents/cli/README.md": "3a1aac3fb9dbf6b8fbd20fcc967c0b5ad2ae74b9731c074752e7fb70b2d9e075"
   }
 }
