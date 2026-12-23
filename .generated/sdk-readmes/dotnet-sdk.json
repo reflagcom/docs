@@ -1,8 +1,8 @@
 {
   "sourceRepository": "https://github.com/reflagcom/dotnet-sdk",
-  "sourceCommit": "e5a1e817dc78c5bb188a9d9ab8544a5b586d78eb",
-  "version": "0.4.1",
+  "sourceCommit": "ca340214b9e2c2b7d9d4739e470e49d12c5d6452",
+  "version": "0.4.2",
   "files": {
-    "supported-languages/dotnet-sdk.md": "794d6b0dd9130055cf1ec38978ba6ff2b9d871dc7261e849fe14f356bbfe73a2"
+    "supported-languages/dotnet-sdk.md": "72dc7a46a70ea1abe5c23568594a3ee31feb375f2ef9aa78cb4395f8c22b32d4"
   }
 }

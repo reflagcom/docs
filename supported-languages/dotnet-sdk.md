@@ -18,7 +18,7 @@ Or add the package reference directly:
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Reflag.RuntimeSDK" Version="0.4.1" />
+  <PackageReference Include="Reflag.RuntimeSDK" Version="0.4.2" />
 </ItemGroup>
 ```
 
@@ -551,4 +551,4 @@ Remote config is not supported by this SDK. Use [multivariate flags](#multivaria
 
 ## License
 
-MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/e5a1e817dc78c5bb188a9d9ab8544a5b586d78eb/LICENSE).
+MIT. See [LICENSE](https://github.com/reflagcom/dotnet-sdk/blob/ca340214b9e2c2b7d9d4739e470e49d12c5d6452/LICENSE).
